@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-lavender-50 text-plum-900 antialiased;
+    overflow-x: hidden;
+  }
+  :focus-visible {
+    outline: 3px solid #d6307f;
+    outline-offset: 2px;
+  }
+}

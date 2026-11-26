@@ -1,0 +1,1264 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Scaffold the project": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673632658
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673677322
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795674239548
+      }
+    ],
+    "2.1 Implement IndexedDB wrapper and schema": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673633558
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795674256722
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795674543182
+      }
+    ],
+    "3.1 Implement `utils/validation.ts` and `utils/mapLink.ts`": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673634126
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795674553400
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795674706978
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673634372
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795674721235
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795674794533
+      }
+    ],
+    "5.1 Implement i18n resources and service": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673634802
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795674804955
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795675014708
+      }
+    ],
+    "5.3 Implement the design system primitives and layout shell": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673635629
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795675021468
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795675220273
+      }
+    ],
+    "5.5 Set up routing and page stubs": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673635835
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795675236903
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795675549637
+      }
+    ],
+    "6. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673636480
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795675577005
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795675710487
+      }
+    ],
+    "7.1 Implement `services/contactsService.ts`": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673636758
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795675716430
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795676121552
+      }
+    ],
+    "7.3 Implement `TrustedContactsPage`, `ContactForm`, `ContactList`, `ContactCard`": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673637044
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795676127596
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795676343085
+      }
+    ],
+    "8.1 Implement `DashboardPage`": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673637615
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795676358057
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795676670701
+      }
+    ],
+    "8.2 Wire Online_Indicator to connectivity events": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673637945
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795676679722
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795676768490
+      }
+    ],
+    "9. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673638427
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795676778290
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795676923168
+      }
+    ],
+    "10.1 Implement `services/locationService.ts`": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673638875
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795676930199
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795677060200
+      }
+    ],
+    "11.1 Implement `services/sosService.ts` including `composeSosMessage`": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673640079
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795677070867
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795677331733
+      }
+    ],
+    "11.3 Implement `SosPage`, `SosButton`, `SosCountdown`, `TestModeBanner`": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673640390
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795677339618
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795677574004
+      }
+    ],
+    "11.5 Implement `FloatingSosButton` in `AppShell`": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673640685
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795677579970
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795677691108
+      }
+    ],
+    "12. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673640968
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795677695966
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795677765291
+      }
+    ],
+    "13.1 Implement `services/smsService.ts`": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673641257
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795677800920
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795677937521
+      }
+    ],
+    "13.3 Wire SMS_Composer into the SOS prepared-message screen and the Dashboard \"Share live location\" action": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673641491
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795677943097
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795678134367
+      }
+    ],
+    "14.1 Create seed data and `services/resourceAdminService.ts` read path": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673641680
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795678138519
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795678267362
+      }
+    ],
+    "14.2 Implement `EmergencyServicesPage` rendering rules": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673641941
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795678279341
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795678436582
+      }
+    ],
+    "14.4 Implement edit flow that resets Verification_Status to \"unverified\"": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673642209
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795678441004
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795678542229
+      }
+    ],
+    "15. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673642449
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795678549084
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795678610109
+      }
+    ],
+    "16.1 Implement `server/safetyRules.ts`, `server/llmClient.ts`, `server/validation.ts`": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673642696
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795678614992
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795678826735
+      }
+    ],
+    "16.3 Implement `server/routes/chat.ts`, `server/routes/health.ts`, `server/index.ts`": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673642907
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795678837515
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795678948463
+      }
+    ],
+    "16.5 Implement `server/routes/sync.ts` minimal reference sync endpoint": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673643158
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795678953863
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795679052023
+      }
+    ],
+    "16.7 Run the server standalone and confirm `npm run build`/`npm test` still pass for the client": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673643393
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795679056411
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795679163361
+      }
+    ],
+    "17. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673643694
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795679169506
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795679302880
+      }
+    ],
+    "18.1 Implement `services/girlAiService.ts` language detection and safety triggers": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673643908
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795679307961
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795679405723
+      }
+    ],
+    "18.3 Implement `services/localDemoReplies.ts` and the proxy/local-demo routing in `girlAiService.sendMessage`": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673644174
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795679411544
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795679786037
+      }
+    ],
+    "18.5 Implement `GirlAiPage`, `ChatWindow`, `TopicSuggestions`, `HelpMeDecideModal`": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673644449
+      },
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795679794553
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795679860995
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795680193362
+      }
+    ],
+    "18.7 Implement conversation persistence gated by Settings": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673644734
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795680206385
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795680336950
+      }
+    ],
+    "19. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673644973
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795680345064
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795680429601
+      }
+    ],
+    "20.1 Add `vite-plugin-pwa`, `public/manifest.webmanifest` and icon set": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673645289
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795680434503
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795680815150
+      }
+    ],
+    "20.2 Configure the Service_Worker caching strategy": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673645625
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795680827503
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795680955671
+      }
+    ],
+    "20.4 Implement `services/syncService.ts` and the Sync_Queue write path": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673646237
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795680961885
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795681445906
+      }
+    ],
+    "20.6 Add the no-guaranteed-delivery notice content (Req 13.10) to Settings/About/Offline Safety Center": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673646613
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795681456545
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795681676221
+      }
+    ],
+    "21.1 Implement `OfflineSafetyCenterPage` and \"Download resources for offline use\"": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673646834
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795681685661
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795682164659
+      }
+    ],
+    "22. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673647063
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795682182361
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795682344690
+      }
+    ],
+    "23.1 Implement `services/safePlacesService.ts` and `SafePlacesPage`": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673647279
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795682357916
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795682731699
+      }
+    ],
+    "24.1 Implement `services/journeyService.ts`": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673647527
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795682359327
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795682733765
+      }
+    ],
+    "24.3 Implement `JourneyPlannerPage`": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673647760
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795682780023
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795683177046
+      }
+    ],
+    "25. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673648097
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795683184540
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795683318550
+      }
+    ],
+    "26.1 Implement `services/incidentService.ts`": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673648413
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795683328899
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795683923767
+      }
+    ],
+    "26.3 Implement `IncidentDocumentationPage`": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673648692
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795683954741
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795684702097
+      }
+    ],
+    "27.1 Implement `components/fakeCall/*` and wiring into a settings/shortcut entry point": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673648910
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795683330473
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795683926523
+      }
+    ],
+    "28.1 Implement `services/pinService.ts`": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673649152
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795683331189
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795683925481
+      }
+    ],
+    "28.5 Implement the PIN unlock flow UI and the safe test flow": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673649395
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795684710894
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795685314875
+      }
+    ],
+    "29. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673649612
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795685324733
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795685831362
+      }
+    ],
+    "30.1 Implement `SafetyHistoryPage` aggregation": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673649894
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795685844372
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795686191845
+      }
+    ],
+    "31.1 Implement CRUD, verification fields and JSON export/import in `resourceAdminService`": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673650202
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795685845797
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795686189724
+      }
+    ],
+    "31.4 Implement the Resource_Admin screen": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673650417
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795686203619
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795686505053
+      }
+    ],
+    "32. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673651692
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795686514597
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795686677731
+      }
+    ],
+    "33.1 Implement `PricingPage`": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673651931
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795686688475
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795687113230
+      }
+    ],
+    "33.2 Implement `AboutPage` and Landing tagline": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673652191
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795686689493
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795687114578
+      }
+    ],
+    "33.3 Implement `SettingsPage` privacy and data controls": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673652494
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795686691451
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795687115235
+      }
+    ],
+    "33.5 Apply input length limits and remove any sensitive console/log output across services": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673652963
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795687122114
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795688243658
+      }
+    ],
+    "34. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673653324
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795688253695
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795688402500
+      }
+    ],
+    "35.1 Accessibility and responsive-layout fixes": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673653776
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795688407046
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795702728646
+      }
+    ],
+    "35.2 Run the full automated test suite and the offline verification procedure": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673654136
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795702734414
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795704016053
+      }
+    ],
+    "35.3 Fix any defects surfaced by the regression pass": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673654699
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795704021456
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795704720903
+      }
+    ],
+    "36. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673655125
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795704728977
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795704864204
+      }
+    ],
+    "37. Write the README": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673655968
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795704873964
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795705165207
+      }
+    ],
+    "38. Produce the final implementation report": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795673656351
+      },
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795705170780
+      }
+    ],
+    "2. Build the Local_Store layer": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795674544075
+      }
+    ],
+    "3. Implement shared validation and formatting utilities": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795674707833
+      }
+    ],
+    "5. Build i18n and the app shell": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795675550467
+      }
+    ],
+    "7. Implement Trusted Contacts (Contacts_Module)": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795676343752
+      }
+    ],
+    "8. Implement Dashboard": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795676769003
+      }
+    ],
+    "10. Implement Location_Service": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795677061047
+      }
+    ],
+    "11. Implement SOS_Module": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795677691379
+      }
+    ],
+    "13. Implement SMS_Composer and wire it into SOS": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795678134894
+      }
+    ],
+    "14. Implement Services_Directory": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795678542937
+      }
+    ],
+    "16. Implement the Backend_Proxy (server/)": [
+      {
+        "executionId": "e27ea6b8-d264-4fe5-9497-84cf73cc07a8",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795679163806
+      }
+    ],
+    "18. Implement Girl_AI": [
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795680338687
+      }
+    ],
+    "20. Implement PWA shell, manifest and Service_Worker": [
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795681678381
+      }
+    ],
+    "21. Implement Offline_Safety_Center": [
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795682165909
+      }
+    ],
+    "23. Implement P2: Safe Places": [
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795682732582
+      }
+    ],
+    "24. Implement P2: Journey Planner": [
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795683177547
+      }
+    ],
+    "27. Implement P2: Fake Call": [
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795683927230
+      }
+    ],
+    "26. Implement P2: Incident Documentation": [
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795684704165
+      }
+    ],
+    "28. Implement P2: Duress PIN": [
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795685316486
+      }
+    ],
+    "30. Implement Safety_History": [
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795686192944
+      }
+    ],
+    "31. Implement Resource_Admin": [
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795686505984
+      }
+    ],
+    "33. Implement Pricing, About, Privacy/Settings and remaining cross-cutting content": [
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795688244127
+      }
+    ],
+    "35. Cross-cutting accessibility, responsive layout and full regression pass": [
+      {
+        "executionId": "9d5e3952-62b4-4f72-97cc-287677f1fecd",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795704721960
+      }
+    ]
+  }
+}

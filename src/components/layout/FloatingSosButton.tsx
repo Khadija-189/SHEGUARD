@@ -1,0 +1,22 @@
+import { useNavigate } from 'react-router-dom';
+import { useLanguage } from '../../i18n';
+
+/**
+ * In-app shortcut to the SOS flow. It is fixed to the bottom-right of the
+ * SHEGUARD page only; it does not appear over other apps (Req 7.4).
+ * A native <button> gives Enter/Space/click activation and tab-order focus.
+ */
+export default function FloatingSosButton() {
+  const navigate = useNavigate();
+  const { t } = useLanguage();
+  return (
+    <button
+      type="button"
+      aria-label="Open SOS"
+      onClick={() => navigate('/sos')}
+      className="fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-accent-600 text-sm font-bold text-white shadow-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-plum-900"
+    >
+      <span aria-hidden="true">{t('sos.button')}</span>
+    </button>
+  );
+}

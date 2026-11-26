@@ -1,0 +1,112 @@
+# SHEGUARD
+
+**Your Safety, Your Power.**
+
+SHEGUARD is a women's safety web app (PWA) built for Pakistan. It works in the browser, keeps data on the device, and still opens offline after the first visit.
+
+> **Important / Ahem baat:** SHEGUARD is a prototype. It does **not** replace police, medical, legal or emergency services. It cannot send an SMS by itself, cannot call anyone, and cannot run in the background. In real danger, call your local emergency number first.
+
+## Problem statement
+
+Women in Pakistan often face harassment, unsafe travel and domestic pressure. At the same moment of danger they need three things fast: tell someone I trust, find the right helpline, and get calm guidance. Most apps need constant internet, an account, or send data to a server.
+
+*(Roman Urdu: Khatray ke waqt aurat ko jaldi trusted logon ko batana, sahi helpline dhoondna aur sahi rehnumai chahiye hoti hai. Aksar apps ko internet aur account chahiye hota hai.)*
+
+## Solution
+
+- One-screen **SOS** flow: hold or double-tap, short countdown, then a prepared SMS with a map link for your trusted contacts. **You** press send in your SMS app.
+- **Offline Safety Center**: instructions, saved contacts and emergency numbers readable without internet.
+- **Girl AI**: a supportive chat. By default it is a *local demo with prewritten replies*, not a real AI. An optional server can connect a real LLM.
+- Data stays in the browser (IndexedDB / LocalStorage). No account, no payment.
+
+## Features
+
+Short list. Full table with status and requirements: [FEATURES.md](FEATURES.md).
+
+- Trusted Contacts (add, edit, delete, primary, share toggle)
+- SOS with countdown, cancel, **Test Mode**, location, SMS link
+- Floating SOS button (inside the app only)
+- Emergency Services directory (Pakistan seed numbers, all unverified)
+- Offline Safety Center and installable PWA
+- Girl AI (local demo by default; optional proxy)
+- Journey Planner, Safe Places, Incident Documentation, Safety History
+- Fake Call simulation, Duress PIN setup/test (prototype)
+- Resource Admin (edit/import/export service entries as JSON)
+- Languages: English, Urdu, Roman Urdu (partial, see limitations)
+- Pricing page: Free / Premium / Organization (information only)
+
+## Screenshots
+
+| Page | Desktop | Mobile |
+|---|---|---|
+| Landing | ![Landing desktop](docs/screenshots/landing-desktop.png) | ![Landing mobile](docs/screenshots/landing-mobile.png) |
+| Dashboard | ![Dashboard desktop](docs/screenshots/dashboard-desktop.png) | ![Dashboard mobile](docs/screenshots/dashboard-mobile.png) |
+| SOS | ![SOS desktop](docs/screenshots/sos-desktop.png) | ![SOS mobile](docs/screenshots/sos-mobile.png) |
+| Trusted Contacts | ![Contacts desktop](docs/screenshots/contacts-desktop.png) | ![Contacts mobile](docs/screenshots/contacts-mobile.png) |
+| Offline Safety Center | ![Safety center desktop](docs/screenshots/safety-center-desktop.png) | ![Safety center mobile](docs/screenshots/safety-center-mobile.png) |
+
+## Tech stack
+
+React 19, TypeScript, Vite, Tailwind CSS, React Router, IndexedDB (`idb`), `vite-plugin-pwa` (Workbox), Lucide icons; Node + Express backend proxy (optional); Vitest, Testing Library, fast-check, supertest. Details: [TECH_STACK.md](TECH_STACK.md).
+
+## Install
+
+Needs Node.js (a recent LTS) and npm.
+
+```bash
+npm install
+cp .env.example .env     # optional; the app runs with all values empty
+```
+
+More detail: [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md).
+
+## Run
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Vite dev server (http://localhost:5173). Service worker is disabled in dev. |
+| `npm run build` | `tsc -b && vite build` into `dist/` |
+| `npm run preview` | Serve the production build (http://localhost:4173). Use this to test offline/PWA. |
+| `npm test` | `vitest run` (client and server test files) |
+| `npm run server` | Start the optional Backend_Proxy (`tsx server/index.ts`, default port 8787) |
+| `npm run dev:server` | Same, with watch mode |
+
+### Optional: real AI through the proxy
+
+1. `cp server/.env.example server/.env`, then set `LLM_MODEL`, `LLM_API_KEY` (and optionally `LLM_BASE_URL`, `ALLOWED_ORIGINS`).
+2. `npm run server`
+3. Check: `curl http://localhost:8787/api/health` should return `{"configured":true}`.
+
+**Honest note:** the browser code calls the relative paths `/api/health` and `/api/chat`, and `vite.config.ts` has no dev proxy. `VITE_API_BASE_URL` is not read by the code yet. So the proxy only works when it is served from the same origin as the app (for example behind a reverse proxy). Otherwise the app silently stays in Local Demo Mode. This was **not tested** with a real LLM (see TESTING_REPORT.md). Details: [API_DOCUMENTATION.md](API_DOCUMENTATION.md).
+
+## Deployment (frontend)
+The frontend is a static SPA. Build with `npm run build` and deploy `dist/`. Routes like `/sos` are client-side, so the host must fall back to `index.html`.
+
+**Vercel**: the repo contains `vercel.json` (build `npm run build`, output `dist`, SPA rewrite that skips assets, `Cache-Control: no-cache` for `sw.js` and `index.html`). Import the GitHub repo in the Vercel dashboard (framework Vite) and deploy, or run `npx vercel login` then `npx vercel --prod`.
+
+**Cloudflare Pages**: build command `npm run build`, output directory `dist`. `public/_redirects` (`/*  /index.html  200`) is included.
+
+**Backend is not deployed with the static site.** The Express proxy in `server/` is a separate Node service. On a static deployment `/api/health` is unavailable, so Girl AI runs in **Local demo mode** and the sync queue stays **local-only**. Serve over HTTPS (needed for the service worker, geolocation and install prompt). If you deploy the proxy, set `ALLOWED_ORIGINS` to your site URL and route `/api/*` to it on the same origin.
+## Testing
+
+`npm test`. Latest recorded result in [TESTING_REPORT.md](TESTING_REPORT.md): 14 test files, 64 tests passed; build passed; real-Chrome offline checks passed; a 390px overflow bug was found and fixed. Many things are explicitly **not tested** (real phone SMS handoff, real LLM, real geolocation success, Safari/Firefox, 768px/1280px layout). Only what that report says is claimed as tested.
+
+## Limitations (please read)
+
+- **Pakistan numbers are unverified.** 15, 1122, 115, 16 and **1043 Punjab Women Helpline** ship as `unverified` and the UI says so. Confirm before relying on them.
+- **Urdu and Roman Urdu are partial** and not reviewed by a native speaker. Missing keys fall back to English.
+- **SMS needs cellular service** and a device that handles `sms:` links. The app only opens the SMS app; **the user presses send**. Delivery is never claimed.
+- **No over-app overlay.** The floating SOS button works only inside SHEGUARD.
+- **No background tracking** and no live location streaming.
+- **Local storage is not encrypted.** Anyone with access to the unlocked device/browser profile can read it. The Duress PIN does not lock the app.
+- **Girl AI local demo is not a real AI.** Replies are prewritten by topic and labelled so.
+- **Premium and Organization plans are "Coming soon" labels only.** No payments, no subscriptions.
+- Sync is a reference prototype: queue metadata only, and the sample server does not store anything.
+
+## Future work
+
+Native Android/iOS apps, Android overlay, background check-ins, multi-user Journey Buddy, satellite SOS, university admin dashboard, advanced AI personalization, institutional integrations. These are **planned only**. See [FUTURE_SCOPE.md](FUTURE_SCOPE.md).
+
+## More documents
+
+[PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md) · [FEATURES.md](FEATURES.md) · [TECH_STACK.md](TECH_STACK.md) · [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md) · [OFFLINE_FUNCTIONALITY.md](OFFLINE_FUNCTIONALITY.md) · [API_DOCUMENTATION.md](API_DOCUMENTATION.md) · [TESTING_REPORT.md](TESTING_REPORT.md) · [FUTURE_SCOPE.md](FUTURE_SCOPE.md) · [PRESENTATION.md](PRESENTATION.md) · [HACKATHON_PITCH.md](HACKATHON_PITCH.md) · [DEMO_GUIDE.md](DEMO_GUIDE.md) · [JUDGES_QA.md](JUDGES_QA.md)
