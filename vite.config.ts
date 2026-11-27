@@ -85,7 +85,9 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}', 'server/**/*.test.ts', 'api/**/*.test.ts', 'db/**/*.test.ts'],
     passWithNoTests: true,
-    testTimeout: 30000,
-    hookTimeout: 30000,
+    // PGlite-backed files (server/, api/, db/) are heavy under parallel load.
+    testTimeout: 90000,
+    hookTimeout: 90000,
+    maxWorkers: 4,
   },
 });

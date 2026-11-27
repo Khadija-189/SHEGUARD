@@ -14,7 +14,7 @@ export interface RateLimitPreset {
   windowSeconds: number;
 }
 
-export type RateLimitRoute = 'login' | 'signup' | 'passwordReset' | 'chat' | 'sos' | 'default';
+export type RateLimitRoute = 'login' | 'signup' | 'passwordReset' | 'chat' | 'sos' | 'import' | 'default';
 
 export const RATE_LIMIT_PRESETS: Readonly<Record<RateLimitRoute, RateLimitPreset>> = {
   login: { limit: 5, windowSeconds: 60 },
@@ -22,6 +22,7 @@ export const RATE_LIMIT_PRESETS: Readonly<Record<RateLimitRoute, RateLimitPreset
   passwordReset: { limit: 3, windowSeconds: 3600 },
   chat: { limit: 20, windowSeconds: 60 },
   sos: { limit: 10, windowSeconds: 60 },
+  import: { limit: 10, windowSeconds: 3600 },
   default: { limit: 60, windowSeconds: 60 },
 };
 

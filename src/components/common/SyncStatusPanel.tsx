@@ -1,11 +1,15 @@
 import { Badge, Button, Card } from '../ui';
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
+  describeSyncMode,
   displayStatus,
-  isSyncConfigured,
+  getSyncMode,
+  isSyncAvailable,
   listQueue,
   processQueue,
   removeFromQueue,
+  retryRecord,
   subscribeSync,
   type SyncDisplayStatus,
 } from '../../services/syncService';
@@ -27,9 +31,12 @@ export default function SyncStatusPanel() {
   const online = useOnlineStatus();
   const [records, setRecords] = useState<SyncQueueRecord[]>([]);
   const [busy, setBusy] = useState(false);
-  const configured = isSyncConfigured();
+  const [, setTick] = useState(0);
+  const mode = getSyncMode();
+  const available = isSyncAvailable();
 
   const refresh = useCallback(() => {
+    setTick((n) => n + 1);
     listQueue()
       .then(setRecords)
       .catch(() => setRecords([]));
@@ -43,7 +50,7 @@ export default function SyncStatusPanel() {
   const syncNow = async () => {
     setBusy(true);
     try {
-      await processQueue();
+      await processQueue({ force: true });
     } finally {
       setBusy(false);
       refresh();
@@ -56,16 +63,20 @@ export default function SyncStatusPanel() {
         Sync status
       </h2>
       <p className="text-sm" data-testid="sync-mode">
-        {configured
-          ? 'A sync endpoint is configured. Records stay pending until the backend acknowledges them. Sync does not mean any message was delivered to a person.'
-          : 'No sync endpoint is configured. Records are saved on this device only (local only).'}
+        {describeSyncMode(mode)}
       </p>
-      {configured && (
-        <Button variant="secondary" onClick={syncNow} disabled={busy || !online} data-testid="sync-now">
-          {busy ? 'Syncing…' : 'Sync now'}
-        </Button>
+      {(mode === 'signed-out' || mode === 'paused-sign-in') && (
+        <p className="text-sm">
+          <Link to="/login" className="underline" data-testid="sync-sign-in">
+            Sign in
+          </Link>{' '}
+          to sync your saved records to your account.
+        </p>
       )}
-      {configured && !online && <p className="text-sm">You are offline. Records will be retried when you are back online.</p>}
+      <Button variant="secondary" onClick={syncNow} disabled={busy || !online} data-testid="sync-now">
+        {busy ? 'Syncing…' : 'Sync now'}
+      </Button>
+      {!online && <p className="text-sm">You are offline. Records will be retried when you are back online.</p>}
       {records.length === 0 ? (
         <p className="text-sm" data-testid="sync-empty">
           No queued records.
@@ -73,7 +84,7 @@ export default function SyncStatusPanel() {
       ) : (
         <ul className="space-y-2 text-sm">
           {records.map((r) => {
-            const status = displayStatus(r);
+            const status = displayStatus(r, available);
             return (
               <li key={r.id} className="flex flex-wrap items-center gap-2" data-testid="sync-record">
                 <span>
@@ -83,13 +94,24 @@ export default function SyncStatusPanel() {
                   <Badge variant={status === 'error' ? 'error' : status === 'synced' ? 'success' : 'neutral'}>{LABELS[status]}</Badge>
                 </span>
                 {r.lastError && status === 'error' && <span className="break-words">(error: {r.lastError})</span>}
+                {status === 'error' && (
+                  <Button
+                    variant="secondary"
+                    className="min-h-[44px] px-3 py-1 text-sm"
+                    onClick={() => void retryRecord(r.id).then(() => processQueue({ force: true }))}
+                    aria-label={`Retry queued ${r.entityType} ${r.operation} record`}
+                    data-testid="sync-retry"
+                  >
+                    Retry
+                  </Button>
+                )}
                 <Button
                   variant="secondary"
                   className="min-h-[44px] px-3 py-1 text-sm"
                   onClick={() => void removeFromQueue(r.id)}
-                  aria-label={`Remove queued ${r.entityType} ${r.operation} record`}
+                  aria-label={`Delete queued ${r.entityType} ${r.operation} record`}
                 >
-                  Remove
+                  Delete
                 </Button>
               </li>
             );

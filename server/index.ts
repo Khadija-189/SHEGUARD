@@ -4,6 +4,11 @@ import express, { type Express, type NextFunction, type Request, type Response }
 import cors from 'cors';
 import { authRouter } from '../api/_lib/auth/index.ts';
 import { usersRouter } from '../api/_lib/users/index.ts';
+import { sosRouter } from '../api/_lib/sos/index.ts';
+import { journeysRouter } from '../api/_lib/journeys/index.ts';
+import { incidentsRouter } from '../api/_lib/incidents/index.ts';
+import { contactsRouter } from '../api/_lib/contacts/index.ts';
+import { resourcesRouter } from '../api/_lib/resources/index.ts';
 import { DatabaseNotConfiguredError } from '../api/_lib/db.ts';
 import { securityHeaders } from './securityHeaders.ts';
 import { createLlmClient, type LlmClient } from './llmClient.ts';
@@ -41,13 +46,22 @@ export function createApp(options: AppOptions = {}): Express {
     next();
   });
   app.use(cors({ origin: allowed }));
-  app.use(express.json({ limit: '256kb' }));
+  // The import route parses its own, larger body (see api/_lib/users/import.ts); everything else is capped at 256kb.
+  const smallJson = express.json({ limit: '256kb' });
+  app.use((req: Request, res: Response, next: NextFunction) =>
+    req.method === 'POST' && req.path === '/api/users/import' ? next() : smallJson(req, res, next),
+  );
 
   app.use('/api', healthRouter(llm));
   app.use('/api', chatRouter(llm));
   app.use('/api', syncRouter());
   app.use('/api/auth', authRouter());
   app.use('/api/users', usersRouter());
+  app.use('/api/sos', sosRouter());
+  app.use('/api/journeys', journeysRouter());
+  app.use('/api/incidents', incidentsRouter());
+  app.use('/api/contacts', contactsRouter());
+  app.use('/api/resources', resourcesRouter());
 
   // Malformed JSON and other errors: generic response, nothing logged.
   app.use((err: { status?: number }, _req: Request, res: Response, _next: NextFunction) => {

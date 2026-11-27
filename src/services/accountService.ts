@@ -33,3 +33,15 @@ export async function exportMyData(): Promise<ApiResult<Record<string, unknown>>
 export async function deleteMyAccount(password: string): Promise<ApiResult<{ ok: true }>> {
   return apiRequest('POST', '/api/users/delete', { password });
 }
+
+export interface ImportReport {
+  ok: true;
+  imported: Record<string, number>;
+  skipped: Record<string, number>;
+  adjusted: string[];
+}
+
+/** Sends an already validated `sheguard-export` file (source "server") to import into this, empty, account. */
+export async function importIntoAccount(file: unknown): Promise<ApiResult<ImportReport>> {
+  return apiRequest('POST', '/api/users/import', file);
+}

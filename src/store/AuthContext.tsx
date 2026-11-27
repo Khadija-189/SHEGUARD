@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import * as authService from '../services/authService';
 import type { ApiResult, AuthUser } from '../services/authService';
+import { processQueue } from '../services/syncService';
+import { beginAccountSession, endAccountSession } from '../services/importLocalService';
 
 export type AuthStatus = 'loading' | 'signedIn' | 'signedOut' | 'unavailable';
 
@@ -48,6 +50,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     void refresh();
   }, [refresh]);
+
+  // Signing in resumes the offline queue (it sends nothing while signed out).
+  // Data that was on the device before this account existed here is held back until the user confirms the import.
+  const userId = user?.id;
+  useEffect(() => {
+    if (status === 'signedIn' && userId) {
+      void beginAccountSession(userId)
+        .catch(() => undefined)
+        .then(() => processQueue({ force: true }))
+        .catch(() => undefined);
+    } else if (status !== 'loading') {
+      endAccountSession();
+    }
+  }, [status, userId]);
 
   const value = useMemo<AuthContextValue>(
     () => ({

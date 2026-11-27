@@ -6,3 +6,4 @@ export * from './journeys';
 export * from './incidents';
 export * from './resources';
 export * from './consent';
+export * from './sos';

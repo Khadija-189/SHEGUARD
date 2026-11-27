@@ -5,12 +5,13 @@ import type {
   SafePlace,
   ServiceEntry,
   SosRecord,
+  SyncIdMapRecord,
   SyncQueueRecord,
   TrustedContact,
 } from '../types';
 
 export const DB_NAME = 'sheguard';
-export const DB_VERSION = 1;
+export const DB_VERSION = 2;
 
 /** Object store names mapped to their record types. */
 export interface StoreRecords {
@@ -22,6 +23,7 @@ export interface StoreRecords {
   incidentReports: IncidentReport;
   pins: PinRecord;
   syncQueue: SyncQueueRecord;
+  syncIdMap: SyncIdMapRecord;
 }
 
 export type StoreName = keyof StoreRecords;
@@ -35,6 +37,7 @@ export const STORE_NAMES: readonly StoreName[] = [
   'incidentReports',
   'pins',
   'syncQueue',
+  'syncIdMap',
 ];
 
 /** Key path per store. Pins are keyed by `kind` ('normal' | 'duress'). */
@@ -47,6 +50,7 @@ export const KEY_PATHS: Record<StoreName, string> = {
   incidentReports: 'id',
   pins: 'kind',
   syncQueue: 'id',
+  syncIdMap: 'key',
 };
 
 /** Secondary indexes: store -> [indexName, keyPath]. */

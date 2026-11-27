@@ -14,18 +14,19 @@ type Db = IDBPDatabase<any>;
 let dbPromise: Promise<Db> | null = null;
 
 /**
- * Create any missing stores/indexes. Each future schema version adds a
- * `if (oldVersion < N)` block here; existing data is never dropped.
+ * Create any missing stores/indexes. Idempotent: existing stores (and their data) are never touched, so
+ * an upgrade from any older version only adds what is new.
+ * v1: all original stores. v2: `syncIdMap` (local id -> server id mapping for the sync queue).
  */
 function upgrade(db: Db, oldVersion: number, _newVersion: number | null, tx: any): void {
-  if (oldVersion < 1) {
-    for (const name of STORE_NAMES) {
-      const store = db.createObjectStore(name, { keyPath: KEY_PATHS[name] });
-      for (const [indexName, keyPath] of INDEXES[name] ?? []) {
-        store.createIndex(indexName, keyPath);
-      }
+  for (const name of STORE_NAMES) {
+    if (db.objectStoreNames.contains(name)) continue;
+    const store = db.createObjectStore(name, { keyPath: KEY_PATHS[name] });
+    for (const [indexName, keyPath] of INDEXES[name] ?? []) {
+      store.createIndex(indexName, keyPath);
     }
   }
+  void oldVersion;
   void tx;
 }
 

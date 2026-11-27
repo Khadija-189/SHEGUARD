@@ -130,6 +130,11 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795772345406
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795772925240
       }
     ],
     "6.1 Add `drizzle-orm`, `drizzle-kit`, `@neondatabase/serverless`, `@node-rs/argon2`, `zod` as dependencies; create `db/schema.ts` with all tables from `design.md`'s Data Models section, including constraints and indexes": [
@@ -137,6 +142,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766292403
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795772936457
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795773335957
       }
     ],
     "6.2 Generate and commit `db/migrations/0001_init.sql` via `drizzle-kit generate`; write `db/migrate.ts` to apply pending migrations in order inside a transaction": [
@@ -144,6 +159,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766293077
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795773350604
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795773804346
       }
     ],
     "6.4 Add `docker-compose.yml` (postgres:16-alpine) and `docs/LOCAL_DEV.md` documenting the one command sequence to run the app and API locally against it": [
@@ -151,6 +176,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766293607
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795772937458
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795773336965
       }
     ],
     "7.1 Implement `api/_lib/db.ts` (Drizzle client singleton over the Neon serverless driver, `not_configured` state when `DATABASE_URL` is unset), `api/_lib/crypto.ts` (Argon2id hash/verify, AES-256-GCM encrypt/decrypt, SHA-256 token hashing)": [
@@ -158,6 +193,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766294072
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795773815629
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795774071828
       }
     ],
     "7.3 Implement `api/_lib/session.ts` (httpOnly/Secure/SameSite=Lax cookie issuance and verification middleware) and `api/_lib/audit.ts` (`writeAuditLog`)": [
@@ -165,6 +210,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766294761
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795774073661
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795774469960
       }
     ],
     "7.4 Implement `api/_lib/rateLimit.ts` (Postgres-backed token bucket per client+route) and a CSRF check (Origin header + token) applied as middleware on state-changing routes": [
@@ -172,6 +227,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766295281
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795774074313
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795774471381
       }
     ],
     "7.6 Implement `api/_lib/validation/*.ts` zod schemas for auth, contacts, journeys, incidents, resources, consent request shapes": [
@@ -179,6 +244,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766296455
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795773816755
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795774072943
       }
     ],
     "8.1 Implement `api/auth/signup.ts`, `login.ts`, `logout.ts` using `api/_lib/session.ts` and `api/_lib/crypto.ts`; wire security headers (CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, HSTS) in the shared Express app": [
@@ -186,6 +261,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766297043
+      },
+      {
+        "executionId": "1f997d9f-01cb-4c0e-9ea7-f39e793e8c4d",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795774899599
+      },
+      {
+        "executionId": "1f997d9f-01cb-4c0e-9ea7-f39e793e8c4d",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795775761801
       }
     ],
     "8.3 Implement `api/_lib/providers/email.ts` (`EmailProvider` interface, `ResendEmailProvider`, `NullEmailProvider`) and `api/auth/request-reset.ts`, `reset.ts`, `verify-email.ts`": [
@@ -193,6 +278,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766297741
+      },
+      {
+        "executionId": "1f997d9f-01cb-4c0e-9ea7-f39e793e8c4d",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795775774334
+      },
+      {
+        "executionId": "1f997d9f-01cb-4c0e-9ea7-f39e793e8c4d",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795776465636
       }
     ],
     "8.5 Implement `api/users/export.ts` and `api/users/delete.ts` (data export file, account deletion retaining only a content-free Audit_Log entry) and the consent management/privacy settings pages in the client": [
@@ -200,6 +295,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766298257
+      },
+      {
+        "executionId": "1f997d9f-01cb-4c0e-9ea7-f39e793e8c4d",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795776475321
+      },
+      {
+        "executionId": "1f997d9f-01cb-4c0e-9ea7-f39e793e8c4d",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795777290993
       }
     ],
     "8.6 Extend `/api/health` to report configuration state (Database, LLM, Vision, Notification, email, Private_Storage, Routing) without exposing secrets": [
@@ -207,6 +312,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766299214
+      },
+      {
+        "executionId": "1f997d9f-01cb-4c0e-9ea7-f39e793e8c4d",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795776476619
+      },
+      {
+        "executionId": "1f997d9f-01cb-4c0e-9ea7-f39e793e8c4d",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795777292217
       }
     ],
     "9. Phase B checkpoint": [
@@ -214,6 +329,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766299779
+      },
+      {
+        "executionId": "1f997d9f-01cb-4c0e-9ea7-f39e793e8c4d",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795777300352
+      },
+      {
+        "executionId": "1f997d9f-01cb-4c0e-9ea7-f39e793e8c4d",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795780182760
       }
     ],
     "10.1 Implement `api/contacts/index.ts`, `[id].ts`, `verify.ts` (CRUD, phone validation, primary-contact invariant, verification state) and `api/consent/index.ts`": [
@@ -221,6 +346,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766300300
+      },
+      {
+        "executionId": "22bc94c9-8bdf-4e5e-b435-ed8921b3c782",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795780347448
+      },
+      {
+        "executionId": "22bc94c9-8bdf-4e5e-b435-ed8921b3c782",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795781812401
       }
     ],
     "11.1 Implement `api/sos/index.ts`/`[id].ts` (Emergency_Event storage with mode/location-consent/Delivery_Status fields), `api/journeys/index.ts`/`[id].ts`/`checkins.ts`, and `api/incidents/index.ts`/`[id].ts`": [
@@ -228,6 +363,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766300857
+      },
+      {
+        "executionId": "22bc94c9-8bdf-4e5e-b435-ed8921b3c782",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795780348747
+      },
+      {
+        "executionId": "22bc94c9-8bdf-4e5e-b435-ed8921b3c782",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795781814402
       }
     ],
     "11.2 Implement `api/_lib/providers/storage.ts` (`BlobStorage` interface, `VercelBlobStorage`, `NullStorage`) and `api/incidents/attachments.ts` with signed-URL generation (5-minute expiry) and metadata-stripping/warning for uploaded images": [
@@ -235,6 +380,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766301354
+      },
+      {
+        "executionId": "22bc94c9-8bdf-4e5e-b435-ed8921b3c782",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795781828942
+      },
+      {
+        "executionId": "22bc94c9-8bdf-4e5e-b435-ed8921b3c782",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795782995374
       }
     ],
     "11.4 Implement `api/resources/index.ts`/`[id].ts`/`verify.ts` (Resource_Entry CRUD restricted to Admin_Users, verification writes an Audit_Log entry)": [
@@ -242,6 +397,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766302545
+      },
+      {
+        "executionId": "22bc94c9-8bdf-4e5e-b435-ed8921b3c782",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795780349379
+      },
+      {
+        "executionId": "22bc94c9-8bdf-4e5e-b435-ed8921b3c782",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795781815037
       }
     ],
     "12.1 Extend `src/services/syncService.ts` and the `syncQueue` IndexedDB store so queued contact/SOS/journey/incident/consent records are sent to the new API routes when connectivity returns, marked \"pending\" until confirmed, and kept with an error state and retry/delete on rejection": [
@@ -249,6 +414,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766303662
+      },
+      {
+        "executionId": "22bc94c9-8bdf-4e5e-b435-ed8921b3c782",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795783005971
+      },
+      {
+        "executionId": "22bc94c9-8bdf-4e5e-b435-ed8921b3c782",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795784425198
       }
     ],
     "12.2 Implement the first-sign-in IndexedDB-to-account import flow (explicit user confirmation before import) and the \"Local-only mode – data stays on this device\" persistent label": [
@@ -256,6 +431,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766304420
+      },
+      {
+        "executionId": "22bc94c9-8bdf-4e5e-b435-ed8921b3c782",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795784426808
+      },
+      {
+        "executionId": "22bc94c9-8bdf-4e5e-b435-ed8921b3c782",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795787483724
       }
     ],
     "12.3 Implement export/import file generation reusing `api/users/export.ts` and a client import screen for re-importing into an empty account": [
@@ -263,6 +448,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766305009
+      },
+      {
+        "executionId": "22bc94c9-8bdf-4e5e-b435-ed8921b3c782",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795784427315
+      },
+      {
+        "executionId": "22bc94c9-8bdf-4e5e-b435-ed8921b3c782",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795787484446
       }
     ],
     "13. Phase C checkpoint": [
@@ -270,6 +465,11 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766305905
+      },
+      {
+        "executionId": "22bc94c9-8bdf-4e5e-b435-ed8921b3c782",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795787491858
       }
     ],
     "14.1 Implement `api/conversations/index.ts`/`[id].ts`/`messages.ts` (per-user conversation storage, rename/delete) and extend `api/chat.ts` to persist messages in Account_Mode while keeping the existing `/api/chat` contract": [
@@ -529,6 +729,48 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795772332678
+      }
+    ],
+    "6. Phase B setup: database schema and migrations": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795773805492
+      }
+    ],
+    "7. Phase B: API core library": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795774471665
+      }
+    ],
+    "8. Phase B: authentication routes": [
+      {
+        "executionId": "1f997d9f-01cb-4c0e-9ea7-f39e793e8c4d",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795777292602
+      }
+    ],
+    "10. Phase C: contacts, consent and ownership authorization": [
+      {
+        "executionId": "22bc94c9-8bdf-4e5e-b435-ed8921b3c782",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795781813586
+      }
+    ],
+    "11. Phase C: SOS, journeys and incidents persistence": [
+      {
+        "executionId": "22bc94c9-8bdf-4e5e-b435-ed8921b3c782",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795782996567
+      }
+    ],
+    "12. Phase C: client offline queue and import flow": [
+      {
+        "executionId": "22bc94c9-8bdf-4e5e-b435-ed8921b3c782",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795787485129
       }
     ]
   }

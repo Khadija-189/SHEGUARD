@@ -17,7 +17,7 @@ Women in Pakistan often face harassment, unsafe travel and domestic pressure. At
 - One-screen **SOS** flow: hold or double-tap, short countdown, then a prepared SMS with a map link for your trusted contacts. **You** press send in your SMS app.
 - **Offline Safety Center**: instructions, saved contacts and emergency numbers readable without internet.
 - **Girl AI**: a supportive chat. By default it is a *local demo with prewritten replies*, not a real AI. An optional server can connect a real LLM.
-- Data stays in the browser (IndexedDB / LocalStorage). No account, no payment.
+- Data stays in the browser (IndexedDB / LocalStorage) unless you create an account and a backend with a database is configured; then contacts, SOS records, journeys, incidents and consent are also stored on the server through the offline queue. No payment.
 
 ## Features
 

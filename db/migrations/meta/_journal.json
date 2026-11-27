@@ -15,6 +15,20 @@
       "when": 1795777397152,
       "tag": "0001_audit_metadata_rate_limits",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795800000000,
+      "tag": "0002_contact_verification_codes",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795810000000,
+      "tag": "0003_sos_journeys_fields",
+      "breakpoints": true
     }
   ]
 }

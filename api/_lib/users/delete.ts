@@ -6,6 +6,7 @@ import { writeAuditLog } from '../audit.ts';
 import { verifyPassword } from '../crypto.ts';
 import { getApiDb } from '../db.ts';
 import { guardStateChanging } from '../auth/guard.ts';
+import { blobKeysForUser, deleteBlobs } from '../incidents/attachments.ts';
 import { requireSession, serializeSessionCookie } from '../session.ts';
 import { parseBody } from '../validation/index.ts';
 
@@ -15,7 +16,7 @@ const deleteSchema = z.object({ password: z.string('invalid_type').min(1, 'requi
  * POST /api/users/delete. Requires session, CSRF and the current password. All user-owned rows go via
  * ON DELETE CASCADE (sessions, contacts, conversations, messages, memory, cycles, events, journeys,
  * incidents, attachments, consents, ...); support tickets and audit rows are detached (user_id/actor_id
- * set null). Blob storage objects are not deleted here: no Private_Storage provider is wired yet.
+ * set null). Stored attachment files are deleted from blob storage first (best effort; the failure count is audited).
  */
 export async function deleteAccountHandler(req: Request, res: Response): Promise<void> {
   if (!(await guardStateChanging(req, res, 'default'))) return;
@@ -37,11 +38,12 @@ export async function deleteAccountHandler(req: Request, res: Response): Promise
     res.status(403).json({ error: 'invalid_password' });
     return;
   }
+  const blobsFailed = await deleteBlobs(await blobKeysForUser(db, userId));
   await db.transaction(async (tx) => {
     await tx.delete(users).where(eq(users.id, userId));
   });
   // Content-free record: no actor link (the user no longer exists), only the opaque id and result.
-  await writeAuditLog(null, 'user.delete', 'user', userId, { result: 'success' }, db);
+  await writeAuditLog(null, 'user.delete', 'user', userId, { result: 'success', count: blobsFailed }, db);
   res.append('Set-Cookie', serializeSessionCookie('', 0));
   res.json({ ok: true });
 }

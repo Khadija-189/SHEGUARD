@@ -23,6 +23,10 @@ export type ApiErrorCode =
   | 'csrf_failed'
   | 'rate_limited'
   | 'email_not_configured'
+  | 'account_not_empty'
+  | 'payload_too_large'
+  | 'invalid_file'
+  | 'encryption_not_configured'
   | 'unknown';
 
 export type ApiResult<T> =
@@ -40,6 +44,10 @@ const MESSAGES: Record<ApiErrorCode, string> = {
   csrf_failed: 'Your session security check failed. Reload the page and try again.',
   rate_limited: 'Too many attempts. Please wait a bit and try again.',
   email_not_configured: 'Email delivery is not configured on this server, so no email was sent.',
+  account_not_empty: 'This account already has data. A file can only be imported into an empty account.',
+  payload_too_large: 'That file is too large to import (limit 2 MB).',
+  invalid_file: 'That file is not a valid SHEGUARD export, so nothing was imported.',
+  encryption_not_configured: 'The server cannot encrypt data right now (encryption is not configured), so nothing was imported.',
   unknown: 'Something went wrong. Please try again.',
 };
 
@@ -70,6 +78,10 @@ async function errorFromResponse(res: Response): Promise<ApiResult<never>> {
   const err = typeof body.error === 'string' ? body.error : '';
   if (res.status === 503 && err === 'database_not_configured') return failure('unavailable');
   if (res.status === 503 && err === 'email_not_configured') return failure('email_not_configured');
+  if (res.status === 503 && err === 'encryption_not_configured') return failure('encryption_not_configured');
+  if (res.status === 409 && err === 'account_not_empty') return failure('account_not_empty');
+  if (res.status === 413) return failure('payload_too_large');
+  if (res.status === 400 && (err === 'invalid_export_file' || err === 'unsupported_source')) return failure('invalid_file');
   if (res.status === 429) return failure('rate_limited');
   if (res.status === 401 && err === 'invalid_credentials') return failure('invalid_credentials');
   if (res.status === 401) return failure('unauthenticated');

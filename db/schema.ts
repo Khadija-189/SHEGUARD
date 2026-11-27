@@ -10,6 +10,7 @@ import {
   integer,
   jsonb,
   pgTable,
+  primaryKey,
   text,
   timestamp,
   uniqueIndex,
@@ -114,6 +115,26 @@ export const trustedContacts = pgTable(
   ],
 );
 
+/** One active Contact_Verification code per contact (code stored only as a hash). */
+export const contactVerificationCodes = pgTable(
+  'contact_verification_codes',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    contactId: uuid('contact_id').notNull().references(() => trustedContacts.id, { onDelete: 'cascade' }),
+    userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+    channel: text('channel').notNull(),
+    codeHash: text('code_hash').notNull(),
+    expiresAt: tz('expires_at').notNull(),
+    attempts: integer('attempts').notNull().default(0),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex('contact_verification_codes_contact_idx').on(t.contactId),
+    index('contact_verification_codes_user_id_idx').on(t.userId),
+    check('contact_verification_codes_channel_check', sql`${t.channel} in ('sms','email')`),
+  ],
+);
+
 export const conversations = pgTable(
   'conversations',
   {
@@ -178,11 +199,26 @@ export const emergencyEvents = pgTable(
     locationConsent: boolean('location_consent').notNull().default(false),
     lat: doublePrecision('lat'),
     lng: doublePrecision('lng'),
+    /** Encrypted prepared message text (AES-256-GCM). */
+    messageEnc: bytea('message_enc'),
+    /** Contacts the user selected for this event (ids of the user's own trusted_contacts). */
+    contactIds: jsonb('contact_ids').notNull().default(sql`'[]'::jsonb`),
+    /** 'active' | 'cancelled'; set by the user. */
+    status: text('status').notNull().default('active'),
+    /** Aggregate Delivery_Status. Only 'not_attempted' or 'prepared' can come from the client; the rest from provider callbacks. */
+    deliveryStatus: text('delivery_status').notNull().default('not_attempted'),
     createdAt: createdAt(),
   },
   (t) => [
     index('emergency_events_user_created_idx').on(t.userId, t.createdAt),
     check('emergency_events_mode_check', sql`${t.mode} in ('real','test')`),
+    check('emergency_events_status_check', sql`${t.status} in ('active','cancelled')`),
+    check(
+      'emergency_events_delivery_status_check',
+      sql`${t.deliveryStatus} in ('not_attempted','prepared','sent_to_provider','delivered','failed','unknown')`,
+    ),
+    check('emergency_events_test_no_delivery_check', sql`${t.mode} <> 'test' or ${t.deliveryStatus} = 'not_attempted'`),
+    check('emergency_events_coords_consent_check', sql`${t.locationConsent} or (${t.lat} is null and ${t.lng} is null)`),
   ],
 );
 
@@ -195,9 +231,27 @@ export const journeys = pgTable(
     destinationText: text('destination_text').notNull(),
     eta: tz('eta').notNull(),
     status: text('status').notNull().default('active'),
+    /** User consent to share this journey with the selected contacts. */
+    shareConsent: boolean('share_consent').notNull().default(false),
+    checkInIntervalMinutes: integer('check_in_interval_minutes'),
+    /** After this time without a confirmed check-in or arrival, the Check_In_Job treats the journey as missed. */
+    missedCheckinDeadline: tz('missed_checkin_deadline'),
+    arrivedAt: tz('arrived_at'),
     createdAt: createdAt(),
   },
-  (t) => [index('journeys_user_status_idx').on(t.userId, t.status)],
+  (t) => [
+    index('journeys_user_status_idx').on(t.userId, t.status),
+    check('journeys_status_check', sql`${t.status} in ('planned','active','completed','cancelled')`),
+  ],
+);
+/** Trusted contacts selected for a journey (both sides owned by the same user; enforced in the API). */
+export const journeyContacts = pgTable(
+  'journey_contacts',
+  {
+    journeyId: uuid('journey_id').notNull().references(() => journeys.id, { onDelete: 'cascade' }),
+    contactId: uuid('contact_id').notNull().references(() => trustedContacts.id, { onDelete: 'cascade' }),
+  },
+  (t) => [primaryKey({ columns: [t.journeyId, t.contactId] })],
 );
 
 export const checkIns = pgTable(

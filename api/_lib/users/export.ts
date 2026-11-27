@@ -4,6 +4,7 @@ import {
   aiMemory,
   attachments,
   checkIns,
+  journeyContacts,
   consentRecords,
   conversations,
   cycleRecords,
@@ -20,6 +21,8 @@ import {
 } from '../../../db/schema.ts';
 import { writeAuditLog } from '../audit.ts';
 import { decryptField } from '../crypto.ts';
+import { decryptForExport, fieldAad } from './fieldAad.ts';
+import { EXPORT_FORMAT, EXPORT_FORMAT_VERSION } from '../../../src/shared/exportFormat.ts';
 import { getApiDb } from '../db.ts';
 import { rateLimit } from '../rateLimit.ts';
 import { requireSession } from '../session.ts';
@@ -36,17 +39,16 @@ function encryptionAvailable(): boolean {
 
 type Enc = Uint8Array | null | undefined;
 
-/** Decrypts one field, or returns null if it is absent or cannot be decrypted. */
-function dec(canDecrypt: boolean, data: Enc): string | null {
-  if (!data || !canDecrypt) return null;
-  try {
-    return decryptField(data);
-  } catch {
-    return null;
-  }
+/** Decrypts one field, or returns null if it is absent, encryption is off, or it cannot be decrypted. */
+function dec(canDecrypt: boolean, data: Enc, aad: string): string | null {
+  return canDecrypt ? decryptForExport(data, aad) : null;
 }
 
-/** GET /api/users/export: every row the user owns, as JSON. Never includes hashes, tokens or sessions. */
+/**
+ * GET /api/users/export: every row the user owns, as JSON in the documented `sheguard-export` v1 format
+ * (src/shared/exportFormat.ts). Never includes hashes, tokens or sessions. Attachment metadata is listed,
+ * attachment files are not included.
+ */
 export async function exportHandler(req: Request, res: Response): Promise<void> {
   const db = await getApiDb();
   const auth = await requireSession(req, { db });
@@ -86,6 +88,9 @@ export async function exportHandler(req: Request, res: Response): Promise<void> 
   const deliveries = contactIds.length
     ? await db.select().from(notificationDeliveries).where(inArray(notificationDeliveries.contactId, contactIds))
     : [];
+  const tripLinks = tripIds.length
+    ? await db.select().from(journeyContacts).where(inArray(journeyContacts.journeyId, tripIds))
+    : [];
   const incs = await db.select().from(incidents).where(eq(incidents.userId, userId));
   const files = incs.length
     ? await db
@@ -99,29 +104,42 @@ export async function exportHandler(req: Request, res: Response): Promise<void> 
   const counters = await db.select().from(usageCounters).where(eq(usageCounters.userId, userId));
 
   const body = {
+    format: EXPORT_FORMAT,
+    formatVersion: EXPORT_FORMAT_VERSION,
+    source: 'server' as const,
     exportedAt: new Date().toISOString(),
     encryptedFields: canDecrypt ? 'decrypted' : 'excluded',
     note: canDecrypt
       ? 'Encrypted fields were decrypted for this export.'
-      : 'Encrypted fields (message text, AI memory, cycle symptoms/notes, incident descriptions/notes) are excluded because encryption is not configured on this server.',
+      : 'Encrypted fields (message text, AI memory, cycle symptoms/notes, incident descriptions/notes, SOS messages) are excluded because encryption is not configured on this server.',
     account,
     trustedContacts: contacts,
     conversations: convs,
-    messages: msgs.map(({ contentEnc, ...m }) => ({ ...m, content: dec(canDecrypt, contentEnc) })),
-    aiMemory: memory.map(({ contentEnc, ...m }) => ({ ...m, content: dec(canDecrypt, contentEnc) })),
+    messages: msgs.map(({ contentEnc, ...m }) => ({
+      ...m,
+      content: dec(canDecrypt, contentEnc, fieldAad.messageContent(userId)),
+    })),
+    aiMemory: memory.map(({ contentEnc, ...m }) => ({
+      ...m,
+      content: dec(canDecrypt, contentEnc, fieldAad.memoryContent(userId)),
+    })),
     cycleRecords: cycles.map(({ symptomsEnc, notesEnc, ...c }) => ({
       ...c,
-      symptoms: dec(canDecrypt, symptomsEnc),
-      notes: dec(canDecrypt, notesEnc),
+      symptoms: dec(canDecrypt, symptomsEnc, fieldAad.cycleSymptoms(userId)),
+      notes: dec(canDecrypt, notesEnc, fieldAad.cycleNotes(userId)),
     })),
-    emergencyEvents: events,
+    emergencyEvents: events.map(({ messageEnc, ...e }) => ({
+      ...e,
+      message: dec(canDecrypt, messageEnc, fieldAad.emergencyMessage(userId)),
+    })),
     journeys: trips,
+    journeyContacts: tripLinks,
     checkIns: checks,
     notificationDeliveries: deliveries,
     incidents: incs.map(({ descriptionEnc, notesEnc, ...i }) => ({
       ...i,
-      description: dec(canDecrypt, descriptionEnc),
-      notes: dec(canDecrypt, notesEnc),
+      description: dec(canDecrypt, descriptionEnc, fieldAad.incidentDescription(userId)),
+      notes: dec(canDecrypt, notesEnc, fieldAad.incidentNotes(userId)),
     })),
     attachments: files,
     consentRecords: consents,

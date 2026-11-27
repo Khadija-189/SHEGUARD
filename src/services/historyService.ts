@@ -28,18 +28,18 @@ export function syncStateFor(
   queue: SyncQueueRecord[],
   entityType: SyncEntityType,
   entityId: string,
-  endpoint?: string | null,
+  syncAvailable?: boolean,
 ): SyncDisplayStatus {
   const own = queue.filter((r) => r.entityType === entityType && r.entityId === entityId);
   if (own.length === 0) return 'local-only';
-  const states = own.map((r) => displayStatus(r, endpoint));
+  const states = own.map((r) => displayStatus(r, syncAvailable));
   if (states.includes('error')) return 'error';
   if (states.includes('pending')) return 'pending';
   if (states.includes('local-only')) return 'local-only';
   return 'synced';
 }
 
-export async function listHistory(endpoint?: string | null): Promise<HistoryEntry[]> {
+export async function listHistory(syncAvailable?: boolean): Promise<HistoryEntry[]> {
   const [journeys, sos, incidents, queue] = await Promise.all([
     getAllRecords('journeys'),
     getAllRecords('sosRecords'),
@@ -48,7 +48,7 @@ export async function listHistory(endpoint?: string | null): Promise<HistoryEntr
   ]);
   const entries: HistoryEntry[] = [];
   for (const j of journeys) {
-    const sync = syncStateFor(queue, 'journey', j.id, endpoint);
+    const sync = syncStateFor(queue, 'journey', j.id, syncAvailable);
     const route = `${j.start} → ${j.destination}`;
     entries.push({
       key: `journey:${j.id}`,
@@ -83,7 +83,7 @@ export async function listHistory(endpoint?: string | null): Promise<HistoryEntr
       timestamp: s.createdAt,
       title: s.status,
       sosStatus: s.status,
-      sync: syncStateFor(queue, 'sos', s.id, endpoint),
+      sync: syncStateFor(queue, 'sos', s.id, syncAvailable),
       deletable: true,
     });
   }
@@ -96,7 +96,7 @@ export async function listHistory(endpoint?: string | null): Promise<HistoryEntr
       timestamp: r.createdAt,
       title: r.title,
       detail: r.state,
-      sync: syncStateFor(queue, 'incident', r.id, endpoint),
+      sync: syncStateFor(queue, 'incident', r.id, syncAvailable),
       deletable: true,
     });
   }

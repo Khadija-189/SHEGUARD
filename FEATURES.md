@@ -41,4 +41,5 @@ Status meanings: **Implemented** = built and working in the app. **Prototype** =
 - Sign up, log in, log out, forgot/reset password and email verification (needs a server with a database; the app still works fully without an account).
 - Account menu while signed in; Settings > Account & privacy has consent toggles, **Download my data** (JSON export) and **Delete my account** (password required).
 - Password reset and verification emails are only sent when an email provider is configured. Otherwise the app says it cannot confirm that a message was sent.
-- Safety data is not yet stored on the server; contacts, consent-gated sync and server-side features arrive in later phases.
+- When signed in with a configured backend, trusted contacts, SOS records (including Test_Mode runs, stored with mode `test` and no deliveries), journeys, incident reports and consent changes are stored per account through the offline Sync_Queue. A record shows "synced (backend acknowledged)" only after a 2xx answer; that never means a message reached a person. On first sign-in the app asks before importing data already on the device. Importing an export file never restores consent as granted.
+- Not yet on the server: conversations, AI memory, cycle data (Phase D).

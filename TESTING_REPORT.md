@@ -142,3 +142,40 @@ Two earlier script failures were test-script mistakes, not app defects: another 
 | CSRF | PASS: login POST without `x-csrf-token` returns 403; with the token and an allowed Origin returns 200; a disallowed Origin (`http://evil.example`) returns 403. |
 ### Not tested in this phase
 Real Postgres or Neon, a deployed Vercel preview, real email delivery (Resend), Safari/Firefox, and the file saved by the browser download.
+
+## v2 Phase C: server-side contacts, SOS, journeys, incidents, resources, consent
+### Automated checks
+| Check | Result |
+|---|---|
+| `npm install`, `npm run build` (`tsc -b` + vite build + prerender) | PASS |
+| `tsc -p server/tsconfig.json --noEmit`, `tsc -p api/tsconfig.json --noEmit` | PASS |
+| Full `vitest run`, run twice | PASS both times: 41 files, 294 tests (about 6 to 7 minutes each; the PGlite files dominate) |
+| `npx drizzle-kit generate` | "No schema changes, nothing to migrate" (snapshots 0000 to 0003 match `db/schema.ts`) |
+
+Test stability: `db/migrations.test.ts` ("rolls back everything when a migration statement fails") had timed out under load. `vite.config.ts` now sets `testTimeout` and `hookTimeout` to 90 s and `maxWorkers: 4`. Both full runs passed with no timeouts.
+
+### Defects found and fixed in this checkpoint
+1. Privacy: importing an export file restored consent records as recorded, so a file could switch `ai_memory`, `location_sharing` and other purposes on. `api/_lib/users/import.ts` now stores every imported consent as `revoked` (purpose, policy version and date kept); the user must grant each purpose again. `docs/EXPORT_FORMAT.md` and `API_DOCUMENTATION.md` updated; new test in `server/usersImport.test.ts`; the round-trip property test compares consent with state normalised to `revoked`.
+2. Sync: a record queued while a sync pass was already running (for example right after the first-sign-in import) waited for the 60 s timer, and a pass that was already running swallowed the "force + check sign-in" request made on page load, so after a reload the panel said "local only" and a new SOS record was not sent. `processQueue` now re-runs once after the current pass when it is called during one, keeping `force`. Regression test added to `src/services/syncService.test.ts`.
+3. Sync queue order: queue records created in the same millisecond could be sent in random order (the "syncs incidents and consent changes" test depended on it). `enqueue` now uses strictly increasing timestamps.
+### End-to-end in headless Google Chrome (puppeteer-core, system Chrome, built `dist/` + Express on PGlite)
+Setup: a small Node script in /tmp served `dist/` and proxied `/api/*` to the Express server on one origin. The server was started with the same PGlite mode as `npm run server:pglite` but with a throwaway data directory in /tmp (so `.data/` stayed untouched), a generated `ENCRYPTION_KEY` and `ALLOWED_ORIGINS=http://localhost:8080`. Server-side checks used `fetch` with the session cookie inside the page.
+
+| Scenario | Result |
+|---|---|
+| Sign up, land on dashboard | PASS |
+| First sign-in import modal appears when local contacts existed before sign-in; clicking Import sends them (contact visible via `GET /api/contacts`) | PASS |
+| Contact added while signed in appears server-side | PASS |
+| Sync panel shows "synced (backend acknowledged)" only after a 2xx: with the page answering `POST /api/contacts` with a simulated 500 the record stayed "pending", after the simulated failure was lifted and "Sync now" was pressed it showed synced and existed server-side | PASS (the 500 was injected in the browser, not produced by the real server) |
+| SOS TEST run (Test_Mode on): server event has `mode: "test"`, `deliveryStatus: "not_attempted"`, empty `deliveries`, no contact ids | PASS (no geolocation was granted, so the location-unavailable path was used) |
+| Incident created in the UI syncs (`GET /api/incidents` lists it) | PASS |
+| Offline (CDP `offlineConditions`): new contact stays "pending" and is not on the server | PASS |
+| Back online: the pending contact syncs automatically | PASS |
+| User B (separate browser context): empty lists; `GET /api/contacts/:id`, `/api/sos/:id`, `/api/incidents/:id` for user A's ids return 404 | PASS |
+| Journey created in the UI syncs | NOT TESTED in the browser (covered by server and unit tests only) |
+| Consent toggle in Settings syncs | NOT TESTED in the browser |
+| Import of an export file in the browser | NOT TESTED in the browser (covered by `server/usersImport.test.ts`) |
+| Browser console errors during the runs | None (`pageerror` list empty) |
+
+### Not tested in Phase C
+Real Postgres or Neon, a deployed preview, a real SMS or push provider, geolocation with permission granted, Safari and Firefox.

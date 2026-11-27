@@ -20,3 +20,11 @@ export const contactUpdateSchema = z
   .strict()
   .refine((v) => Object.keys(v).length > 0, 'empty_update');
 export type ContactUpdateInput = z.infer<typeof contactUpdateSchema>;
+
+export const contactVerifyRequestSchema = z
+  .object({ channel: z.enum(['sms', 'email'], 'invalid_value').optional() })
+  .strict();
+
+export const contactVerifyConfirmSchema = z
+  .object({ code: z.string('invalid_type').regex(/^\d{6}$/, 'invalid_code') })
+  .strict();

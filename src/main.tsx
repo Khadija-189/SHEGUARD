@@ -29,7 +29,7 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   });
 }
 
-// Process the Sync_Queue on start and whenever connectivity returns (no-op without VITE_SYNC_ENDPOINT).
+// Process the Sync_Queue on start and whenever connectivity returns (sends only when signed in and the backend database is configured).
 startSyncService();
 createRoot(root).render(
   <StrictMode>

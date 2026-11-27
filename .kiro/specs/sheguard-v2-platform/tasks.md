@@ -38,64 +38,64 @@ Convert the design into incremental coding tasks across Phases A–G. Each phase
   - [ ]* 4.4 Write unit tests for the sitemap-generation function (given a route list, output contains each URL once) and the `noindex` route-list function
     - _Requirements: 24.3, 24.4_
 
-- [-] 5. Phase A checkpoint
+- [x] 5. Phase A checkpoint
   - Run `npm run build` and `npm test`; verify responsive layout at 360px/768px/1280px and that prerendered Public_Site HTML contains the page `h1` without executing JavaScript; ensure all tests pass, ask the user if questions arise
   - Commit as one logical change: "Phase A: brand, design system, redesign, SEO"
 
-- [ ] 6. Phase B setup: database schema and migrations
-  - [~] 6.1 Add `drizzle-orm`, `drizzle-kit`, `@neondatabase/serverless`, `@node-rs/argon2`, `zod` as dependencies; create `db/schema.ts` with all tables from `design.md`'s Data Models section, including constraints and indexes
+- [x] 6. Phase B setup: database schema and migrations
+  - [x] 6.1 Add `drizzle-orm`, `drizzle-kit`, `@neondatabase/serverless`, `@node-rs/argon2`, `zod` as dependencies; create `db/schema.ts` with all tables from `design.md`'s Data Models section, including constraints and indexes
     - _Requirements: 8.2, 8.4_
-  - [~] 6.2 Generate and commit `db/migrations/0001_init.sql` via `drizzle-kit generate`; write `db/migrate.ts` to apply pending migrations in order inside a transaction
+  - [x] 6.2 Generate and commit `db/migrations/0001_init.sql` via `drizzle-kit generate`; write `db/migrate.ts` to apply pending migrations in order inside a transaction
     - _Requirements: 8.3_
   - [ ]* 6.3 Write database tests that apply the Migration_Set to an empty test database and assert every foreign key, uniqueness constraint (including the single-primary-contact partial index) and documented index exists
     - _Requirements: 8.4, 27.5_
-  - [~] 6.4 Add `docker-compose.yml` (postgres:16-alpine) and `docs/LOCAL_DEV.md` documenting the one command sequence to run the app and API locally against it
+  - [x] 6.4 Add `docker-compose.yml` (postgres:16-alpine) and `docs/LOCAL_DEV.md` documenting the one command sequence to run the app and API locally against it
     - _Requirements: 8.5, 8.6_
 
-- [ ] 7. Phase B: API core library
-  - [~] 7.1 Implement `api/_lib/db.ts` (Drizzle client singleton over the Neon serverless driver, `not_configured` state when `DATABASE_URL` is unset), `api/_lib/crypto.ts` (Argon2id hash/verify, AES-256-GCM encrypt/decrypt, SHA-256 token hashing)
+- [x] 7. Phase B: API core library
+  - [x] 7.1 Implement `api/_lib/db.ts` (Drizzle client singleton over the Neon serverless driver, `not_configured` state when `DATABASE_URL` is unset), `api/_lib/crypto.ts` (Argon2id hash/verify, AES-256-GCM encrypt/decrypt, SHA-256 token hashing)
     - _Requirements: 8.1, 8.7_
   - [ ]* 7.2 Write property test for Property 1 (password hashes never store plaintext) and Property 4 (reset/verification tokens never stored in plaintext)
     - **Property 1: Password hashes never store plaintext**
     - **Property 4: Reset and verification tokens are never stored in plaintext**
     - **Validates: Requirements 6.1, 6.9**
-  - [~] 7.3 Implement `api/_lib/session.ts` (httpOnly/Secure/SameSite=Lax cookie issuance and verification middleware) and `api/_lib/audit.ts` (`writeAuditLog`)
+  - [x] 7.3 Implement `api/_lib/session.ts` (httpOnly/Secure/SameSite=Lax cookie issuance and verification middleware) and `api/_lib/audit.ts` (`writeAuditLog`)
     - _Requirements: 6.2, 6.4, 7.1, 7.10, 7.11_
-  - [~] 7.4 Implement `api/_lib/rateLimit.ts` (Postgres-backed token bucket per client+route) and a CSRF check (Origin header + token) applied as middleware on state-changing routes
+  - [x] 7.4 Implement `api/_lib/rateLimit.ts` (Postgres-backed token bucket per client+route) and a CSRF check (Origin header + token) applied as middleware on state-changing routes
     - _Requirements: 7.6, 7.8_
   - [ ]* 7.5 Write property test for Property 7 (rate limiting trips at the configured threshold)
     - **Property 7: Rate limiting trips at the configured threshold**
     - **Validates: Requirements 7.6**
-  - [~] 7.6 Implement `api/_lib/validation/*.ts` zod schemas for auth, contacts, journeys, incidents, resources, consent request shapes
+  - [x] 7.6 Implement `api/_lib/validation/*.ts` zod schemas for auth, contacts, journeys, incidents, resources, consent request shapes
     - _Requirements: 7.5_
   - [ ]* 7.7 Write property test for Property 6 (invalid request bodies rejected before handler logic runs) using generated malformed payloads per schema
     - **Property 6: Invalid request bodies are rejected before handler logic runs**
     - **Validates: Requirements 7.5**
 
-- [ ] 8. Phase B: authentication routes
-  - [~] 8.1 Implement `api/auth/signup.ts`, `login.ts`, `logout.ts` using `api/_lib/session.ts` and `api/_lib/crypto.ts`; wire security headers (CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, HSTS) in the shared Express app
+- [x] 8. Phase B: authentication routes
+  - [x] 8.1 Implement `api/auth/signup.ts`, `login.ts`, `logout.ts` using `api/_lib/session.ts` and `api/_lib/crypto.ts`; wire security headers (CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, HSTS) in the shared Express app
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 7.3, 7.9_
   - [ ]* 8.2 Write property test for Property 2 (login failure is indistinguishable)
     - **Property 2: Login failure is indistinguishable**
     - **Validates: Requirements 6.3**
-  - [~] 8.3 Implement `api/_lib/providers/email.ts` (`EmailProvider` interface, `ResendEmailProvider`, `NullEmailProvider`) and `api/auth/request-reset.ts`, `reset.ts`, `verify-email.ts`
+  - [x] 8.3 Implement `api/_lib/providers/email.ts` (`EmailProvider` interface, `ResendEmailProvider`, `NullEmailProvider`) and `api/auth/request-reset.ts`, `reset.ts`, `verify-email.ts`
     - _Requirements: 6.5, 6.6, 6.7, 6.8_
   - [ ]* 8.4 Write property test for Property 3 (password reset invalidates all sessions)
     - **Property 3: Password reset invalidates all sessions**
     - **Validates: Requirements 6.6**
-  - [~] 8.5 Implement `api/users/export.ts` and `api/users/delete.ts` (data export file, account deletion retaining only a content-free Audit_Log entry) and the consent management/privacy settings pages in the client
+  - [x] 8.5 Implement `api/users/export.ts` and `api/users/delete.ts` (data export file, account deletion retaining only a content-free Audit_Log entry) and the consent management/privacy settings pages in the client
     - _Requirements: 6.10, 6.11, 6.12_
-  - [~] 8.6 Extend `/api/health` to report configuration state (Database, LLM, Vision, Notification, email, Private_Storage, Routing) without exposing secrets
+  - [x] 8.6 Extend `/api/health` to report configuration state (Database, LLM, Vision, Notification, email, Private_Storage, Routing) without exposing secrets
     - _Requirements: 8.12_
   - [ ]* 8.7 Write API integration tests (supertest) for signup/login/logout/reset flows and authorization 401/403 responses against the local test database
     - _Requirements: 7.3, 7.4, 27.4_
 
-- [~] 9. Phase B checkpoint
+- [x] 9. Phase B checkpoint
   - Run `npm run build`, `npm test`, TypeScript type checking for `api/`; verify security headers and CSRF protection on a running preview; ensure all tests pass, ask the user if questions arise
   - Commit as one logical change: "Phase B: backend, database and authentication"
 
-- [ ] 10. Phase C: contacts, consent and ownership authorization
-  - [~] 10.1 Implement `api/contacts/index.ts`, `[id].ts`, `verify.ts` (CRUD, phone validation, primary-contact invariant, verification state) and `api/consent/index.ts`
+- [x] 10. Phase C: contacts, consent and ownership authorization
+  - [x] 10.1 Implement `api/contacts/index.ts`, `[id].ts`, `verify.ts` (CRUD, phone validation, primary-contact invariant, verification state) and `api/consent/index.ts`
     - _Requirements: 19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 19.7, 19.8, 6.12_
   - [ ]* 10.2 Write property test for Property 15 (contact phone number validation) and Property 16 (exactly one primary contact is preserved)
     - **Property 15: Contact phone number validation**
@@ -105,26 +105,26 @@ Convert the design into incremental coding tasks across Phases A–G. Each phase
     - **Property 5: Cross-user ownership isolation**
     - **Validates: Requirements 7.2**
 
-- [ ] 11. Phase C: SOS, journeys and incidents persistence
-  - [~] 11.1 Implement `api/sos/index.ts`/`[id].ts` (Emergency_Event storage with mode/location-consent/Delivery_Status fields), `api/journeys/index.ts`/`[id].ts`/`checkins.ts`, and `api/incidents/index.ts`/`[id].ts`
+- [x] 11. Phase C: SOS, journeys and incidents persistence
+  - [x] 11.1 Implement `api/sos/index.ts`/`[id].ts` (Emergency_Event storage with mode/location-consent/Delivery_Status fields), `api/journeys/index.ts`/`[id].ts`/`checkins.ts`, and `api/incidents/index.ts`/`[id].ts`
     - _Requirements: 9.1, 16.1, 16.7, 16.8, 16.10, 18.1, 18.3, 18.4, 21.1, 21.7_
-  - [~] 11.2 Implement `api/_lib/providers/storage.ts` (`BlobStorage` interface, `VercelBlobStorage`, `NullStorage`) and `api/incidents/attachments.ts` with signed-URL generation (5-minute expiry) and metadata-stripping/warning for uploaded images
+  - [x] 11.2 Implement `api/_lib/providers/storage.ts` (`BlobStorage` interface, `VercelBlobStorage`, `NullStorage`) and `api/incidents/attachments.ts` with signed-URL generation (5-minute expiry) and metadata-stripping/warning for uploaded images
     - _Requirements: 21.2, 21.3, 21.4, 21.5, 21.8, 21.9
   - [ ]* 11.3 Write property test for Property 18 (signed attachment URLs expire) using a mocked clock
     - **Property 18: Signed attachment URLs expire**
     - **Validates: Requirements 21.3**
-  - [~] 11.4 Implement `api/resources/index.ts`/`[id].ts`/`verify.ts` (Resource_Entry CRUD restricted to Admin_Users, verification writes an Audit_Log entry)
+  - [x] 11.4 Implement `api/resources/index.ts`/`[id].ts`/`verify.ts` (Resource_Entry CRUD restricted to Admin_Users, verification writes an Audit_Log entry)
     - _Requirements: 20.1, 20.2, 20.4, 20.5, 20.6, 20.7, 20.8_
   - [ ]* 11.5 Write property test for Property 17 (unverified labeling is a pure function of source and verification date)
     - **Property 17: Unverified labeling is a pure function of source and verification date**
     - **Validates: Requirements 20.3**
 
-- [ ] 12. Phase C: client offline queue and import flow
-  - [~] 12.1 Extend `src/services/syncService.ts` and the `syncQueue` IndexedDB store so queued contact/SOS/journey/incident/consent records are sent to the new API routes when connectivity returns, marked "pending" until confirmed, and kept with an error state and retry/delete on rejection
+- [x] 12. Phase C: client offline queue and import flow
+  - [x] 12.1 Extend `src/services/syncService.ts` and the `syncQueue` IndexedDB store so queued contact/SOS/journey/incident/consent records are sent to the new API routes when connectivity returns, marked "pending" until confirmed, and kept with an error state and retry/delete on rejection
     - _Requirements: 9.2, 9.3, 9.4_
-  - [~] 12.2 Implement the first-sign-in IndexedDB-to-account import flow (explicit user confirmation before import) and the "Local-only mode – data stays on this device" persistent label
+  - [x] 12.2 Implement the first-sign-in IndexedDB-to-account import flow (explicit user confirmation before import) and the "Local-only mode – data stays on this device" persistent label
     - _Requirements: 8.8, 8.9, 8.10_
-  - [~] 12.3 Implement export/import file generation reusing `api/users/export.ts` and a client import screen for re-importing into an empty account
+  - [x] 12.3 Implement export/import file generation reusing `api/users/export.ts` and a client import screen for re-importing into an empty account
     - _Requirements: 9.7_
   - [ ]* 12.4 Write property test for Property 8 (export then import round-trips a User's data)
     - **Property 8: Export then import round-trips a User's data**
@@ -132,7 +132,7 @@ Convert the design into incremental coding tasks across Phases A–G. Each phase
   - [ ]* 12.5 Write integration tests confirming SOS preparation, Test_Mode, Offline_Safety_Mode and the Emergency Services directory remain usable without a Session
     - _Requirements: 9.5_
 
-- [~] 13. Phase C checkpoint
+- [-] 13. Phase C checkpoint
   - Run `npm run build`, `npm test`; verify offline-to-online sync against the local test database on a running preview; ensure all tests pass, ask the user if questions arise
   - Commit as one logical change: "Phase C: server-side contacts, SOS, journeys, incidents, resources, consent"
 

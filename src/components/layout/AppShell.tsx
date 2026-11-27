@@ -6,6 +6,8 @@ import NavSidebar from './NavSidebar';
 import NavBottomBar from './NavBottomBar';
 import Footer from './Footer';
 import AccountMenu from './AccountMenu';
+import LocalOnlyLabel from './LocalOnlyLabel';
+import ImportLocalDataPrompt from './ImportLocalDataPrompt';
 import FloatingSosButton from './FloatingSosButton';
 
 const HTML_LANG = { en: 'en', ur: 'ur', 'ur-roman': 'ur-Latn' } as const;
@@ -33,6 +35,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         {!isDesktop && <NavBottomBar />}
         <AccountMenu />
+        <LocalOnlyLabel />
+        <ImportLocalDataPrompt />
         <div id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 pb-28">
           {children}
         </div>
