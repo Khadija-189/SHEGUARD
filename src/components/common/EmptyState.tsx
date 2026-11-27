@@ -14,7 +14,7 @@ export default function EmptyState({ title, description, action }: Props) {
     <div className="flex flex-col items-center gap-2 rounded-card bg-white p-6 text-center shadow-card">
       <Inbox aria-hidden="true" className="h-8 w-8 text-brand-600" />
       <p className="font-semibold">{title ?? t('common.empty')}</p>
-      {description && <p className="text-sm text-plum-700">{description}</p>}
+      {description && <p className="text-sm text-brand-700">{description}</p>}
       {action}
     </div>
   );

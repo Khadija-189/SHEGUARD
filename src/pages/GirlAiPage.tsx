@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Button, PageHeader, Badge, FormField, controlClass, focusRing } from '../components/ui';
 import ChatWindow, { type UiMessage } from '../components/girlAi/ChatWindow';
 import TopicSuggestions from '../components/girlAi/TopicSuggestions';
 import HelpMeDecideModal from '../components/girlAi/HelpMeDecideModal';
@@ -100,14 +101,14 @@ export default function GirlAiPage() {
 
   return (
     <main className="space-y-4">
-      <h1 className="text-2xl font-bold">Girl AI — Your Personal Support Companion</h1>
-      <p>A safe space to talk, understand and find support.</p>
-      <p role="status" data-testid="mode-label" className="text-sm font-semibold">
-        Mode: {proxy ? PROXY_LABEL : LOCAL_DEMO_LABEL}
+      <PageHeader title="Girl AI — Your Personal Support Companion" description="A safe space to talk, understand and find support." />
+      <p role="status" data-testid="mode-label" className="text-sm font-semibold text-brand-800">
+        <Badge variant={proxy ? 'success' : 'neutral'}>Mode: {proxy ? PROXY_LABEL : LOCAL_DEMO_LABEL}</Badge>
       </p>
       <label className="flex items-center gap-2 text-sm">
         <input
           type="checkbox"
+          className={`h-5 w-5 shrink-0 accent-brand-700 ${focusRing}`}
           data-testid="save-conversations-toggle"
           checked={saving}
           onChange={(e) => toggleSaving(e.target.checked)}
@@ -115,37 +116,24 @@ export default function GirlAiPage() {
         Save conversations on this device (off by default)
       </label>
       <TopicSuggestions onPick={(t) => void send(t)} disabled={typing} />
-      <div className="flex gap-2">
-        <button
-          type="button"
-          onClick={() => setModalOpen(true)}
-          className="rounded-lg bg-pink-600 px-4 py-2 font-bold text-white"
-        >
+      <div className="flex flex-wrap gap-2">
+        <Button variant="danger" onClick={() => setModalOpen(true)}>
           I Don't Know What To Do
-        </button>
-        <button
-          type="button"
-          onClick={() => setMessages([])}
-          className="rounded-lg border border-plum-700 px-4 py-2"
-        >
+        </Button>
+        <Button variant="secondary" onClick={() => setMessages([])}>
           Clear chat
-        </button>
+        </Button>
       </div>
       <ChatWindow messages={messages as (UiMessage & ChatMessage)[]} typing={typing} />
-      <form onSubmit={onSubmit} className="flex gap-2">
-        <label htmlFor="girl-ai-input" className="sr-only">
-          Your message
-        </label>
-        <input
-          id="girl-ai-input"
-          value={input}
-          maxLength={2000}
-          onChange={(e) => setInput(e.target.value)}
-          className="flex-1 rounded-lg border border-plum-700 bg-white px-3 py-2"
-        />
-        <button type="submit" disabled={typing} className="rounded-lg bg-plum-700 px-4 py-2 font-semibold text-white">
+      <form onSubmit={onSubmit} className="flex items-end gap-2">
+        <div className="min-w-0 flex-1">
+          <FormField label="Your message">
+            <input id="girl-ai-input" value={input} maxLength={2000} onChange={(e) => setInput(e.target.value)} className={controlClass} />
+          </FormField>
+        </div>
+        <Button type="submit" disabled={typing}>
           Send
-        </button>
+        </Button>
       </form>
       <HelpMeDecideModal open={modalOpen} onClose={() => setModalOpen(false)} onChoose={(p) => void send(p)} />
     </main>

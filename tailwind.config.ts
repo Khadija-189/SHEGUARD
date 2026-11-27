@@ -4,13 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        plum: { 50: '#faf5fb', 100: '#f1e4f4', 700: '#5b2262', 800: '#4a1a52', 900: '#3b1342' },
-        brand: { 500: '#8e44ad', 600: '#7b3a99', 700: '#6a3185' },
-        lavender: { 50: '#f7f3fc', 100: '#ede4f8', 200: '#dccdf1' },
-        accent: { 500: '#d6307f', 600: '#be2670', 700: '#a11e5e' },
+        brand: {
+          50: 'var(--color-brand-50)',
+          600: 'var(--color-brand-600)',
+          700: 'var(--color-brand-700)',
+          800: 'var(--color-brand-800)',
+          900: 'var(--color-brand-900)',
+        },
+        gold: { 500: 'var(--color-gold-500)', 600: 'var(--color-gold-600)' },
+        blush: { 100: 'var(--color-blush-100)' },
+        ivory: { 50: 'var(--color-ivory-50)' },
       },
-      borderRadius: { card: '1rem' },
-      boxShadow: { card: '0 2px 10px rgba(74, 26, 82, 0.08)' },
+      borderRadius: { card: 'var(--radius-card)' },
+      boxShadow: { card: 'var(--shadow-card)' },
     },
   },
   plugins: [],

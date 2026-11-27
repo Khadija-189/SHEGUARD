@@ -7,6 +7,7 @@ import {
   type PinFieldError,
   type PinFieldErrors,
 } from '../../services/pinService';
+import { Alert, Button, Card, FormField, controlClass } from '../ui';
 
 const ERROR_TEXT: Record<PinFieldError, string> = {
   pin_format: 'Use 4 to 8 digits (numbers only).',
@@ -71,106 +72,104 @@ export default function PinSettingsPanel() {
   const digitsOnly = (v: string) => v.replace(/\D/g, '').slice(0, 8);
 
   return (
-    <section className="mt-6 rounded-2xl border border-purple-200 p-4" data-testid="pin-panel">
-      <h2 className="text-lg font-semibold">PINs (optional)</h2>
-      <p className="mt-1 text-sm">
+    <Card data-testid="pin-panel" className="space-y-3">
+      <h2 className="text-lg font-bold">PINs (optional)</h2>
+      <p className="text-sm">
         Set a normal PIN and a discreet PIN, each 4 to 8 digits and different from each other. They
         are stored on this device only as salted hashes. Setting PINs does not lock the app. The
         discreet PIN only demonstrates a workflow: it shows a normal-looking screen and saves a
         test-style record on this device. It does not send or deliver any alert.
       </p>
-
-      <form onSubmit={onSave} className="mt-3 space-y-2" data-testid="pin-setup-form">
-        <label className="block text-sm">
-          Normal PIN
+      <form onSubmit={onSave} className="space-y-3" data-testid="pin-setup-form">
+        <FormField label="Normal PIN">
           <input
             type="password"
             inputMode="numeric"
             autoComplete="off"
             data-testid="pin-normal"
-            className="mt-1 block w-full rounded border p-2"
+            className={controlClass}
             value={normalPin}
             onChange={(e) => setNormalPin(digitsOnly(e.target.value))}
           />
-        </label>
+        </FormField>
         {errors.normalPin && (
-          <p role="alert" data-testid="pin-normal-error" className="text-sm text-red-700">
-            {ERROR_TEXT[errors.normalPin]}
-          </p>
+          <div data-testid="pin-normal-error">
+            <Alert variant="error">{ERROR_TEXT[errors.normalPin]}</Alert>
+          </div>
         )}
-        <label className="block text-sm">
-          Discreet PIN
+        <FormField label="Discreet PIN">
           <input
             type="password"
             inputMode="numeric"
             autoComplete="off"
             data-testid="pin-duress"
-            className="mt-1 block w-full rounded border p-2"
+            className={controlClass}
             value={duressPin}
             onChange={(e) => setDuressPin(digitsOnly(e.target.value))}
           />
-        </label>
+        </FormField>
         {errors.duressPin && (
-          <p role="alert" data-testid="pin-duress-error" className="text-sm text-red-700">
-            {ERROR_TEXT[errors.duressPin]}
-          </p>
+          <div data-testid="pin-duress-error">
+            <Alert variant="error">{ERROR_TEXT[errors.duressPin]}</Alert>
+          </div>
         )}
-        <button type="submit" data-testid="pin-save" className="rounded bg-purple-700 px-3 py-2 text-white">
+        <Button type="submit" data-testid="pin-save">
           Save PINs
-        </button>
+        </Button>
         {saved && (
-          <p role="status" data-testid="pin-saved" className="text-sm">
-            PINs saved on this device.
-          </p>
+          <div data-testid="pin-saved">
+            <Alert variant="success">PINs saved on this device.</Alert>
+          </div>
         )}
       </form>
-
-      <div className="mt-4 rounded-xl bg-purple-50 p-3" data-testid="pin-test">
-        <h3 className="font-semibold">Test PIN (practice only)</h3>
+      <div className="space-y-2 rounded-lg bg-blush-100 p-3" data-testid="pin-test">
+        <h3 className="font-bold">Test PIN (practice only)</h3>
         <p className="text-sm">
           This is a test. Nothing is sent and the app is not locked. Enter a PIN to see what it would do.
         </p>
         {!configured ? (
-          <p className="mt-2 text-sm" data-testid="pin-test-unset">
+          <p className="text-sm" data-testid="pin-test-unset">
             Save both PINs first to try the test.
           </p>
         ) : (
-          <form onSubmit={onTest} className="mt-2 flex gap-2">
-            <input
-              type="password"
-              inputMode="numeric"
-              autoComplete="off"
-              aria-label="PIN to test"
-              data-testid="pin-test-input"
-              className="block w-full rounded border p-2"
-              value={testPin}
-              onChange={(e) => setTestPin(digitsOnly(e.target.value))}
-            />
-            <button type="submit" data-testid="pin-test-run" className="rounded border px-3 py-2">
+          <form onSubmit={onTest} className="flex items-end gap-2">
+            <div className="min-w-0 flex-1">
+              <FormField label="PIN to test">
+                <input
+                  type="password"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  data-testid="pin-test-input"
+                  className={controlClass}
+                  value={testPin}
+                  onChange={(e) => setTestPin(digitsOnly(e.target.value))}
+                />
+              </FormField>
+            </div>
+            <Button type="submit" variant="secondary" data-testid="pin-test-run">
               Test PIN
-            </button>
+            </Button>
           </form>
         )}
-
         {view.kind === 'normal' && (
-          <p role="status" data-testid="pin-result-normal" className="mt-2 text-sm">
+          <p role="status" data-testid="pin-result-normal" className="text-sm">
             Test result: this is the normal PIN. In an unlock flow the app would open normally.
           </p>
         )}
         {view.kind === 'invalid' && (
-          <p role="status" data-testid="pin-result-invalid" className="mt-2 text-sm">
+          <p role="status" data-testid="pin-result-invalid" className="text-sm">
             Test result: this PIN does not match either saved PIN.
           </p>
         )}
         {view.kind === 'duress' && (
-          <div role="status" data-testid="pin-result-duress" className="mt-2 space-y-2 text-sm">
+          <div role="status" data-testid="pin-result-duress" className="space-y-2 text-sm">
             <p>
               Test result: this is the discreet PIN. This is what would happen: a normal-looking screen
               is shown (below) and a test-style record is saved on this device only. No alert was sent
               or delivered.
             </p>
-            <div data-testid="pin-neutral-view" className="rounded border bg-white p-3">
-              <p className="font-medium">Home</p>
+            <div data-testid="pin-neutral-view" className="rounded-lg border border-brand-700 bg-white p-3">
+              <p className="font-semibold">Home</p>
               <p>Welcome back. Nothing new to show.</p>
             </div>
             <p data-testid="pin-duress-recorded">
@@ -181,6 +180,6 @@ export default function PinSettingsPanel() {
           </div>
         )}
       </div>
-    </section>
+    </Card>
   );
 }

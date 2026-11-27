@@ -1,3 +1,4 @@
+import { Badge, Button, Card } from '../ui';
 import { useCallback, useEffect, useState } from 'react';
 import {
   displayStatus,
@@ -50,33 +51,27 @@ export default function SyncStatusPanel() {
   };
 
   return (
-    <section className="mt-4" aria-labelledby="sync-status-heading" data-testid="sync-status-panel">
-      <h2 id="sync-status-heading" className="text-lg font-semibold">
+    <Card aria-labelledby="sync-status-heading" data-testid="sync-status-panel" className="space-y-2">
+      <h2 id="sync-status-heading" className="text-lg font-bold">
         Sync status
       </h2>
-      <p className="mt-1 text-sm" data-testid="sync-mode">
+      <p className="text-sm" data-testid="sync-mode">
         {configured
           ? 'A sync endpoint is configured. Records stay pending until the backend acknowledges them. Sync does not mean any message was delivered to a person.'
           : 'No sync endpoint is configured. Records are saved on this device only (local only).'}
       </p>
       {configured && (
-        <button
-          type="button"
-          className="mt-2 rounded border px-3 py-1 text-sm"
-          onClick={syncNow}
-          disabled={busy || !online}
-          data-testid="sync-now"
-        >
+        <Button variant="secondary" onClick={syncNow} disabled={busy || !online} data-testid="sync-now">
           {busy ? 'Syncing…' : 'Sync now'}
-        </button>
+        </Button>
       )}
-      {configured && !online && <p className="mt-1 text-sm">You are offline. Records will be retried when you are back online.</p>}
+      {configured && !online && <p className="text-sm">You are offline. Records will be retried when you are back online.</p>}
       {records.length === 0 ? (
-        <p className="mt-2 text-sm" data-testid="sync-empty">
+        <p className="text-sm" data-testid="sync-empty">
           No queued records.
         </p>
       ) : (
-        <ul className="mt-2 space-y-1 text-sm">
+        <ul className="space-y-2 text-sm">
           {records.map((r) => {
             const status = displayStatus(r);
             return (
@@ -84,23 +79,23 @@ export default function SyncStatusPanel() {
                 <span>
                   {r.entityType} {r.operation}
                 </span>
-                <span className="font-medium" data-testid="sync-record-status">
-                  {LABELS[status]}
+                <span data-testid="sync-record-status">
+                  <Badge variant={status === 'error' ? 'error' : status === 'synced' ? 'success' : 'neutral'}>{LABELS[status]}</Badge>
                 </span>
-                {r.lastError && status === 'error' && <span>(error: {r.lastError})</span>}
-                <button
-                  type="button"
-                  className="rounded border px-2 py-0.5"
+                {r.lastError && status === 'error' && <span className="break-words">(error: {r.lastError})</span>}
+                <Button
+                  variant="secondary"
+                  className="min-h-[44px] px-3 py-1 text-sm"
                   onClick={() => void removeFromQueue(r.id)}
                   aria-label={`Remove queued ${r.entityType} ${r.operation} record`}
                 >
                   Remove
-                </button>
+                </Button>
               </li>
             );
           })}
         </ul>
       )}
-    </section>
+    </Card>
   );
 }

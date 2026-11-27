@@ -1,5 +1,5 @@
 import { useLanguage } from '../../i18n';
-import { EmptyState } from '../common';
+import { EmptyState } from '../ui';
 import type { TrustedContact } from '../../types';
 import ContactCard from './ContactCard';
 

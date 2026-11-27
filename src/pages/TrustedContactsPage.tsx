@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLanguage } from '../i18n';
-import { ConfirmDialog, ErrorState, LoadingState } from '../components/common';
+import { ConfirmDialog, ErrorState } from '../components/common';
+import { LoadingState, PageHeader } from '../components/ui';
 import { ContactForm, ContactList } from '../components/contacts';
 import {
   createContact,
@@ -56,8 +57,7 @@ export default function TrustedContactsPage() {
 
   return (
     <main className="space-y-4">
-      <h1 className="text-2xl font-bold">{t('page.contacts')}</h1>
-      <p className="text-sm text-plum-700">{t('contacts.localNote')}</p>
+      <PageHeader title={t('page.contacts')} description={t('contacts.localNote')} />
       <ContactForm contact={editing} onSubmit={handleSubmit} onCancel={editing ? () => setEditing(null) : undefined} />
       {failed ? (
         <ErrorState onRetry={() => void refresh()} />

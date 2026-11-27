@@ -1,5 +1,5 @@
-import { useEffect, useId } from 'react';
 import { Link } from 'react-router-dom';
+import { Button, Modal, focusRing } from '../ui';
 export const HELP_CATEGORIES = [
   { id: 'danger', label: 'Immediate physical danger', prompt: '' },
   { id: 'harassment', label: 'Harassment or threats', prompt: 'I am being harassed or threatened and need guidance.' },
@@ -13,54 +13,52 @@ interface Props {
   onClose: () => void;
   onChoose: (prompt: string) => void;
 }
+
+const linkBase = `inline-flex min-h-[44px] items-center rounded-full px-4 py-2 font-semibold ${focusRing}`;
+
 export default function HelpMeDecideModal({ open, onClose, onChoose }: Props) {
-  const titleId = useId();
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
-  if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-plum-900/60 p-4">
-      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="w-full max-w-md rounded-card bg-white p-6 shadow-card">
-        <h2 id={titleId} className="text-lg font-bold">I Don't Know What To Do</h2>
-        <p className="mb-3 text-sm">Choose what is closest to your situation.</p>
-        <ul className="space-y-2">
-          {HELP_CATEGORIES.map((c) => (
-            <li key={c.id}>
-              {c.id === 'danger' ? (
-                <div className="rounded-lg border-2 border-pink-600 p-3">
-                  <p className="mb-2 font-bold">{c.label}</p>
-                  <div className="flex flex-wrap gap-2">
-                    <Link to="/sos" onClick={onClose} className="rounded-lg bg-pink-600 px-3 py-2 font-bold text-white">
-                      Open SOS
-                    </Link>
-                    <Link to="/emergency-services" onClick={onClose} className="rounded-lg border border-plum-700 px-3 py-2 font-semibold">
-                      Emergency Services
-                    </Link>
-                  </div>
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => {
-                    onChoose(c.prompt);
-                    onClose();
-                  }}
-                  className="w-full rounded-lg border border-plum-700 px-3 py-2 text-start"
-                >
-                  {c.label}
-                </button>
-              )}
-            </li>
-          ))}
-        </ul>
-        <button type="button" onClick={onClose} className="mt-4 rounded-lg border border-plum-700 px-4 py-2">
+    <Modal
+      open={open}
+      title="I Don't Know What To Do"
+      onClose={onClose}
+      footer={
+        <Button variant="secondary" onClick={onClose}>
           Close
-        </button>
-      </div>
-    </div>
+        </Button>
+      }
+    >
+      <p className="mb-3 text-sm">Choose what is closest to your situation.</p>
+      <ul className="space-y-2">
+        {HELP_CATEGORIES.map((c) => (
+          <li key={c.id}>
+            {c.id === 'danger' ? (
+              <div className="rounded-lg border-2 border-red-700 p-3">
+                <p className="mb-2 font-bold">{c.label}</p>
+                <div className="flex flex-wrap gap-2">
+                  <Link to="/sos" onClick={onClose} className={`${linkBase} bg-red-700 text-white hover:bg-red-800`}>
+                    Open SOS
+                  </Link>
+                  <Link to="/emergency-services" onClick={onClose} className={`${linkBase} border border-brand-700 bg-ivory-50 text-brand-700 hover:bg-blush-100`}>
+                    Emergency Services
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              <Button
+                variant="secondary"
+                className="w-full justify-start rounded-lg text-start"
+                onClick={() => {
+                  onChoose(c.prompt);
+                  onClose();
+                }}
+              >
+                {c.label}
+              </Button>
+            )}
+          </li>
+        ))}
+      </ul>
+    </Modal>
   );
 }

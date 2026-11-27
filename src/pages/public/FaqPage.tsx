@@ -1,0 +1,21 @@
+import { Card } from '../../components/ui';
+import { PageBody, PageHero } from '../../components/public';
+import { FAQ } from './content';
+
+export default function FaqPage() {
+  return (
+    <>
+      <PageHero title="FAQ" intro="Straight answers about what SHEGUARD does." />
+      <PageBody>
+        <div className="space-y-3">
+          {FAQ.map((item) => (
+            <Card as="article" key={item.q}>
+              <h2 className="font-bold">{item.q}</h2>
+              <p className="mt-1 text-sm">{item.a}</p>
+            </Card>
+          ))}
+        </div>
+      </PageBody>
+    </>
+  );
+}

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n';
+import { Alert, Button, Card, FormField, PageHeader, controlClass, focusRing } from '../components/ui';
 import {
   addServiceEntry,
   deleteServiceEntry,
@@ -124,137 +125,95 @@ export default function ResourceAdminPage() {
     }
   };
 
-  const inputCls = 'w-full rounded-lg border border-plum-700 bg-white px-3 py-2';
-  const btnCls = 'rounded-lg border border-plum-700 bg-white px-3 py-2';
-
   return (
     <main className="space-y-4" data-testid="resource-admin-page">
-      <h1 className="text-2xl font-bold">Resource Admin</h1>
-      <p role="note" className="rounded-card border border-accent-600 bg-white p-3 text-sm">
-        Local-only admin tool. There is no authentication: anyone using this device can change these entries, and
-        changes stay on this device. A shared organization admin dashboard is planned for the future.
-      </p>
+      <PageHeader title="Resource Admin" />
+      <div role="note">
+        <Alert variant="warning">
+          Local-only admin tool. There is no authentication: anyone using this device can change these entries, and
+          changes stay on this device. A shared organization admin dashboard is planned for the future.
+        </Alert>
+      </div>
       <p>
-        <Link to="/emergency-services" className="underline">
+        <Link to="/emergency-services" className={`font-semibold text-brand-700 underline ${focusRing}`}>
           {t('page.emergencyServices')}
         </Link>
       </p>
-
-      <form onSubmit={(e) => void onSubmit(e)} className="space-y-3" noValidate aria-label="Resource entry form">
-        <h2 className="text-xl font-semibold">{editingId ? 'Edit entry' : 'Add entry'}</h2>
-        <div>
-          <label htmlFor="ra-category">Category</label>
-          <select
-            id="ra-category"
-            className={inputCls}
-            value={form.category}
-            aria-invalid={!!fieldErrors.category}
-            onChange={(e) => setForm({ ...form, category: e.target.value as ServiceCategory | '' })}
-          >
-            <option value="">Select a category</option>
-            {SERVICE_CATEGORIES.map((c) => (
-              <option key={c} value={c}>
-                {t(`services.category.${c}`)}
-              </option>
-            ))}
-          </select>
-          {fieldErrors.category && (
-            <p role="alert" className="text-sm text-red-700">
-              {fieldErrors.category}
-            </p>
-          )}
-        </div>
-        <div>
-          <label htmlFor="ra-name">Name</label>
-          <input
-            id="ra-name"
-            className={inputCls}
-            value={form.name}
-            aria-invalid={!!fieldErrors.name}
-            onChange={(e) => setForm({ ...form, name: e.target.value })}
-          />
-          {fieldErrors.name && (
-            <p role="alert" className="text-sm text-red-700">
-              {fieldErrors.name}
-            </p>
-          )}
-        </div>
-        <div>
-          <label htmlFor="ra-number">Phone number</label>
-          <input
-            id="ra-number"
-            className={inputCls}
-            value={form.number}
-            onChange={(e) => setForm({ ...form, number: e.target.value })}
-          />
-        </div>
-        <div>
-          <label htmlFor="ra-region">Region</label>
-          <input
-            id="ra-region"
-            className={inputCls}
-            value={form.region}
-            onChange={(e) => setForm({ ...form, region: e.target.value })}
-          />
-        </div>
-        <div>
-          <label htmlFor="ra-description">Description</label>
-          <textarea
-            id="ra-description"
-            className={inputCls}
-            value={form.description}
-            onChange={(e) => setForm({ ...form, description: e.target.value })}
-          />
-        </div>
-        <p className="text-sm">Saving an entry sets it to unverified until you mark it verified.</p>
-        <div className="flex gap-2">
-          <button type="submit" className={btnCls}>
-            {editingId ? 'Save changes' : 'Add entry'}
-          </button>
-          {editingId && (
-            <button type="button" className={btnCls} onClick={reset}>
-              Cancel
-            </button>
-          )}
-        </div>
+      <form onSubmit={(e) => void onSubmit(e)} noValidate aria-label="Resource entry form">
+        <Card title={editingId ? 'Edit entry' : 'Add entry'} className="space-y-3">
+          <FormField label="Category" error={fieldErrors.category}>
+            <select
+              id="ra-category"
+              className={controlClass}
+              value={form.category}
+              onChange={(e) => setForm({ ...form, category: e.target.value as ServiceCategory | '' })}
+            >
+              <option value="">Select a category</option>
+              {SERVICE_CATEGORIES.map((c) => (
+                <option key={c} value={c}>
+                  {t(`services.category.${c}`)}
+                </option>
+              ))}
+            </select>
+          </FormField>
+          <FormField label="Name" error={fieldErrors.name}>
+            <input id="ra-name" className={controlClass} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+          </FormField>
+          <FormField label="Phone number">
+            <input id="ra-number" className={controlClass} value={form.number} onChange={(e) => setForm({ ...form, number: e.target.value })} />
+          </FormField>
+          <FormField label="Region">
+            <input id="ra-region" className={controlClass} value={form.region} onChange={(e) => setForm({ ...form, region: e.target.value })} />
+          </FormField>
+          <FormField label="Description">
+            <textarea
+              id="ra-description"
+              className={controlClass}
+              value={form.description}
+              onChange={(e) => setForm({ ...form, description: e.target.value })}
+            />
+          </FormField>
+          <p className="text-sm">Saving an entry sets it to unverified until you mark it verified.</p>
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit">{editingId ? 'Save changes' : 'Add entry'}</Button>
+            {editingId && (
+              <Button variant="secondary" onClick={reset}>
+                Cancel
+              </Button>
+            )}
+          </div>
+        </Card>
       </form>
-
-      <section aria-labelledby="ra-io" className="space-y-2">
-        <h2 id="ra-io" className="text-xl font-semibold">
+      <Card aria-labelledby="ra-io" className="space-y-3">
+        <h2 id="ra-io" className="text-lg font-bold">
           Export and import
         </h2>
-        <div className="flex flex-wrap items-center gap-2">
-          <button type="button" className={btnCls} onClick={() => void onExport()}>
+        <div>
+          <Button variant="secondary" onClick={() => void onExport()}>
             Export JSON
-          </button>
-          <label htmlFor="ra-import" className="font-semibold">
-            Import JSON (replaces all entries)
-          </label>
+          </Button>
+        </div>
+        <FormField label="Import JSON (replaces all entries)">
           <input
             id="ra-import"
             ref={fileRef}
             type="file"
             accept="application/json,.json"
             data-testid="resource-import-input"
+            className={`${controlClass} text-sm`}
             onChange={(e) => void onImport(e)}
           />
-        </div>
+        </FormField>
         {importError && (
-          <p role="alert" data-testid="resource-import-error" className="text-sm text-red-700">
-            {importError}
-          </p>
+          <div data-testid="resource-import-error">
+            <Alert variant="error">{importError}</Alert>
+          </div>
         )}
-      </section>
-
-      {status && (
-        <p role="status" className="text-sm">
-          {status}
-        </p>
-      )}
-      {loadError && <p role="alert">Could not load entries.</p>}
-
-      <section aria-labelledby="ra-list" className="space-y-2">
-        <h2 id="ra-list" className="text-xl font-semibold">
+      </Card>
+      {status && <Alert variant="success">{status}</Alert>}
+      {loadError && <Alert variant="error">Could not load entries.</Alert>}
+      <Card aria-labelledby="ra-list" className="space-y-2">
+        <h2 id="ra-list" className="text-lg font-bold">
           Entries ({entries.length})
         </h2>
         {entries.length === 0 ? (
@@ -262,9 +221,9 @@ export default function ResourceAdminPage() {
         ) : (
           <ul className="space-y-2">
             {entries.map((en) => (
-              <li key={en.id} className="rounded-card border border-plum-700 bg-white p-3">
-                <p className="font-semibold">{en.name}</p>
-                <p className="text-sm">
+              <li key={en.id} className="rounded-lg border border-brand-700 bg-white p-3">
+                <p className="break-words font-semibold">{en.name}</p>
+                <p className="break-words text-sm">
                   {t(`services.category.${en.category}`)}
                   {en.region ? ` · ${en.region}` : ''}
                   {en.number ? ` · ${en.number}` : ''}
@@ -275,21 +234,21 @@ export default function ResourceAdminPage() {
                     : 'Unverified'}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
-                  <button type="button" className={btnCls} onClick={() => startEdit(en)}>
+                  <Button variant="secondary" onClick={() => startEdit(en)}>
                     Edit
-                  </button>
-                  <button type="button" className={btnCls} onClick={() => void onVerify(en)}>
+                  </Button>
+                  <Button variant="secondary" onClick={() => void onVerify(en)}>
                     Mark verified
-                  </button>
-                  <button type="button" className={btnCls} onClick={() => void onDelete(en)}>
+                  </Button>
+                  <Button variant="danger" onClick={() => void onDelete(en)}>
                     Delete
-                  </button>
+                  </Button>
                 </div>
               </li>
             ))}
           </ul>
         )}
-      </section>
+      </Card>
     </main>
   );
 }

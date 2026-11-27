@@ -11,7 +11,7 @@ export default function OnlineIndicator() {
     <span
       role="status"
       className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-medium ${
-        online ? 'bg-lavender-100 text-plum-800' : 'bg-plum-800 text-white'
+        online ? 'bg-blush-100 text-brand-800' : 'bg-brand-800 text-white'
       }`}
     >
       <Icon aria-hidden="true" className="h-4 w-4" />

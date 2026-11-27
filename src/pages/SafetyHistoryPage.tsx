@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLanguage } from '../i18n';
-import { ConfirmDialog, EmptyState, ErrorState, LoadingState } from '../components/common';
+import { ConfirmDialog, ErrorState } from '../components/common';
+import { Badge, Button, Card, EmptyState, LoadingState, PageHeader } from '../components/ui';
 import { deleteHistoryEntry, listHistory, type HistoryEntry } from '../services/historyService';
 import { subscribeSync } from '../services/syncService';
 
@@ -57,8 +58,7 @@ export default function SafetyHistoryPage() {
 
   return (
     <main className="space-y-4">
-      <h1 className="text-2xl font-bold">{t('page.history')}</h1>
-      <p className="text-sm text-plum-700">{t('history.localNote')}</p>
+      <PageHeader title={t('page.history')} description={t('history.localNote')} />
       {failed ? (
         <ErrorState onRetry={() => void refresh()} />
       ) : entries === null ? (
@@ -68,27 +68,29 @@ export default function SafetyHistoryPage() {
       ) : (
         <ul className="space-y-3">
           {entries.map((e) => (
-            <li key={e.key} className="flex items-start justify-between gap-3 rounded-card bg-white p-4 shadow-card">
-              <div className="space-y-1">
+            <li key={e.key}>
+              <Card as="div" className="flex items-start justify-between gap-3">
+              <div className="min-w-0 space-y-1">
                 <p className="text-xs font-semibold uppercase text-brand-700">{t(KIND_KEYS[e.kind])}</p>
-                <p className="font-semibold">{e.kind === 'sos' ? t(`history.sos.${e.sosStatus}`) : e.title}</p>
-                <p className="text-sm text-plum-700">
+                <p className="break-words font-semibold">{e.kind === 'sos' ? t(`history.sos.${e.sosStatus}`) : e.title}</p>
+                <p className="text-sm text-brand-700">
                   <time dateTime={e.timestamp}>{formatTime(e.timestamp)}</time>
                 </p>
-                <span className="inline-block rounded-full bg-brand-50 px-2 py-0.5 text-xs text-brand-700">
-                  {t(SYNC_KEYS[e.sync])}
-                </span>
+                <div>
+                  <Badge variant={e.sync === 'error' ? 'error' : e.sync === 'synced' ? 'success' : 'neutral'}>{t(SYNC_KEYS[e.sync])}</Badge>
+                </div>
               </div>
               {e.deletable && (
-                <button
-                  type="button"
+                <Button
+                  variant="danger"
                   onClick={() => setPendingDelete(e)}
                   aria-label={`${t('history.deleteAction')}: ${e.kind === 'sos' ? t(`history.sos.${e.sosStatus}`) : e.title}`}
-                  className="rounded-full border border-accent-700 px-3 py-1 text-sm text-accent-700"
+                  className="shrink-0"
                 >
                   {t('common.delete')}
-                </button>
+                </Button>
               )}
+              </Card>
             </li>
           ))}
         </ul>

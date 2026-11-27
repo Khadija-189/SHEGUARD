@@ -1,5 +1,7 @@
-import { Route, Routes } from 'react-router-dom';
+import { Outlet, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout';
+import { PublicLayout } from './components/public';
+import { NoIndexSeo } from './seo';
 import {
   AboutPage,
   DashboardPage,
@@ -18,12 +20,33 @@ import {
   SosPage,
   TrustedContactsPage,
 } from './pages';
+import { ContactPage, FaqPage, FeaturesPage, HowItWorksPage, PrivacySecurityPage, SafetyPage } from './pages/public';
+
+function AppShellLayout() {
+  return (
+    <AppShell>
+      <NoIndexSeo />
+      <Outlet />
+    </AppShell>
+  );
+}
 
 export default function App() {
   return (
-    <AppShell>
-      <Routes>
+    <Routes>
+      {/* Public_Site: marketing layout, no in-app navigation or floating SOS. */}
+      <Route element={<PublicLayout />}>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/features" element={<FeaturesPage />} />
+        <Route path="/how-it-works" element={<HowItWorksPage />} />
+        <Route path="/safety" element={<SafetyPage />} />
+        <Route path="/privacy-and-security" element={<PrivacySecurityPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/faq" element={<FaqPage />} />
+        <Route path="/pricing" element={<PricingPage />} />
+      </Route>
+      <Route element={<AppShellLayout />}>
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/sos" element={<SosPage />} />
         <Route path="/girl-ai" element={<GirlAiPage />} />
@@ -36,10 +59,8 @@ export default function App() {
         <Route path="/incident-documentation" element={<IncidentDocumentationPage />} />
         <Route path="/history" element={<SafetyHistoryPage />} />
         <Route path="/settings" element={<SettingsPage />} />
-        <Route path="/pricing" element={<PricingPage />} />
-        <Route path="/about" element={<AboutPage />} />
         <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </AppShell>
+      </Route>
+    </Routes>
   );
 }

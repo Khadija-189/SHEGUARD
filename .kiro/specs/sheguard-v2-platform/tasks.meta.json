@@ -1,0 +1,535 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Phase A setup: brand asset pipeline and design tokens": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766283947
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766345305
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766856190
+      }
+    ],
+    "2.1 Create `src/components/ui/` primitives (`Button`, `Card`, `FormField`, `Modal`, `Alert`, `Badge`) with visible labels, focus-visible rings and documented contrast ratios; re-export existing `LoadingState`/`EmptyState`/`ErrorState` under a unified props contract": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766285763
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766864793
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795767368158
+      }
+    ],
+    "2.3 Implement `NavSidebar` and refactor `AppShell.tsx`/`NavBottomBar` behind a `useMediaQuery('(min-width: 1024px)')` breakpoint": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766286433
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766865772
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795767369402
+      }
+    ],
+    "3. Phase A: redesign pages with UI_Kit and Brand_Palette": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766288186
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795767386799
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795771527516
+      }
+    ],
+    "4.1 Build/extend Public_Site pages (home hero+sections, features, how-it-works, safety, privacy-and-security, about, contact, FAQ, pricing) with honesty-status badges where features depend on configuration": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766289090
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795767388669
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795770331846
+      }
+    ],
+    "4.2 Add `react-helmet-async` (or equivalent) per-route `title`/meta-description/canonical/OG/Twitter-card/JSON-LD, and `public/robots.txt` + a generated `/sitemap.xml` build step listing Public_Site URLs; set `noindex` on authenticated/admin/auth routes": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766290845
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795771534450
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795771990432
+      }
+    ],
+    "4.3 Write `scripts/prerender.mjs` that renders each Public_Site route to static HTML into `dist/` as a `postbuild` step, and document the prerendering-vs-SPA decision and justification already captured in `design.md`": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766291310
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795771998514
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795772331711
+      }
+    ],
+    "5. Phase A checkpoint": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766291799
+      },
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795772345406
+      }
+    ],
+    "6.1 Add `drizzle-orm`, `drizzle-kit`, `@neondatabase/serverless`, `@node-rs/argon2`, `zod` as dependencies; create `db/schema.ts` with all tables from `design.md`'s Data Models section, including constraints and indexes": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766292403
+      }
+    ],
+    "6.2 Generate and commit `db/migrations/0001_init.sql` via `drizzle-kit generate`; write `db/migrate.ts` to apply pending migrations in order inside a transaction": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766293077
+      }
+    ],
+    "6.4 Add `docker-compose.yml` (postgres:16-alpine) and `docs/LOCAL_DEV.md` documenting the one command sequence to run the app and API locally against it": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766293607
+      }
+    ],
+    "7.1 Implement `api/_lib/db.ts` (Drizzle client singleton over the Neon serverless driver, `not_configured` state when `DATABASE_URL` is unset), `api/_lib/crypto.ts` (Argon2id hash/verify, AES-256-GCM encrypt/decrypt, SHA-256 token hashing)": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766294072
+      }
+    ],
+    "7.3 Implement `api/_lib/session.ts` (httpOnly/Secure/SameSite=Lax cookie issuance and verification middleware) and `api/_lib/audit.ts` (`writeAuditLog`)": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766294761
+      }
+    ],
+    "7.4 Implement `api/_lib/rateLimit.ts` (Postgres-backed token bucket per client+route) and a CSRF check (Origin header + token) applied as middleware on state-changing routes": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766295281
+      }
+    ],
+    "7.6 Implement `api/_lib/validation/*.ts` zod schemas for auth, contacts, journeys, incidents, resources, consent request shapes": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766296455
+      }
+    ],
+    "8.1 Implement `api/auth/signup.ts`, `login.ts`, `logout.ts` using `api/_lib/session.ts` and `api/_lib/crypto.ts`; wire security headers (CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, HSTS) in the shared Express app": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766297043
+      }
+    ],
+    "8.3 Implement `api/_lib/providers/email.ts` (`EmailProvider` interface, `ResendEmailProvider`, `NullEmailProvider`) and `api/auth/request-reset.ts`, `reset.ts`, `verify-email.ts`": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766297741
+      }
+    ],
+    "8.5 Implement `api/users/export.ts` and `api/users/delete.ts` (data export file, account deletion retaining only a content-free Audit_Log entry) and the consent management/privacy settings pages in the client": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766298257
+      }
+    ],
+    "8.6 Extend `/api/health` to report configuration state (Database, LLM, Vision, Notification, email, Private_Storage, Routing) without exposing secrets": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766299214
+      }
+    ],
+    "9. Phase B checkpoint": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766299779
+      }
+    ],
+    "10.1 Implement `api/contacts/index.ts`, `[id].ts`, `verify.ts` (CRUD, phone validation, primary-contact invariant, verification state) and `api/consent/index.ts`": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766300300
+      }
+    ],
+    "11.1 Implement `api/sos/index.ts`/`[id].ts` (Emergency_Event storage with mode/location-consent/Delivery_Status fields), `api/journeys/index.ts`/`[id].ts`/`checkins.ts`, and `api/incidents/index.ts`/`[id].ts`": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766300857
+      }
+    ],
+    "11.2 Implement `api/_lib/providers/storage.ts` (`BlobStorage` interface, `VercelBlobStorage`, `NullStorage`) and `api/incidents/attachments.ts` with signed-URL generation (5-minute expiry) and metadata-stripping/warning for uploaded images": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766301354
+      }
+    ],
+    "11.4 Implement `api/resources/index.ts`/`[id].ts`/`verify.ts` (Resource_Entry CRUD restricted to Admin_Users, verification writes an Audit_Log entry)": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766302545
+      }
+    ],
+    "12.1 Extend `src/services/syncService.ts` and the `syncQueue` IndexedDB store so queued contact/SOS/journey/incident/consent records are sent to the new API routes when connectivity returns, marked \"pending\" until confirmed, and kept with an error state and retry/delete on rejection": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766303662
+      }
+    ],
+    "12.2 Implement the first-sign-in IndexedDB-to-account import flow (explicit user confirmation before import) and the \"Local-only mode – data stays on this device\" persistent label": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766304420
+      }
+    ],
+    "12.3 Implement export/import file generation reusing `api/users/export.ts` and a client import screen for re-importing into an empty account": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766305009
+      }
+    ],
+    "13. Phase C checkpoint": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766305905
+      }
+    ],
+    "14.1 Implement `api/conversations/index.ts`/`[id].ts`/`messages.ts` (per-user conversation storage, rename/delete) and extend `api/chat.ts` to persist messages in Account_Mode while keeping the existing `/api/chat` contract": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766306482
+      }
+    ],
+    "14.2 Build the Safety_Rules system-prompt constructor shared by `api/chat.ts` and `api/_lib/providers/llm.ts`": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766307010
+      }
+    ],
+    "14.4 Extend `api/_lib/providers/llm.ts` with per-User Girl_AI rate limiting, timeout handling and Local_Demo_Mode labeling (not-configured / error fallback)": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766307549
+      }
+    ],
+    "14.5 Implement `api/memory/index.ts`/`[id].ts` gated on a granted AI-memory Consent_Record, with propose-then-approve flow and delete-all": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766307977
+      }
+    ],
+    "14.6 Implement `api/cycle/index.ts`/`[id].ts` with date validation, symptom-based professional-consultation suggestion, delete-all and export inclusion, gated client sharing-with-Girl_AI toggle": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766308480
+      }
+    ],
+    "15.1 Implement `api/_lib/providers/vision.ts` and image-upload consent/validation flow (content-signature + size checks server-side, client type/size rejection messages, no retention unless the user saves it)": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766309068
+      }
+    ],
+    "15.2 Implement voice input/output (`useSpeechRecognition`, `useSpeechSynthesis` hooks) with unsupported-browser and denied-microphone fallbacks, and the voice-call-style screen (mute/end/speaker/state)": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766309993
+      }
+    ],
+    "15.3 Implement `Avatar.tsx`, `useSpeechAmplitude.ts` (boundary-event viseme approximation with fixed-rate fallback) and `useMicAmplitude.ts` (AnalyserNode-driven listening animation), honoring `prefers-reduced-motion` and pausing while hidden": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766310731
+      }
+    ],
+    "16. Phase D checkpoint": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766311657
+      }
+    ],
+    "17.1 Implement `api/_lib/providers/notification.ts` (`NotificationProvider` interface, `TwilioProvider`, `NullNotificationProvider`) and wire `api/sos/index.ts` to offer provider sends only when configured and the contact is verified/consented": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766312507
+      }
+    ],
+    "17.2 Implement `api/notifications/webhooks/twilio.ts` verifying `X-Twilio-Signature` before any Delivery_Status update, storing one `notification_deliveries` row per contact": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766313093
+      }
+    ],
+    "18.1 Implement `api/cron/check-ins.ts` (Check_In_Job sweep marking overdue check-ins \"missed\" and triggering the notification workflow) and add the `crons` entry to `vercel.json`": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766313476
+      }
+    ],
+    "18.3 Implement `api/_lib/providers/routing.ts` (`RoutingProvider` interface, `OsrmProvider`, `NullProvider`) and wire the Journey Planner page to show route/distance when configured, \"Not configured\" label otherwise": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766314755
+      }
+    ],
+    "18.4 Display the last Check_In_Job run time on the Journey Planner page and the \"awaiting configuration\" labeling when no provider/scheduler is set": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766315228
+      }
+    ],
+    "19. Phase E checkpoint": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766316059
+      }
+    ],
+    "20.1 Implement `api/admin/users.ts` (list/suspend/reactivate/change role), `api/admin/resources.ts`, `api/admin/flags.ts`, `api/admin/plans.ts`, `api/admin/analytics.ts`, `api/admin/health.ts`, all enforcing the `admin` Role server-side": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766317135
+      }
+    ],
+    "20.2 Seed `plans` (Free/Premium/Organization) in a migration and enforce Girl_AI daily message limits server-side via `usage_counters`; label Premium/Organization billing \"Planned – not implemented\" in the client with no checkout UI": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766317764
+      }
+    ],
+    "20.3 Implement `api/support-tickets/index.ts` and the signed-in Support_Ticket form/status view, and wire `api/contact.ts` form submission (Public_Site) to create a Support_Ticket, with the \"awaiting configuration\" contact-email fallback when the API is not configured": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766319595
+      }
+    ],
+    "20.4 Build the client Admin_Dashboard pages (user management, resources, flags, plans, usage/analytics, tickets, system health) consuming the admin routes and `/api/health`": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766321207
+      }
+    ],
+    "20.5 Implement analytics-consent-gated event collection (no third-party trackers) and aggregate-only analytics display": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766323059
+      }
+    ],
+    "21. Phase F checkpoint": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766323575
+      }
+    ],
+    "22.1 Add `npm run lint` (ESLint configuration) and run it; fix reported issues; run full TypeScript type checking for `src/`, `server/` and `api/`": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766324140
+      }
+    ],
+    "22.2 Write/extend API integration tests covering authentication, authorization isolation across every resource type, rate limiting and Audit_Log writes for every sensitive action listed in Requirement 7.10": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766325265
+      }
+    ],
+    "22.3 Verify security headers (CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, HSTS) are present on the Production_Domain configuration and `.env.example` files document every environment variable with its honesty status when unset": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766325805
+      }
+    ],
+    "23.1 Add Playwright (or, if its browser install is blocked, `puppeteer-core` pointed at the installed system Chrome) and write e2e specs for sign-up, login, SOS Test_Mode (asserting no network/provider calls), Girl_AI local-demo fallback, and logout": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766326381
+      }
+    ],
+    "23.2 Add `@axe-core/playwright` accessibility checks for each Public_Site page and a representative authenticated page, and viewport checks at 360px/768px/1280px for no horizontal scroll": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766327186
+      }
+    ],
+    "23.3 Write a script verifying SEO metadata (unique title/description/canonical/OG/JSON-LD) and `/sitemap.xml`/`/robots.txt` content against the built output": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766327943
+      }
+    ],
+    "23.4 Run the `lighthouse` CLI against a local preview for home and dashboard at mobile/desktop if headless Chrome is available in the execution environment, writing scores to `docs/LIGHTHOUSE.md`; otherwise record in `docs/LIGHTHOUSE.md` that it was not run and why": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766328459
+      }
+    ],
+    "23.5 Record the production bundle size per chunk from the Phase G build output into the Final_Report draft": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766329167
+      }
+    ],
+    "24. Phase G checkpoint": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766329759
+      }
+    ],
+    "25.1 Update `vercel.json` so the SPA rewrite explicitly excludes `^/api/` and add the Vercel Cron entry for `api/cron/check-ins.ts`; document required Vercel dashboard environment variables in `docs/DEPLOYMENT.md`": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766330558
+      }
+    ],
+    "25.2 Write a script that, given a base URL, issues HTTP requests to the home page, `/api/health`, `/sitemap.xml`, `/robots.txt` and `/manifest.webmanifest`, and fails loudly (non-zero exit, printed reason) if any check fails, for use before reporting deployment success": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766331688
+      }
+    ],
+    "25.3 Write `docs/NATIVE_ASSESSMENT.md` from the design's Native Android/iOS Feasibility table, marking every capability \"Not implemented or requires platform support – requires native development\"": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766332323
+      }
+    ],
+    "25.4 Write/maintain `docs/STATUS.md` assigning one of the three honesty statuses to every v2 capability listed in the requirements document": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766332879
+      }
+    ],
+    "26.1 Assemble the Final_Report containing the fourteen required items (architecture, pages redesigned, CSS/UI improvements, features implemented, features needing credentials, database changes, security improvements, SEO improvements, tests and results, build status, Vercel status, limitations, environment variables, native-only features), stating as passed only checks actually run with their outputs, and assigning one of the three honesty statuses to every listed feature": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795766333627
+      }
+    ],
+    "2. Phase A: UI_Kit components": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795767370058
+      }
+    ],
+    "4. Phase A: Public_Site pages and SEO layer": [
+      {
+        "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795772332678
+      }
+    ]
+  }
+}

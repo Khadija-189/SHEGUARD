@@ -1,5 +1,7 @@
 import { useLanguage } from '../i18n';
 import ComingSoonBadge from '../components/common/ComingSoonBadge';
+import { Card } from '../components/ui';
+import { PageHero } from '../components/public';
 
 interface PlanFeature {
   label: string;
@@ -59,38 +61,43 @@ const PLANS: Plan[] = [
 export default function PricingPage() {
   const { t } = useLanguage();
   return (
-    <main>
-      <h1 className="text-2xl font-bold">{t('page.pricing')}</h1>
-      <p className="mt-2">
-        Plan details are informational only. No payment is taken, no payment details are collected, and no
-        subscription is active.
-      </p>
-      <div className="mt-4 grid gap-4 md:grid-cols-3">
-        {PLANS.map((plan) => (
-          <section
-            key={plan.id}
-            aria-labelledby={`plan-${plan.id}`}
-            data-testid={`plan-${plan.id}`}
-            className="rounded-2xl border p-4"
-          >
-            <h2 id={`plan-${plan.id}`} className="text-xl font-semibold">
-              {plan.name}
-            </h2>
-            <p className="mt-1">{plan.summary}</p>
-            <ul className="mt-3 space-y-2">
-              {plan.features.map((f) => (
-                <li key={f.label} className="flex items-center gap-2">
-                  <span>{f.label}</span>
-                  {f.comingSoon && <ComingSoonBadge />}
-                </li>
-              ))}
-            </ul>
-            <button type="button" disabled className="mt-4 w-full cursor-not-allowed rounded-xl border px-3 py-2 opacity-70">
-              {plan.cta}
-            </button>
-          </section>
-        ))}
-      </div>
-    </main>
+    <>
+      <PageHero
+        title={t('page.pricing')}
+        intro="Plan details are informational only. No payment is taken, no payment details are collected, and no subscription is active."
+      />
+      <main className="mx-auto max-w-6xl px-4 py-10">
+        <div className="grid gap-4 md:grid-cols-3">
+          {PLANS.map((plan) => (
+            <Card
+              key={plan.id}
+              aria-labelledby={`plan-${plan.id}`}
+              data-testid={`plan-${plan.id}`}
+              className={plan.id === 'free' ? 'border-2 border-gold-500' : ''}
+            >
+              <h2 id={`plan-${plan.id}`} className="text-xl font-semibold">
+                {plan.name}
+              </h2>
+              <p className="mt-1">{plan.summary}</p>
+              <ul className="mt-3 space-y-2">
+                {plan.features.map((f) => (
+                  <li key={f.label} className="flex items-center gap-2">
+                    <span>{f.label}</span>
+                    {f.comingSoon && <ComingSoonBadge />}
+                  </li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                disabled
+                className="mt-4 w-full cursor-not-allowed rounded-full border border-brand-700 px-3 py-2 font-semibold text-brand-700 opacity-70"
+              >
+                {plan.cta}
+              </button>
+            </Card>
+          ))}
+        </div>
+      </main>
+    </>
   );
 }

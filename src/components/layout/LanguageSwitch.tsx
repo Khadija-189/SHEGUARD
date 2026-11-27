@@ -8,7 +8,7 @@ export default function LanguageSwitch() {
       <select
         value={language}
         onChange={(e) => setLanguage(e.target.value as Language)}
-        className="rounded-full border border-brand-700 bg-white px-3 py-1 text-plum-900"
+        className="rounded-full border border-brand-700 bg-white px-3 py-1 text-brand-900"
       >
         {LANGUAGES.map((l) => (
           <option key={l} value={l}>

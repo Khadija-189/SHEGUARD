@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AlertTriangle, Bot, MapPin, Phone, Route, Users } from 'lucide-react';
 import { useLanguage } from '../i18n';
 import { EmptyState, ErrorState, LoadingState, OnlineIndicator } from '../components/common';
+import { Card as UiCard, focusRing } from '../components/ui';
 import { MoreLinks } from '../components/layout';
 import { SmsComposerPanel } from '../components/sms';
 import { requestLocation } from '../services/locationService';
@@ -68,18 +69,18 @@ async function loadData(): Promise<DashboardData> {
 
 function Card({ title, icon, children }: { title: string; icon: ReactNode; children: ReactNode }) {
   return (
-    <section className="space-y-3 rounded-card bg-white p-5 shadow-card" aria-label={title}>
+    <UiCard className="space-y-3 p-5" aria-label={title}>
       <h2 className="flex items-center gap-2 text-lg font-semibold">
         {icon}
         {title}
       </h2>
       {children}
-    </section>
+    </UiCard>
   );
 }
 
 const linkClass =
-  'inline-flex items-center rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-plum-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2';
+  `inline-flex min-h-[44px] items-center rounded-full bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800 ${focusRing}`;
 
 export default function DashboardPage() {
   const { t, language } = useLanguage();
@@ -138,7 +139,7 @@ export default function DashboardPage() {
       <header className="space-y-1">
         <h1 className="text-2xl font-bold">{t('page.dashboard')}</h1>
         <p className="text-lg font-semibold">{t('dashboard.welcome')}</p>
-        <p className="text-sm text-plum-700">{t('dashboard.welcomeSub')}</p>
+        <p className="text-sm text-brand-700">{t('dashboard.welcomeSub')}</p>
       </header>
 
       {failed && (
@@ -262,11 +263,11 @@ export default function DashboardPage() {
               <ul className="space-y-1 text-sm">
                 {data!.activity.slice(0, MAX_LISTED).map((a) => (
                   <li key={a.id}>
-                    {t(a.labelKey)} <span className="text-plum-700">({dateFmt(a.at)})</span>
+                    {t(a.labelKey)} <span className="text-brand-700">({dateFmt(a.at)})</span>
                   </li>
                 ))}
               </ul>
-              <Link to="/history" className="text-sm font-semibold text-brand-600 underline">
+              <Link to="/history" className="text-sm font-semibold text-brand-700 underline">
                 {t('dashboard.activityViewAll')}
               </Link>
             </>
@@ -296,7 +297,7 @@ export default function DashboardPage() {
                   </li>
                 ))}
               </ul>
-              <Link to="/safe-places" className="text-sm font-semibold text-brand-600 underline">
+              <Link to="/safe-places" className="text-sm font-semibold text-brand-700 underline">
                 {t('dashboard.placesManage')}
               </Link>
             </>

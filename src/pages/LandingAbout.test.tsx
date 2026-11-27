@@ -14,6 +14,14 @@ describe('LandingPage', () => {
   });
 });
 
+describe('LandingPage honesty badges', () => {
+  it('shows status badges and a legend', () => {
+    wrap(<LandingPage />);
+    expect(screen.getAllByText('Completed').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Awaiting configuration').length).toBeGreaterThan(0);
+  });
+});
+
 describe('AboutPage', () => {
   it('lists limitations, roadmap and the non-replacement disclaimer', () => {
     wrap(<AboutPage />);

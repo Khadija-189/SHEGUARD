@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useId, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useLanguage } from '../i18n';
-import { ConfirmDialog, EmptyState, ErrorState, LoadingState } from '../components/common';
+import { ConfirmDialog, ErrorState } from '../components/common';
+import { Button, Card, EmptyState, FormField, LoadingState, PageHeader, controlClass, focusRing } from '../components/ui';
 import {
   createSafePlace,
   deleteSafePlace,
@@ -27,7 +28,6 @@ function SafePlaceForm({
   onCancel?: () => void;
 }) {
   const { t } = useLanguage();
-  const id = useId();
   const [name, setName] = useState('');
   const [address, setAddress] = useState('');
   const [lat, setLat] = useState('');
@@ -58,7 +58,6 @@ function SafePlaceForm({
     }
   }
 
-  const input = 'mt-1 w-full rounded-lg border border-brand-700 p-2';
   const field = (
     key: 'name' | 'address' | 'lat' | 'lng',
     label: string,
@@ -66,42 +65,33 @@ function SafePlaceForm({
     set: (v: string) => void,
     error?: string,
   ) => (
-    <div>
-      <label htmlFor={`${id}-${key}`} className="font-medium">{label}</label>
+    <FormField label={label} error={error ? t(`places.error.${error}`) : undefined}>
       <input
-        id={`${id}-${key}`}
         value={value}
         onChange={(e) => set(e.target.value)}
         inputMode={key === 'lat' || key === 'lng' ? 'decimal' : undefined}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? `${id}-${key}-err` : undefined}
-        className={input}
+        className={controlClass}
       />
-      {error && (
-        <p id={`${id}-${key}-err`} role="alert" className="mt-1 text-sm text-accent-700">
-          {t(`places.error.${error}`)}
-        </p>
-      )}
-    </div>
+    </FormField>
   );
-
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-3 rounded-card bg-white p-4 shadow-card">
-      <h2 className="text-lg font-semibold">{place ? t('places.edit') : t('places.add')}</h2>
-      {field('name', t('places.name'), name, setName, errors.name)}
-      {field('address', t('places.address'), address, setAddress)}
-      <div className="grid gap-3 sm:grid-cols-2">
-        {field('lat', t('places.lat'), lat, setLat, errors.lat)}
-        {field('lng', t('places.lng'), lng, setLng, errors.lng)}
-      </div>
-      <div className="flex gap-2">
-        <button type="submit" className="rounded-full bg-brand-700 px-4 py-2 text-white">{t('common.save')}</button>
-        {onCancel && (
-          <button type="button" onClick={onCancel} className="rounded-full border border-brand-700 px-4 py-2 text-brand-700">
-            {t('common.cancel')}
-          </button>
-        )}
-      </div>
+    <form onSubmit={handleSubmit} noValidate>
+      <Card title={place ? t('places.edit') : t('places.add')} className="space-y-3">
+        {field('name', t('places.name'), name, setName, errors.name)}
+        {field('address', t('places.address'), address, setAddress)}
+        <div className="grid gap-3 sm:grid-cols-2">
+          {field('lat', t('places.lat'), lat, setLat, errors.lat)}
+          {field('lng', t('places.lng'), lng, setLng, errors.lng)}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button type="submit">{t('common.save')}</Button>
+          {onCancel && (
+            <Button variant="secondary" onClick={onCancel}>
+              {t('common.cancel')}
+            </Button>
+          )}
+        </div>
+      </Card>
     </form>
   );
 }
@@ -150,8 +140,7 @@ export default function SafePlacesPage() {
 
   return (
     <main className="space-y-4">
-      <h1 className="text-2xl font-bold">{t('page.safePlaces')}</h1>
-      <p className="text-sm text-plum-700">{t('places.localNote')}</p>
+      <PageHeader title={t('page.safePlaces')} description={t('places.localNote')} />
       <SafePlaceForm place={editing} onSubmit={handleSubmit} onCancel={editing ? () => setEditing(null) : undefined} />
       {failed ? (
         <ErrorState onRetry={() => void refresh()} />
@@ -162,25 +151,27 @@ export default function SafePlacesPage() {
       ) : (
         <ul className="space-y-3">
           {places.map((p) => (
-            <li key={p.id} className="space-y-1 rounded-card bg-white p-4 shadow-card">
-              <h2 className="font-semibold">{p.name}</h2>
-              {p.address && <p className="text-sm">{p.address}</p>}
+            <li key={p.id}>
+              <Card as="div" className="space-y-1">
+              <h2 className="break-words text-lg font-bold">{p.name}</h2>
+              {p.address && <p className="break-words text-sm">{p.address}</p>}
               <a
                 href={getSafePlaceLink(p)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-brand-700 underline"
+                className={`inline-block text-sm font-semibold text-brand-700 underline ${focusRing}`}
               >
                 {p.lat !== undefined && p.lng !== undefined ? t('places.openMap') : t('places.searchMap')}
               </a>
-              <div className="flex gap-2 pt-1">
-                <button type="button" onClick={() => setEditing(p)} className="rounded-full border border-brand-700 px-3 py-1 text-brand-700">
+              <div className="flex flex-wrap gap-2 pt-1">
+                <Button variant="secondary" onClick={() => setEditing(p)}>
                   {t('common.edit')}
-                </button>
-                <button type="button" onClick={() => setPendingDelete(p)} className="rounded-full border border-accent-700 px-3 py-1 text-accent-700">
+                </Button>
+                <Button variant="danger" onClick={() => setPendingDelete(p)}>
                   {t('common.delete')}
-                </button>
+                </Button>
               </div>
+              </Card>
             </li>
           ))}
         </ul>

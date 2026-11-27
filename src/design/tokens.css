@@ -1,0 +1,20 @@
+/* Design tokens sampled from the approved logo (public/brand/sheguard-logo.png). */
+:root {
+  --color-brand-50: #f3e3e6;
+  --color-brand-600: #884848;
+  --color-brand-700: #682838;
+  --color-brand-800: #580828;
+  --color-brand-900: #480818;
+  --color-gold-500: #c88868;
+  --color-gold-600: #a86858;
+  --color-blush-100: #f3e3e6;
+  --color-ivory-50: #f8f8f0;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --radius-card: 1rem;
+  --shadow-card: 0 2px 10px rgba(72, 8, 24, 0.12);
+  --motion-fast: 150ms;
+  --motion-base: 250ms;
+  --z-nav: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+}

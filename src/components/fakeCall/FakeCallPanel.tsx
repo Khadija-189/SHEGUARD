@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useLanguage } from '../../i18n';
+import { Alert, Button, Card, FormField, controlClass } from '../ui';
 import FakeCallScreen from './FakeCallScreen';
 
 /** Setup form for the fake call. Clearly labeled as a simulation. */
@@ -21,33 +22,21 @@ export default function FakeCallPanel() {
   };
 
   return (
-    <section id="fake-call" aria-labelledby="fake-call-h" data-testid="fake-call-panel" className="scroll-mt-4 space-y-2">
-      <h2 id="fake-call-h" className="text-xl font-semibold">{t('fakeCall.title')}</h2>
-      <p role="note" data-testid="fake-call-simulation-notice" className="rounded-card border border-accent-600 bg-white p-3 text-sm">
-        {t('fakeCall.simulationLabel')}
-      </p>
-      <label className="block text-sm">
-        {t('fakeCall.callerName')}
-        <input
-          className="mt-1 block w-full rounded-lg border border-plum-700 px-3 py-2"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
-      </label>
-      <label className="block text-sm">
-        {t('fakeCall.duration')}
-        <input
-          type="number"
-          min={1}
-          className="mt-1 block w-full rounded-lg border border-plum-700 px-3 py-2"
-          value={duration}
-          onChange={(e) => setDuration(e.target.value)}
-        />
-      </label>
-      {error && <p role="alert" className="text-sm">{t('fakeCall.invalid')}</p>}
-      <button type="button" className="rounded-lg border border-plum-700 px-3 py-2" onClick={start}>
+    <Card id="fake-call" aria-labelledby="fake-call-h" data-testid="fake-call-panel" className="scroll-mt-4 space-y-3">
+      <h2 id="fake-call-h" className="text-lg font-bold">{t('fakeCall.title')}</h2>
+      <div role="note" data-testid="fake-call-simulation-notice">
+        <Alert variant="info">{t('fakeCall.simulationLabel')}</Alert>
+      </div>
+      <FormField label={t('fakeCall.callerName')}>
+        <input className={controlClass} value={name} onChange={(e) => setName(e.target.value)} />
+      </FormField>
+      <FormField label={t('fakeCall.duration')}>
+        <input type="number" min={1} className={controlClass} value={duration} onChange={(e) => setDuration(e.target.value)} />
+      </FormField>
+      {error && <Alert variant="error">{t('fakeCall.invalid')}</Alert>}
+      <Button variant="secondary" onClick={start}>
         {t('fakeCall.start')}
-      </button>
+      </Button>
       {active && (
         <FakeCallScreen
           callerName={active.name}
@@ -55,6 +44,6 @@ export default function FakeCallPanel() {
           onClose={() => setActive(null)}
         />
       )}
-    </section>
+    </Card>
   );
 }

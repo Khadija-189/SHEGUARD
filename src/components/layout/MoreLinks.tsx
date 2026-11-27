@@ -13,7 +13,7 @@ export default function MoreLinks() {
           <li key={l.key}>
             <Link
               to={l.to}
-              className="inline-flex items-center rounded-full border border-brand-600 px-4 py-2 text-sm font-semibold text-brand-700 hover:bg-lavender-100"
+              className="inline-flex items-center rounded-full border border-brand-600 px-4 py-2 text-sm font-semibold text-brand-700 hover:bg-blush-100"
             >
               {t(l.labelKey)}
             </Link>

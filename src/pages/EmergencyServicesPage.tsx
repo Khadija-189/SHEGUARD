@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n';
-import { ErrorState, LoadingState } from '../components/common';
+import { ErrorState } from '../components/common';
+import { Alert, FormField, LoadingState, PageHeader, controlClass, focusRing } from '../components/ui';
 import ServiceEntryCard from '../components/services/ServiceEntryCard';
 import {
   groupByCategory,
@@ -37,41 +38,32 @@ export default function EmergencyServicesPage() {
 
   return (
     <main className="space-y-4">
-      <h1 className="text-2xl font-bold">{t('page.emergencyServices')}</h1>
-      <p>{t('services.intro')}</p>
-      <p role="note" className="rounded-card border border-accent-600 bg-white p-3 text-sm">
-        {t('services.dialerNotice')}
-      </p>
-
-      <div>
-        <label htmlFor="service-region" className="mr-2 font-semibold">
-          {t('services.regionLabel')}
-        </label>
-        <select
-          id="service-region"
-          value={region}
-          onChange={(e) => setRegion(e.target.value)}
-          className="rounded-lg border border-plum-700 bg-white px-3 py-2"
-        >
-          <option value="">{t('services.allRegions')}</option>
-          {regions.map((r) => (
-            <option key={r} value={r}>
-              {r}
-            </option>
-          ))}
-        </select>
+      <PageHeader title={t('page.emergencyServices')} description={t('services.intro')} />
+      <div role="note">
+        <Alert variant="warning">{t('services.dialerNotice')}</Alert>
       </div>
-
+      <div className="max-w-sm">
+        <FormField label={t('services.regionLabel')}>
+          <select id="service-region" value={region} onChange={(e) => setRegion(e.target.value)} className={controlClass}>
+            <option value="">{t('services.allRegions')}</option>
+            {regions.map((r) => (
+              <option key={r} value={r}>
+                {r}
+              </option>
+            ))}
+          </select>
+        </FormField>
+      </div>
       {failed && <ErrorState message={t('services.loadError')} onRetry={() => void load()} />}
       {!failed && !groups && <LoadingState />}
       {groups &&
         SERVICE_CATEGORIES.map((cat) => (
           <section key={cat} aria-labelledby={`cat-${cat}`} className="space-y-2">
-            <h2 id={`cat-${cat}`} className="text-xl font-semibold">
+            <h2 id={`cat-${cat}`} className="text-xl font-bold text-brand-800">
               {t(`services.category.${cat}`)}
             </h2>
             {groups[cat].length === 0 ? (
-              <p className="text-sm text-plum-700">{t('services.noEntries')}</p>
+              <p className="text-sm text-brand-700">{t('services.noEntries')}</p>
             ) : (
               <ul className="grid gap-3 sm:grid-cols-2">
                 {groups[cat].map((e) => (
@@ -82,7 +74,7 @@ export default function EmergencyServicesPage() {
           </section>
         ))}
       <p className="text-sm">
-        <Link to="/resources-admin" className="underline">
+        <Link to="/resources-admin" className={`underline ${focusRing}`}>
           Manage entries (Resource Admin, local-only)
         </Link>
       </p>

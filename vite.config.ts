@@ -1,10 +1,34 @@
 /// <reference types="vitest/config" />
-import { defineConfig } from 'vite';
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
+import { buildRobotsTxt, buildSitemapXml, normalizeSiteUrl } from './src/seo/routes';
+
+/** Writes dist/sitemap.xml and dist/robots.txt from the SEO route table and VITE_SITE_URL. */
+function seoFiles(): Plugin {
+  let outDir = 'dist';
+  let siteUrl = normalizeSiteUrl(undefined);
+  return {
+    name: 'sheguard-seo-files',
+    apply: 'build',
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir);
+      siteUrl = normalizeSiteUrl(loadEnv(config.mode, config.root, 'VITE_').VITE_SITE_URL ?? process.env.VITE_SITE_URL);
+    },
+    closeBundle() {
+      mkdirSync(outDir, { recursive: true });
+      writeFileSync(resolve(outDir, 'sitemap.xml'), buildSitemapXml(siteUrl));
+      writeFileSync(resolve(outDir, 'robots.txt'), buildRobotsTxt(siteUrl));
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
+    seoFiles(),
     react(),
     VitePWA({
       registerType: 'autoUpdate',
@@ -15,7 +39,9 @@ export default defineConfig({
       injectRegister: null,
       devOptions: { enabled: false },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,svg,json,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,png,svg,webp,json,webmanifest}'],
+        // The 8 MB source logo is only used to derive icons; never precache it.
+        globIgnores: ['brand/sheguard-logo.png', 'sitemap.xml', 'robots.txt'],
         navigateFallback: '/index.html',
         // API calls must never be served from the SW fallback.
         navigateFallbackDenylist: [/^\/api\//],

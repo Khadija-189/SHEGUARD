@@ -1,14 +1,14 @@
+@import './design/tokens.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
 @layer base {
   body {
-    @apply bg-lavender-50 text-plum-900 antialiased;
+    @apply bg-ivory-50 text-brand-900 antialiased;
     overflow-x: hidden;
   }
   :focus-visible {
-    outline: 3px solid #d6307f;
+    outline: 3px solid var(--color-gold-500);
     outline-offset: 2px;
   }
 }

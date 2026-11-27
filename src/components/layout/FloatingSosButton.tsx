@@ -14,7 +14,7 @@ export default function FloatingSosButton() {
       type="button"
       aria-label="Open SOS"
       onClick={() => navigate('/sos')}
-      className="fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-accent-600 text-sm font-bold text-white shadow-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-plum-900"
+      className="fixed bottom-20 right-4 z-50 lg:bottom-4 flex h-14 w-14 items-center justify-center rounded-full bg-gold-600 text-sm font-bold text-white shadow-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-900"
     >
       <span aria-hidden="true">{t('sos.button')}</span>
     </button>

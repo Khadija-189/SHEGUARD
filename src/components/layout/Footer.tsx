@@ -14,7 +14,7 @@ const LINKS = [
 export default function Footer() {
   const { t } = useLanguage();
   return (
-    <footer className="bg-plum-900 text-lavender-100">
+    <footer className="bg-brand-900 text-brand-50">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 pb-24 text-sm">
         <nav aria-label={t('footer.links')}>
           <ul className="flex flex-wrap gap-x-4 gap-y-2">

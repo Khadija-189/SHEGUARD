@@ -110,3 +110,18 @@ Native Android/iOS apps, Android overlay, background check-ins, multi-user Journ
 ## More documents
 
 [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md) · [FEATURES.md](FEATURES.md) · [TECH_STACK.md](TECH_STACK.md) · [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md) · [OFFLINE_FUNCTIONALITY.md](OFFLINE_FUNCTIONALITY.md) · [API_DOCUMENTATION.md](API_DOCUMENTATION.md) · [TESTING_REPORT.md](TESTING_REPORT.md) · [FUTURE_SCOPE.md](FUTURE_SCOPE.md) · [PRESENTATION.md](PRESENTATION.md) · [HACKATHON_PITCH.md](HACKATHON_PITCH.md) · [DEMO_GUIDE.md](DEMO_GUIDE.md) · [JUDGES_QA.md](JUDGES_QA.md)
+
+## SEO prerendering (Public_Site)
+
+`npm run build` runs `scripts/prerender.mjs` as a `postbuild` step. It builds `src/entry-server.tsx` with Vite SSR and renders each Public_Site route (the list in `src/seo/routes.ts`) with `react-dom/server` into `dist/index.html` and `dist/<route>/index.html`. Each file contains the route's `h1`, body content, title, description, canonical, Open Graph/Twitter tags and JSON-LD, with no JavaScript needed. No browser is required, so it runs on Vercel.
+
+Decision (see `.kiro/specs/sheguard-v2-platform/design.md`, "SEO strategy for the SPA"): only public marketing routes are prerendered. Authenticated routes stay client-rendered, `noindex` SPA routes. Full SSR (Next.js) was rejected because it would rewrite the routing and build system.
+
+- The client still mounts with `createRoot`. `src/main.tsx` discards the prerendered markup when the current path differs from `data-prerender`, so `/dashboard` served from the SPA fallback (`/index.html`, which is the prerendered home page) boots cleanly.
+- Vercel serves the static files before applying the SPA rewrite, so `/features` gets its own HTML while app routes fall back to `index.html`.
+- If prerendering fails, it prints a `prerender: SKIPPED` warning and leaves the normal SPA build intact.
+- `vite preview` does not serve `dist/<route>/index.html` for extensionless URLs; check with `/features/` locally.
+
+## Brand assets
+
+`public/brand/sheguard-logo.png` (8 MB) is the master logo and a build input only. `scripts/generate-brand-assets.mjs` derives the small WebP and icon files from it, and the postbuild step removes the master from `dist/` so it is never deployed or precached.

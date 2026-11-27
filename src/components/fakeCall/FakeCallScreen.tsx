@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../../i18n';
+import { Button } from '../ui';
 
 interface Props {
   callerName: string;
@@ -35,7 +36,7 @@ export default function FakeCallScreen({ callerName, durationSeconds, onClose }:
       aria-modal="true"
       aria-label={t('fakeCall.incomingLabel')}
       data-testid="fake-call-screen"
-      className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-plum-700 p-8 text-white"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-brand-700 p-8 text-white"
     >
       <div className="text-center">
         <p className="text-sm uppercase tracking-wide">
@@ -49,21 +50,13 @@ export default function FakeCallScreen({ callerName, durationSeconds, onClose }:
       </div>
       <div className="flex gap-10">
         {!answered && (
-          <button
-            type="button"
-            className="rounded-full bg-green-600 px-8 py-4 text-lg font-semibold"
-            onClick={() => setAnswered(true)}
-          >
+          <Button className="!bg-green-800 px-8 py-4 text-lg hover:!bg-green-900" onClick={() => setAnswered(true)}>
             {t('fakeCall.answer')}
-          </button>
+          </Button>
         )}
-        <button
-          type="button"
-          className="rounded-full bg-red-600 px-8 py-4 text-lg font-semibold"
-          onClick={onClose}
-        >
+        <Button variant="danger" className="px-8 py-4 text-lg" onClick={onClose}>
           {t('fakeCall.end')}
-        </button>
+        </Button>
       </div>
     </div>
   );

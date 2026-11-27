@@ -68,7 +68,7 @@ export default function SmsComposerPanel({
     if (result === 'opened') setOpened('share');
   }
 
-  const btn = 'rounded-full bg-brand-700 px-4 py-2 text-white disabled:opacity-60';
+  const btn = 'min-h-[44px] rounded-full bg-brand-700 px-4 py-2 font-semibold text-white hover:bg-brand-800 disabled:opacity-60';
   return (
     <section className="space-y-3 rounded-card bg-white p-4 shadow-card">
       {contacts.length > 0 && (

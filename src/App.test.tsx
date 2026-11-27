@@ -17,6 +17,12 @@ const ROUTES: Array<[string, string]> = [
   ['/settings', 'Profile & Settings'],
   ['/pricing', 'Pricing & Plans'],
   ['/about', 'About SHEGUARD'],
+  ['/features', 'Features'],
+  ['/how-it-works', 'How it works'],
+  ['/safety', 'Safety'],
+  ['/privacy-and-security', 'Privacy & security'],
+  ['/contact', 'Contact'],
+  ['/faq', 'FAQ'],
 ];
 
 describe('routing', () => {
@@ -28,6 +34,32 @@ describe('routing', () => {
     );
     expect(screen.getByRole('heading', { level: 1, name: heading })).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
+  });
+
+  it('public pages use the public layout with honest disabled auth buttons and no floating SOS', () => {
+    render(
+      <MemoryRouter initialEntries={['/features']}>
+        <App />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('button', { name: 'Log in' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Sign up' })).toBeDisabled();
+    expect(screen.getByText(/Account sign-up coming in Phase B/)).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument();
+    expect(screen.getAllByTestId('status-awaiting').length).toBeGreaterThan(0);
+    expect(screen.getAllByTestId('status-native').length).toBeGreaterThan(0);
+    expect(screen.getAllByTestId('status-completed').length).toBeGreaterThan(0);
+  });
+
+  it('contact page offers mailto and does not render a fake form', () => {
+    render(
+      <MemoryRouter initialEntries={['/contact']}>
+        <App />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('link', { name: /@/ }).getAttribute('href')).toMatch(/^mailto:/);
+    expect(document.querySelector('form')).toBeNull();
+    expect(screen.getByText(/awaiting backend configuration/i)).toBeInTheDocument();
   });
 
   it('renders a not-found page for unknown routes', () => {

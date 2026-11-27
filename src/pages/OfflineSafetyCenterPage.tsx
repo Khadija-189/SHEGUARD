@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../i18n';
-import { ErrorState, LoadingState } from '../components/common';
+import { ErrorState } from '../components/common';
+import { Alert, Button, Card, LoadingState, PageHeader, focusRing } from '../components/ui';
 import SyncStatusPanel from '../components/common/SyncStatusPanel';
 import NoGuaranteedDeliveryNotice from '../components/common/NoGuaranteedDeliveryNotice';
 import { MoreLinks } from '../components/layout';
@@ -60,31 +61,32 @@ export default function OfflineSafetyCenterPage() {
   };
 
   return (
-    <main className="space-y-6">
-      <h1 className="text-2xl font-bold">{t('page.offlineCenter')}</h1>
-      <p role="note" data-testid="offline-status-notice" className="rounded-card border border-accent-600 bg-white p-3 text-sm">
-        {online ? t('offline.statusOnline') : t('offline.statusOffline')}
-      </p>
+    <main className="space-y-4">
+      <PageHeader title={t('page.offlineCenter')} />
+      <div role="note" data-testid="offline-status-notice">
+        <Alert variant={online ? 'info' : 'warning'}>{online ? t('offline.statusOnline') : t('offline.statusOffline')}</Alert>
+      </div>
       <NoGuaranteedDeliveryNotice />
       {loadFailed && <ErrorState message={t('offline.loadError')} onRetry={() => window.location.reload()} />}
 
-      <section aria-labelledby="off-instr" data-testid="offline-instructions">
-        <h2 id="off-instr" className="text-xl font-semibold">{t('offline.instructionsTitle')}</h2>
+      <Card aria-labelledby="off-instr" data-testid="offline-instructions" className="space-y-2">
+        <h2 id="off-instr" className="text-lg font-bold">{t('offline.instructionsTitle')}</h2>
         <ol className="mt-2 list-decimal space-y-1 ps-6">
           {EMERGENCY_INSTRUCTION_IDS.map((id) => (
             <li key={id}>{t(`offline.instruction.${id}`)}</li>
           ))}
         </ol>
-      </section>
+      </Card>
 
-      <section aria-labelledby="off-check" data-testid="offline-checklist">
-        <h2 id="off-check" className="text-xl font-semibold">{t('offline.checklistTitle')}</h2>
+      <Card aria-labelledby="off-check" data-testid="offline-checklist" className="space-y-2">
+        <h2 id="off-check" className="text-lg font-bold">{t('offline.checklistTitle')}</h2>
         <ul className="mt-2 space-y-1">
           {CHECKLIST_ITEM_IDS.map((id) => (
             <li key={id}>
               <label className="flex items-center gap-2">
                 <input
                   type="checkbox"
+                  className={`h-5 w-5 accent-brand-700 ${focusRing}`}
                   checked={!!checklist[id]}
                   onChange={(e) => setChecklist(setChecklistItem(id, e.target.checked))}
                 />
@@ -93,10 +95,10 @@ export default function OfflineSafetyCenterPage() {
             </li>
           ))}
         </ul>
-      </section>
+      </Card>
 
-      <section aria-labelledby="off-contacts" data-testid="offline-contacts">
-        <h2 id="off-contacts" className="text-xl font-semibold">{t('offline.contactsTitle')}</h2>
+      <Card aria-labelledby="off-contacts" data-testid="offline-contacts" className="space-y-2">
+        <h2 id="off-contacts" className="text-lg font-bold">{t('offline.contactsTitle')}</h2>
         {!contacts ? (
           !loadFailed && <LoadingState />
         ) : contacts.length === 0 ? (
@@ -104,31 +106,26 @@ export default function OfflineSafetyCenterPage() {
         ) : (
           <ul className="mt-2 space-y-1">
             {contacts.map((c) => (
-              <li key={c.id}>
+              <li key={c.id} className="break-words">
                 <span className="font-medium">{c.name}</span> <span dir="ltr">{c.phone}</span>
                 {c.isPrimary && <span> ({t('offline.primary')})</span>}
               </li>
             ))}
           </ul>
         )}
-      </section>
+      </Card>
 
-      <section aria-labelledby="off-res" data-testid="offline-resources">
-        <h2 id="off-res" className="text-xl font-semibold">{t('offline.resourcesTitle')}</h2>
+      <Card aria-labelledby="off-res" data-testid="offline-resources" className="space-y-2">
+        <h2 id="off-res" className="text-lg font-bold">{t('offline.resourcesTitle')}</h2>
         <p className="text-sm" data-testid="offline-download-date">
           {download
             ? `${t('offline.downloadedOn')}: ${new Date(download.downloadedAt).toLocaleString()}`
             : t('offline.notDownloaded')}
         </p>
-        <button
-          type="button"
-          className="mt-2 rounded-lg border border-plum-700 px-3 py-2"
-          onClick={() => void onDownload()}
-          disabled={downloading}
-        >
+        <Button variant="secondary" onClick={() => void onDownload()} loading={downloading}>
           {downloading ? t('common.loading') : t('offline.downloadButton')}
-        </button>
-        {downloadFailed && <p role="alert" className="mt-1 text-sm">{t('offline.downloadError')}</p>}
+        </Button>
+        {downloadFailed && <Alert variant="error">{t('offline.downloadError')}</Alert>}
         {!online && !download && <p className="mt-1 text-sm">{t('offline.downloadNeedsData')}</p>}
         {resources && resources.length > 0 && (
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -137,16 +134,16 @@ export default function OfflineSafetyCenterPage() {
             ))}
           </ul>
         )}
-      </section>
+      </Card>
 
-      <section aria-labelledby="off-tips" data-testid="offline-tips">
-        <h2 id="off-tips" className="text-xl font-semibold">{t('offline.tipsTitle')}</h2>
+      <Card aria-labelledby="off-tips" data-testid="offline-tips" className="space-y-2">
+        <h2 id="off-tips" className="text-lg font-bold">{t('offline.tipsTitle')}</h2>
         <ul className="mt-2 list-disc space-y-1 ps-6">
           {SAFETY_TIP_IDS.map((id) => (
             <li key={id}>{t(`offline.tip.${id}`)}</li>
           ))}
         </ul>
-      </section>
+      </Card>
 
       <FakeCallPanel />
 
