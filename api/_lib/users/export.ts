@@ -1,0 +1,136 @@
+import type { Request, Response } from 'express';
+import { eq, inArray } from 'drizzle-orm';
+import {
+  aiMemory,
+  attachments,
+  checkIns,
+  consentRecords,
+  conversations,
+  cycleRecords,
+  emergencyEvents,
+  incidents,
+  journeys,
+  messages,
+  notificationDeliveries,
+  subscriptions,
+  supportTickets,
+  trustedContacts,
+  usageCounters,
+  users,
+} from '../../../db/schema.ts';
+import { writeAuditLog } from '../audit.ts';
+import { decryptField } from '../crypto.ts';
+import { getApiDb } from '../db.ts';
+import { rateLimit } from '../rateLimit.ts';
+import { requireSession } from '../session.ts';
+
+function encryptionAvailable(): boolean {
+  try {
+    decryptField(new Uint8Array(0));
+  } catch (e) {
+    // A DecryptionError means the key loaded fine; EncryptionNotConfiguredError means it did not.
+    return (e as Error).name === 'DecryptionError';
+  }
+  return true;
+}
+
+type Enc = Uint8Array | null | undefined;
+
+/** Decrypts one field, or returns null if it is absent or cannot be decrypted. */
+function dec(canDecrypt: boolean, data: Enc): string | null {
+  if (!data || !canDecrypt) return null;
+  try {
+    return decryptField(data);
+  } catch {
+    return null;
+  }
+}
+
+/** GET /api/users/export: every row the user owns, as JSON. Never includes hashes, tokens or sessions. */
+export async function exportHandler(req: Request, res: Response): Promise<void> {
+  const db = await getApiDb();
+  const auth = await requireSession(req, { db });
+  res.setHeader('Cache-Control', 'no-store');
+  if (!auth.ok) {
+    res.status(auth.status).json(auth.body);
+    return;
+  }
+  const limit = await rateLimit(req, 'default', db);
+  if (!limit.allowed) {
+    res.setHeader('Retry-After', String(limit.retryAfterSeconds));
+    res.status(429).json({ error: 'rate_limited' });
+    return;
+  }
+  const userId = auth.user.id;
+  const canDecrypt = encryptionAvailable();
+
+  const [account] = await db
+    .select({ id: users.id, email: users.email, role: users.role, emailVerifiedAt: users.emailVerifiedAt, createdAt: users.createdAt })
+    .from(users)
+    .where(eq(users.id, userId));
+  const contacts = await db.select().from(trustedContacts).where(eq(trustedContacts.userId, userId));
+  const convs = await db.select().from(conversations).where(eq(conversations.userId, userId));
+  const msgs = convs.length
+    ? await db
+        .select()
+        .from(messages)
+        .where(inArray(messages.conversationId, convs.map((c) => c.id)))
+    : [];
+  const memory = await db.select().from(aiMemory).where(eq(aiMemory.userId, userId));
+  const cycles = await db.select().from(cycleRecords).where(eq(cycleRecords.userId, userId));
+  const events = await db.select().from(emergencyEvents).where(eq(emergencyEvents.userId, userId));
+  const trips = await db.select().from(journeys).where(eq(journeys.userId, userId));
+  const tripIds = trips.map((j) => j.id);
+  const checks = tripIds.length ? await db.select().from(checkIns).where(inArray(checkIns.journeyId, tripIds)) : [];
+  const contactIds = contacts.map((c) => c.id);
+  const deliveries = contactIds.length
+    ? await db.select().from(notificationDeliveries).where(inArray(notificationDeliveries.contactId, contactIds))
+    : [];
+  const incs = await db.select().from(incidents).where(eq(incidents.userId, userId));
+  const files = incs.length
+    ? await db
+        .select()
+        .from(attachments)
+        .where(inArray(attachments.incidentId, incs.map((i) => i.id)))
+    : [];
+  const consents = await db.select().from(consentRecords).where(eq(consentRecords.userId, userId));
+  const tickets = await db.select().from(supportTickets).where(eq(supportTickets.userId, userId));
+  const subs = await db.select().from(subscriptions).where(eq(subscriptions.userId, userId));
+  const counters = await db.select().from(usageCounters).where(eq(usageCounters.userId, userId));
+
+  const body = {
+    exportedAt: new Date().toISOString(),
+    encryptedFields: canDecrypt ? 'decrypted' : 'excluded',
+    note: canDecrypt
+      ? 'Encrypted fields were decrypted for this export.'
+      : 'Encrypted fields (message text, AI memory, cycle symptoms/notes, incident descriptions/notes) are excluded because encryption is not configured on this server.',
+    account,
+    trustedContacts: contacts,
+    conversations: convs,
+    messages: msgs.map(({ contentEnc, ...m }) => ({ ...m, content: dec(canDecrypt, contentEnc) })),
+    aiMemory: memory.map(({ contentEnc, ...m }) => ({ ...m, content: dec(canDecrypt, contentEnc) })),
+    cycleRecords: cycles.map(({ symptomsEnc, notesEnc, ...c }) => ({
+      ...c,
+      symptoms: dec(canDecrypt, symptomsEnc),
+      notes: dec(canDecrypt, notesEnc),
+    })),
+    emergencyEvents: events,
+    journeys: trips,
+    checkIns: checks,
+    notificationDeliveries: deliveries,
+    incidents: incs.map(({ descriptionEnc, notesEnc, ...i }) => ({
+      ...i,
+      description: dec(canDecrypt, descriptionEnc),
+      notes: dec(canDecrypt, notesEnc),
+    })),
+    attachments: files,
+    consentRecords: consents,
+    supportTickets: tickets,
+    subscriptions: subs,
+    usageCounters: counters,
+  };
+
+  await writeAuditLog(userId, 'user.export', 'user', userId, { result: 'success' }, db);
+  res.setHeader('Content-Disposition', 'attachment; filename="sheguard-data-export.json"');
+  res.json(body);
+}

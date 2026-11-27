@@ -36,3 +36,9 @@ Status meanings: **Implemented** = built and working in the app. **Prototype** =
 | Satellite SOS | Planned | - | - | - | Not built. |
 | University admin dashboard | Planned | - | - | - | Not built. |
 | Real payments / subscriptions | Planned | - | - | - | Not built. |
+
+## Optional accounts (v2 Phase B)
+- Sign up, log in, log out, forgot/reset password and email verification (needs a server with a database; the app still works fully without an account).
+- Account menu while signed in; Settings > Account & privacy has consent toggles, **Download my data** (JSON export) and **Delete my account** (password required).
+- Password reset and verification emails are only sent when an email provider is configured. Otherwise the app says it cannot confirm that a message was sent.
+- Safety data is not yet stored on the server; contacts, consent-gated sync and server-side features arrive in later phases.

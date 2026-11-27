@@ -5,6 +5,7 @@ import BrandLogo from '../layout/BrandLogo';
 import LanguageSwitch from '../layout/LanguageSwitch';
 import { Button, focusRing } from '../ui';
 import { PublicSeo } from '../../seo';
+import { useAuth } from '../../store/AuthContext';
 
 const HTML_LANG = { en: 'en', ur: 'ur', 'ur-roman': 'ur-Latn' } as const;
 
@@ -25,6 +26,7 @@ const navClass = ({ isActive }: { isActive: boolean }) =>
 export default function PublicLayout() {
   const { language, dir, t } = useLanguage();
   const { pathname } = useLocation();
+  const { status, logout } = useAuth();
 
   useEffect(() => {
     document.documentElement.dir = dir;
@@ -48,13 +50,26 @@ export default function PublicLayout() {
           </Link>
           <div className="flex flex-wrap items-center gap-2">
             <LanguageSwitch />
-            {/* No auth routes exist yet (Phase B), so these are honestly disabled. */}
-            <Button variant="secondary" disabled aria-describedby="auth-pending" className="min-h-[40px]">
-              Log in
-            </Button>
-            <Button disabled aria-describedby="auth-pending" className="min-h-[40px]">
-              Sign up
-            </Button>
+            {status === 'signedIn' ? (
+              <Button variant="secondary" className="min-h-[40px]" onClick={() => void logout()}>
+                Log out
+              </Button>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className={`inline-flex min-h-[40px] items-center rounded-full border border-brand-700 bg-ivory-50 px-4 font-semibold text-brand-700 hover:bg-blush-100 ${focusRing}`}
+                >
+                  Log in
+                </Link>
+                <Link
+                  to="/signup"
+                  className={`inline-flex min-h-[40px] items-center rounded-full bg-brand-700 px-4 font-semibold text-white hover:bg-brand-800 ${focusRing}`}
+                >
+                  Sign up
+                </Link>
+              </>
+            )}
             <Link
               to="/dashboard"
               className={`inline-flex min-h-[40px] items-center rounded-full border border-gold-600 px-4 font-semibold text-brand-800 hover:bg-blush-100 ${focusRing}`}
@@ -62,8 +77,8 @@ export default function PublicLayout() {
               Open app
             </Link>
           </div>
-          <p id="auth-pending" className="w-full text-xs text-brand-700 lg:text-end">
-            Account sign-up coming in Phase B. The app works without an account today.
+          <p className="w-full text-xs text-brand-700 lg:text-end">
+            Accounts are optional. The app works without one, and your data stays on your device.
           </p>
         </div>
         <nav aria-label="Main" className="border-t border-blush-100">

@@ -36,15 +36,15 @@ describe('routing', () => {
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
   });
 
-  it('public pages use the public layout with honest disabled auth buttons and no floating SOS', () => {
+  it('public pages use the public layout with auth links and no floating SOS', () => {
     render(
       <MemoryRouter initialEntries={['/features']}>
         <App />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('button', { name: 'Log in' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Sign up' })).toBeDisabled();
-    expect(screen.getByText(/Account sign-up coming in Phase B/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/login');
+    expect(screen.getByRole('link', { name: 'Sign up' })).toHaveAttribute('href', '/signup');
+    expect(screen.getByText(/Accounts are optional/)).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument();
     expect(screen.getAllByTestId('status-awaiting').length).toBeGreaterThan(0);
     expect(screen.getAllByTestId('status-native').length).toBeGreaterThan(0);

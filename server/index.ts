@@ -2,6 +2,10 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
 import cors from 'cors';
+import { authRouter } from '../api/_lib/auth/index.ts';
+import { usersRouter } from '../api/_lib/users/index.ts';
+import { DatabaseNotConfiguredError } from '../api/_lib/db.ts';
+import { securityHeaders } from './securityHeaders.ts';
 import { createLlmClient, type LlmClient } from './llmClient.ts';
 import { chatRouter } from './routes/chat.ts';
 import { healthRouter } from './routes/health.ts';
@@ -25,6 +29,7 @@ export function createApp(options: AppOptions = {}): Express {
 
   const app = express();
   app.disable('x-powered-by');
+  app.use(securityHeaders());
 
   // Reject browser requests from origins not in ALLOWED_ORIGINS. Requests with no Origin header (curl, server-to-server) pass.
   app.use((req: Request, res: Response, next: NextFunction) => {
@@ -41,9 +46,15 @@ export function createApp(options: AppOptions = {}): Express {
   app.use('/api', healthRouter(llm));
   app.use('/api', chatRouter(llm));
   app.use('/api', syncRouter());
+  app.use('/api/auth', authRouter());
+  app.use('/api/users', usersRouter());
 
   // Malformed JSON and other errors: generic response, nothing logged.
   app.use((err: { status?: number }, _req: Request, res: Response, _next: NextFunction) => {
+    if (err instanceof DatabaseNotConfiguredError) {
+      res.status(503).json({ error: 'database_not_configured' });
+      return;
+    }
     const status = err.status === 400 || err.status === 413 ? err.status : 500;
     res.status(status).json({ error: status === 500 ? 'internal_error' : 'invalid_payload' });
   });

@@ -4,6 +4,7 @@ import FloatingSosScopeNotice from '../components/layout/FloatingSosScopeNotice'
 import LanguageSwitch from '../components/layout/LanguageSwitch';
 import ConfirmDialog from '../components/common/ConfirmDialog';
 import SyncStatusPanel from '../components/common/SyncStatusPanel';
+import AccountPrivacyPanel from '../components/common/AccountPrivacyPanel';
 import PinSettingsPanel from '../components/common/PinSettingsPanel';
 import NoGuaranteedDeliveryNotice from '../components/common/NoGuaranteedDeliveryNotice';
 import { isSavingEnabled, setSavingEnabled } from '../services/conversationStore';
@@ -137,6 +138,7 @@ export default function SettingsPage() {
         <p>{t('settings.privacyBody')}</p>
         <p data-testid="settings-storage-limits">{t('settings.storageLimits')}</p>
       </Card>
+      <AccountPrivacyPanel />
       <Card title={t('settings.dataTitle')} className="space-y-3">
         <ul className="list-disc space-y-1 ps-5">
           {([

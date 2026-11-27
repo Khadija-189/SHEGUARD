@@ -98,3 +98,47 @@ In the failing cases the input was not `disabled` or `readOnly`, was the `active
 ## Other FAILs
 
 None. All other checks in the first report were PASS. The "NOT TESTED" list above is unchanged, except that 360px layout is now tested for the 7 routes listed (768px and 1280px remain untested).
+
+## v2 Phase B: backend, database and authentication
+Run on macOS, Node 24, branch `phase-b-auth`. The database was embedded PGlite (`npm run server:pglite`). Real Postgres and Neon were not exercised in this run. Email delivery is not configured, so no email was sent.
+### Automated checks
+| Check | Result | Evidence |
+|---|---|---|
+| `npm install` | PASS | Completed, no errors. |
+| `npm run build` (`tsc -b && vite build`, prerender) | PASS | Exit 0, 9 Public_Site pages prerendered. Run twice (before and after the fixes below). |
+| `tsc -p server/tsconfig.json --noEmit` | PASS | No errors (also run after the fixes). |
+| `tsc -p api/tsconfig.json --noEmit` | PASS | No errors (also run after the fixes). |
+| Full `vitest run`, run 1 and 2 (before fixes) | PASS | 29 files, 183 tests passed, both runs. |
+| Full `vitest run` (after fixes, adds `Modal.test.tsx`) | PASS | 30 files, 184 tests passed. |
+| `drizzle-kit generate` after the schema change | PASS | "No schema changes, nothing to migrate". |
+### Schema debt fixed
+- `audit_logs.metadata jsonb` added. `api/_lib/audit.ts` now writes the allowlist-sanitized metadata there (null when empty); `result` holds only the result word. Tests updated (`api/_lib/session.test.ts`, `server/authReset.test.ts`).
+- The hand-written `0001_rate_limits.sql` had no snapshot. It was replaced by one generated migration, `0001_audit_metadata_rate_limits.sql`, with `meta/0001_snapshot.json`. Databases that already applied the old `0001_rate_limits` migration are not supported; this branch had not been deployed anywhere.
+### End-to-end auth flow (headless Google Chrome via puppeteer-core, built app + Express on PGlite)
+The built `dist/` was served by a small static server that proxied `/api/*` to `npm run server:pglite` (same origin, as in production).
+| Step | Result |
+|---|---|
+| Sign up with a new email, land on the dashboard | PASS |
+| Account menu shows the signed-in email, "Account & privacy" and "Log out" | PASS |
+| Settings > Account & privacy shows Download my data and Delete my account | PASS |
+| Download my data: `GET /api/users/export` returns 200 with the export JSON | PASS (the browser download file itself was not inspected) |
+| Delete with a wrong password: shows "That password is not correct", account kept | PASS |
+| Log out, then log in with the right password | PASS |
+| Log in with a wrong password: "Email or password is incorrect.", not signed in | PASS |
+| Forgot password: shows the honest "cannot confirm that a message was sent" message | PASS |
+| Delete with the right password: signed out, then login fails | PASS |
+### Defects found by the e2e run and fixed
+1. `npm run server:pglite` failed on a fresh checkout (every API call returned `500 internal_error`) because PGlite does not create parent directories for `./.data/pglite`. `db/index.ts` now creates them.
+2. `Modal` re-focused its close button on every re-render, because the effect depended on the inline `onClose` callback. Typing in the delete-account password field kept only the first character, so deleting an account with the right password was impossible. `Modal.tsx` now keeps `onClose` in a ref. Regression test `src/components/ui/Modal.test.tsx` fails on the old code ("expected 'a' to be 'abcdef'") and passes now.
+3. The delete-account password was kept in state after cancelling the dialog. It is now cleared.
+Two earlier script failures were test-script mistakes, not app defects: another `vite preview` already held port 4173, and the Settings page has other password inputs (PIN fields), so the script typed into the wrong one. The signup route's rate limit (429) also stopped repeated runs against one database, which is expected.
+### Security sanity review
+| Check | Result |
+|---|---|
+| Tracked files containing secrets | PASS: only `.env.example` and `server/.env.example` are tracked; `.env`, `server/.env` and `.data/` are git-ignored. A regex scan for API-key, private-key and credentialed non-localhost database URL patterns in tracked and new files found nothing. |
+| Response headers (curl, dev) | PASS: `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Cache-Control: no-store` on auth routes. |
+| `Strict-Transport-Security` | PASS with `NODE_ENV=production` (`max-age=63072000; includeSubDomains`); absent in dev by design. |
+| Session cookie | `sg_session`: `HttpOnly; SameSite=Lax; Path=/; Max-Age=2592000`. `Secure` is added only when `NODE_ENV=production`; the production `Secure` flag was verified in code (`api/_lib/session.ts`) and unit tests, not on a live HTTPS deployment. |
+| CSRF | PASS: login POST without `x-csrf-token` returns 403; with the token and an allowed Origin returns 200; a disallowed Origin (`http://evil.example`) returns 403. |
+### Not tested in this phase
+Real Postgres or Neon, a deployed Vercel preview, real email delivery (Resend), Safari/Firefox, and the file saved by the browser download.

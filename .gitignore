@@ -10,3 +10,4 @@ server/.env
 .DS_Store
 *.tsbuildinfo
 .vercel
+.data/

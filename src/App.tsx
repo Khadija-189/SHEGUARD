@@ -20,6 +20,7 @@ import {
   SosPage,
   TrustedContactsPage,
 } from './pages';
+import { ForgotPasswordPage, LoginPage, ResetPasswordPage, SignupPage, VerifyEmailPage } from './pages/auth/AuthPages';
 import { ContactPage, FaqPage, FeaturesPage, HowItWorksPage, PrivacySecurityPage, SafetyPage } from './pages/public';
 
 function AppShellLayout() {
@@ -46,6 +47,12 @@ export default function App() {
         <Route path="/faq" element={<FaqPage />} />
         <Route path="/pricing" element={<PricingPage />} />
       </Route>
+      {/* Account pages: noindex, own minimal layout. */}
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/signup" element={<SignupPage />} />
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
+      <Route path="/verify-email" element={<VerifyEmailPage />} />
       <Route element={<AppShellLayout />}>
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/sos" element={<SosPage />} />

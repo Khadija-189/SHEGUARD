@@ -70,6 +70,8 @@ More detail: [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md).
 | `npm test` | `vitest run` (client and server test files) |
 | `npm run server` | Start the optional Backend_Proxy (`tsx server/index.ts`, default port 8787) |
 | `npm run dev:server` | Same, with watch mode |
+| `npm run server:pglite` | Start the server with an embedded PGlite database in `./.data/pglite` (dev/test only, no Postgres needed). Needs the app and `/api` on one origin; see [docs/LOCAL_DEV.md](docs/LOCAL_DEV.md). |
+| `npm run db:generate` / `npm run db:migrate` | Create / apply Drizzle migrations (`db/migrations`) |
 
 ### Optional: real AI through the proxy
 
@@ -89,7 +91,7 @@ The frontend is a static SPA. Build with `npm run build` and deploy `dist/`. Rou
 **Backend is not deployed with the static site.** The Express proxy in `server/` is a separate Node service. On a static deployment `/api/health` is unavailable, so Girl AI runs in **Local demo mode** and the sync queue stays **local-only**. Serve over HTTPS (needed for the service worker, geolocation and install prompt). If you deploy the proxy, set `ALLOWED_ORIGINS` to your site URL and route `/api/*` to it on the same origin.
 ## Testing
 
-`npm test`. Latest recorded result in [TESTING_REPORT.md](TESTING_REPORT.md): 14 test files, 64 tests passed; build passed; real-Chrome offline checks passed; a 390px overflow bug was found and fixed. Many things are explicitly **not tested** (real phone SMS handoff, real LLM, real geolocation success, Safari/Firefox, 768px/1280px layout). Only what that report says is claimed as tested.
+`npm test`. Latest recorded result in [TESTING_REPORT.md](TESTING_REPORT.md): 30 test files, 184 tests passed (v2 Phase B); build and server/api type checks passed; a headless-Chrome sign-up, log-in, log-out and account-deletion run passed against an embedded PGlite database; real-Chrome offline checks passed; a 390px overflow bug was found and fixed. Many things are explicitly **not tested** (real phone SMS handoff, real LLM, real geolocation success, Safari/Firefox, 768px/1280px layout). Only what that report says is claimed as tested.
 
 ## Limitations (please read)
 

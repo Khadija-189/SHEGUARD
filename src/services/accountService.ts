@@ -1,0 +1,35 @@
+import { apiRequest, type ApiResult } from './authService';
+
+export const CONSENT_PURPOSES = ['location_sharing', 'ai_memory', 'journey_sharing', 'analytics', 'image_analysis'] as const;
+export type ConsentPurpose = (typeof CONSENT_PURPOSES)[number];
+export type ConsentState = 'granted' | 'revoked' | 'not_set';
+
+export interface ConsentView {
+  purpose: ConsentPurpose;
+  state: ConsentState;
+  policyVersion: string | null;
+  updatedAt: string | null;
+}
+
+/** Version of the privacy policy text that consent changes are recorded against. */
+export const POLICY_VERSION = '2025-01';
+
+export async function getConsents(): Promise<ApiResult<{ consents: ConsentView[] }>> {
+  return apiRequest('GET', '/api/users/consents');
+}
+
+export async function setConsent(purpose: ConsentPurpose, granted: boolean): Promise<ApiResult<{ consent: ConsentView }>> {
+  return apiRequest('PUT', '/api/users/consents', {
+    purpose,
+    state: granted ? 'granted' : 'revoked',
+    policyVersion: POLICY_VERSION,
+  });
+}
+
+export async function exportMyData(): Promise<ApiResult<Record<string, unknown>>> {
+  return apiRequest('GET', '/api/users/export');
+}
+
+export async function deleteMyAccount(password: string): Promise<ApiResult<{ ok: true }>> {
+  return apiRequest('POST', '/api/users/delete', { password });
+}

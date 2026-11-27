@@ -17,15 +17,19 @@ export default function Modal({ open, title, onClose, children, footer }: Props)
   const titleId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
 
+  // Keep the latest onClose without re-running the effect: callers pass inline arrows, and re-running
+  // would move focus back to the close button on every re-render (e.g. each keystroke in a form field).
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   useEffect(() => {
     if (!open) return;
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') onCloseRef.current();
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
   return (

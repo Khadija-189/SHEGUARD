@@ -17,5 +17,5 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedIndexedAccess": true
   },
-  "include": ["."]
+  "include": [".", "../db", "../drizzle.config.ts"]
 }

@@ -1,0 +1,22 @@
+# Local development Postgres only. These credentials are for localhost use; never reuse them elsewhere.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sheguard-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sheguard
+      POSTGRES_PASSWORD: sheguard_local_dev
+      POSTGRES_DB: sheguard
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - sheguard_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sheguard -d sheguard"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  sheguard_pgdata:
