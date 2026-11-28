@@ -1,13 +1,9 @@
 import { z } from 'zod';
 import { textField } from './common';
 
-export const CONSENT_PURPOSES = [
-  'location_sharing',
-  'ai_memory',
-  'journey_sharing',
-  'analytics',
-  'image_analysis',
-] as const;
+import { CONSENT_PURPOSES } from '../../../src/shared/consentPurposes.ts';
+
+export { CONSENT_PURPOSES };
 
 export const consentChangeSchema = z
   .object({

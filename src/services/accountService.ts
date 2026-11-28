@@ -1,7 +1,7 @@
 import { apiRequest, type ApiResult } from './authService';
 
-export const CONSENT_PURPOSES = ['location_sharing', 'ai_memory', 'journey_sharing', 'analytics', 'image_analysis'] as const;
-export type ConsentPurpose = (typeof CONSENT_PURPOSES)[number];
+import { CONSENT_PURPOSES, type ConsentPurpose } from '../shared/consentPurposes.ts';
+export { CONSENT_PURPOSES, type ConsentPurpose };
 export type ConsentState = 'granted' | 'revoked' | 'not_set';
 
 export interface ConsentView {

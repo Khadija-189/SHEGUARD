@@ -32,6 +32,16 @@ export default function NavSidebar() {
             </li>
           ))}
         </ul>
+        <NavLink
+          to="/cycle"
+          className={({ isActive }) =>
+            `mt-3 flex items-center gap-3 rounded-lg px-3 py-2 text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 ${
+              isActive ? 'bg-gold-600 text-white' : 'text-brand-50 hover:bg-brand-700'
+            }`
+          }
+        >
+          {t('more.cycle')}
+        </NavLink>
       </nav>
       <div className="flex flex-col gap-3 [&_label]:text-white">
         <OnlineIndicator />

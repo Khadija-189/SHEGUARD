@@ -4,6 +4,7 @@
  * Pure functions only: no logging and no storage of message content (Req 22.7).
  */
 
+import { ensureCsrfToken } from './apiClient';
 import { detectTopic, pickReply, type CrisisServiceRef, type GirlAiTopic } from './localDemoReplies';
 export type GirlAiLanguage = 'en' | 'ur' | 'ur-roman';
 
@@ -74,11 +75,48 @@ export function checkSafetyTriggers(text: string): SafetyFlags {
   };
 }
 
+/** Why the real AI was not used. Absent when it was used, or when a safety-flagged message got the vetted local reply. */
+export type AiFallbackReason = 'not_configured' | 'unavailable' | 'rate_limited';
+
 export interface SendMessageResult {
   content: string;
   source: 'proxy' | 'local-demo';
   language: GirlAiLanguage;
   flags: SafetyFlags;
+  fallbackReason?: AiFallbackReason;
+  /** Seconds to wait, only with `rate_limited`. */
+  retryAfterSeconds?: number;
+  /** Set only when saving to the account was requested and the server answered. */
+  saved?: boolean;
+  conversationId?: string;
+  /** Why a requested save did not happen (`not_signed_in`, `consent_not_granted`, `save_failed`). */
+  saveReason?: string;
+}
+/** Account-saving request. The server saves only for a signed-in user who granted `conversation_history`. */
+export interface SaveOptions {
+  save: boolean;
+  conversationId?: string;
+}
+
+export const AI_NOT_CONFIGURED_NOTE = 'AI not configured';
+export const AI_UNAVAILABLE_NOTE = 'AI temporarily unavailable, using local demo';
+
+/** The visible note explaining why a reply came from Local demo mode. Empty when there is nothing to explain. */
+export function fallbackNotice(reason: AiFallbackReason | undefined, retryAfterSeconds?: number): string {
+  if (reason === 'not_configured') return AI_NOT_CONFIGURED_NOTE;
+  if (reason === 'unavailable') return AI_UNAVAILABLE_NOTE;
+  if (reason === 'rate_limited') {
+    const n = Math.max(1, Math.ceil(retryAfterSeconds ?? 30));
+    return `Rate limit reached, try again in ${n} second${n === 1 ? '' : 's'}`;
+  }
+  return '';
+}
+
+/** Maps a /api/chat error response to a fallback reason. Provider details never reach this code. */
+export function reasonFromResponse(status: number, code: unknown): AiFallbackReason {
+  if (code === 'ai_not_configured' || status === 503) return 'not_configured';
+  if (code === 'ai_rate_limited' || code === 'rate_limited' || status === 429) return 'rate_limited';
+  return 'unavailable'; // ai_unavailable, ai_timeout, 5xx, anything else
 }
 /** True when the Backend_Proxy reports configured credentials. Never throws. */
 export async function isProxyAvailable(): Promise<boolean> {
@@ -99,10 +137,11 @@ export async function sendMessage(
   text: string,
   history: Array<{ role: 'user' | 'assistant'; content: string }> = [],
   crisisServices: CrisisServiceRef[] = [],
+  saveOpts?: SaveOptions,
 ): Promise<SendMessageResult> {
   const language = detectLanguage(text);
   const flags = checkSafetyTriggers(text);
-  const local = (): SendMessageResult => {
+  const local = (fallbackReason?: AiFallbackReason, retryAfterSeconds?: number): SendMessageResult => {
     const topic: GirlAiTopic = flags.selfHarm
       ? 'selfHarm'
       : flags.danger
@@ -111,26 +150,60 @@ export async function sendMessage(
           ? 'domesticViolence'
           : detectTopic(text);
     const r = pickReply(topic, language, crisisServices);
-    return { content: r.content, source: 'local-demo', language, flags };
+    return {
+      content: r.content,
+      source: 'local-demo',
+      language,
+      flags,
+      ...(fallbackReason ? { fallbackReason } : {}),
+      ...(retryAfterSeconds !== undefined ? { retryAfterSeconds } : {}),
+    };
   };
   // Safety-flagged messages always get the vetted local reply.
   if (flags.danger || flags.selfHarm || flags.abuse) return local();
   try {
-    if (!(await isProxyAvailable())) return local();
+    if (!(await isProxyAvailable())) return local('not_configured');
     const messages = [...history.slice(-49), { role: 'user' as const, content: text }].map((m) => ({
       role: m.role,
       content: m.content.slice(0, 2000),
     }));
-    const res = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages }),
-    });
-    if (!res.ok) return local();
-    const body = (await res.json()) as { reply?: string };
-    if (typeof body.reply !== 'string' || body.reply.length === 0) return local();
-    return { content: body.reply, source: 'proxy', language, flags };
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    const body: Record<string, unknown> = { messages };
+    if (saveOpts?.save) {
+      body.save = true;
+      if (saveOpts.conversationId) body.conversationId = saveOpts.conversationId;
+      const token = await ensureCsrfToken();
+      if (token) headers['x-csrf-token'] = token;
+    }
+    const res = await fetch('/api/chat', { method: 'POST', credentials: 'same-origin', headers, body: JSON.stringify(body) });
+    if (!res.ok) {
+      let code: unknown;
+      let retryBody: unknown;
+      try {
+        const b = (await res.json()) as { error?: unknown; retryAfterSeconds?: unknown };
+        code = b.error;
+        retryBody = b.retryAfterSeconds;
+      } catch {
+        // Non-JSON error body: classify by status only.
+      }
+      const reason = reasonFromResponse(res.status, code);
+      if (reason !== 'rate_limited') return local(reason);
+      const header = Number(res.headers?.get?.('Retry-After'));
+      const secs = Number.isFinite(header) && header > 0 ? header : Number(retryBody);
+      return local(reason, Number.isFinite(secs) && secs > 0 ? secs : 30);
+    }
+    const out = (await res.json()) as { reply?: string; saved?: boolean; conversationId?: string; reason?: string };
+    if (typeof out.reply !== 'string' || out.reply.length === 0) return local('unavailable');
+    return {
+      content: out.reply,
+      source: 'proxy',
+      language,
+      flags,
+      ...(typeof out.saved === 'boolean' ? { saved: out.saved } : {}),
+      ...(typeof out.conversationId === 'string' ? { conversationId: out.conversationId } : {}),
+      ...(typeof out.reason === 'string' ? { saveReason: out.reason } : {}),
+    };
   } catch {
-    return local();
+    return local('unavailable');
   }
 }

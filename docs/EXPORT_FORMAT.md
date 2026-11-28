@@ -20,7 +20,7 @@ One JSON format, defined once in `src/shared/exportFormat.ts` (zod schema) and u
 | `encryptedFields` | `"decrypted"` or `"excluded"` (server exports only): whether private text was readable when exporting. |
 | `note` | Human-readable remark. |
 
-Server files hold these arrays (all optional on import, max 2000 rows each): `trustedContacts`, `emergencyEvents`, `journeys`, `journeyContacts`, `checkIns`, `incidents`, `cycleRecords`, `aiMemory`, `conversations`, `messages`, `consentRecords`, and informational `attachments` (metadata only). The server export also contains `account`, `notificationDeliveries`, `supportTickets`, `subscriptions` and `usageCounters`; these are ignored on import. Unknown fields are ignored.
+Server files hold these arrays (all optional on import, max 2000 rows each): `trustedContacts`, `emergencyEvents`, `journeys`, `journeyContacts`, `checkIns`, `incidents`, `cycleRecords`, `aiMemory`, `conversations`, `messages`, `consentRecords` (purpose is one of `location_sharing`, `ai_memory`, `journey_sharing`, `analytics`, `image_analysis`, `cycle_sharing_with_ai`, `conversation_history`; defined once in `src/shared/consentPurposes.ts`), and informational `attachments` (metadata only). The server export also contains `account`, `notificationDeliveries`, `supportTickets`, `subscriptions` and `usageCounters`; these are ignored on import. Unknown fields are ignored.
 
 Device files hold `local: { contacts, sosRecords, journeys, safePlaces, incidentReports }` in the shapes of `src/types`.
 

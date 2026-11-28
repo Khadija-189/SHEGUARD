@@ -4,6 +4,7 @@ import { PublicLayout } from './components/public';
 import { NoIndexSeo } from './seo';
 import {
   AboutPage,
+  CyclePage,
   DashboardPage,
   EmergencyServicesPage,
   GirlAiPage,
@@ -57,6 +58,7 @@ export default function App() {
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/sos" element={<SosPage />} />
         <Route path="/girl-ai" element={<GirlAiPage />} />
+        <Route path="/cycle" element={<CyclePage />} />
         <Route path="/journey" element={<JourneyPlannerPage />} />
         <Route path="/emergency-services" element={<EmergencyServicesPage />} />
         <Route path="/resources-admin" element={<ResourceAdminPage />} />

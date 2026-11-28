@@ -4,6 +4,7 @@ import { consentRecords } from '../../../db/schema.ts';
 import { writeAuditLog } from '../audit.ts';
 import { getApiDb } from '../db.ts';
 import { guardStateChanging } from '../auth/guard.ts';
+import { onConsentRevoked } from '../memory/memory.ts';
 import { requireSession } from '../session.ts';
 import { CONSENT_PURPOSES, consentChangeSchema, parseBody } from '../validation/index.ts';
 
@@ -60,5 +61,11 @@ export async function putConsentHandler(req: Request, res: Response): Promise<vo
     .values({ userId: auth.user.id, purpose, state, policyVersion })
     .returning();
   await writeAuditLog(auth.user.id, 'consent.change', 'consent', row!.id, { result: 'success', purpose, status: state }, db);
-  res.json({ consent: { purpose, state, policyVersion, updatedAt: row!.createdAt.toISOString() } });
+  const consent = { purpose, state, policyVersion, updatedAt: row!.createdAt.toISOString() };
+  if (purpose === 'ai_memory' && state === 'revoked') {
+    const memory = await onConsentRevoked(auth.user.id, db);
+    res.json({ consent, memory });
+    return;
+  }
+  res.json({ consent });
 }

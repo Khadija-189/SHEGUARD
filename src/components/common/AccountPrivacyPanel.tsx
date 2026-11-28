@@ -18,7 +18,9 @@ const PURPOSE_LABELS: Record<ConsentPurpose, { label: string; hint: string }> = 
   ai_memory: { label: 'Girl AI memory', hint: 'Let Girl AI remember details you approve.' },
   journey_sharing: { label: 'Journey sharing', hint: 'Share journey progress with trusted contacts.' },
   analytics: { label: 'Analytics', hint: 'Privacy-friendly usage statistics. No advertising trackers.' },
+  cycle_sharing_with_ai: { label: 'Share cycle summary with Girl AI', hint: 'Lets Girl AI see only your last period date and estimated window, never symptoms or notes. Needs Girl AI memory too. Off by default.' },
   image_analysis: { label: 'Image analysis', hint: 'Send images you choose to an image-understanding provider.' },
+  conversation_history: { label: 'Save Girl AI conversations', hint: 'Store your chats, encrypted, in your account. Off by default.' },
 };
 
 type Status = { variant: 'success' | 'error' | 'info' | 'warning'; text: string } | null;

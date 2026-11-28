@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { CONSENT_PURPOSES } from './consentPurposes.ts';
 
 /**
  * SHEGUARD data export file, format `sheguard-export`, version 1.
@@ -133,7 +134,7 @@ const message = z.object({
   createdAt: dateTime.optional(),
 });
 
-export const CONSENT_PURPOSES = ['location_sharing', 'ai_memory', 'journey_sharing', 'analytics', 'image_analysis'] as const;
+export { CONSENT_PURPOSES };
 const consentRecord = z.object({
   purpose: z.enum(CONSENT_PURPOSES),
   state: z.enum(['granted', 'revoked']),

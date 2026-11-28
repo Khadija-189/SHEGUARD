@@ -132,47 +132,47 @@ Convert the design into incremental coding tasks across Phases A–G. Each phase
   - [ ]* 12.5 Write integration tests confirming SOS preparation, Test_Mode, Offline_Safety_Mode and the Emergency Services directory remain usable without a Session
     - _Requirements: 9.5_
 
-- [-] 13. Phase C checkpoint
+- [x] 13. Phase C checkpoint
   - Run `npm run build`, `npm test`; verify offline-to-online sync against the local test database on a running preview; ensure all tests pass, ask the user if questions arise
   - Commit as one logical change: "Phase C: server-side contacts, SOS, journeys, incidents, resources, consent"
 
-- [ ] 14. Phase D: conversations, memory and cycle persistence
-  - [~] 14.1 Implement `api/conversations/index.ts`/`[id].ts`/`messages.ts` (per-user conversation storage, rename/delete) and extend `api/chat.ts` to persist messages in Account_Mode while keeping the existing `/api/chat` contract
+- [x] 14. Phase D: conversations, memory and cycle persistence
+  - [x] 14.1 Implement `api/conversations/index.ts`/`[id].ts`/`messages.ts` (per-user conversation storage, rename/delete) and extend `api/chat.ts` to persist messages in Account_Mode while keeping the existing `/api/chat` contract
     - _Requirements: 8.11, 10.1, 10.10_
-  - [~] 14.2 Build the Safety_Rules system-prompt constructor shared by `api/chat.ts` and `api/_lib/providers/llm.ts`
+  - [x] 14.2 Build the Safety_Rules system-prompt constructor shared by `api/chat.ts` and `api/_lib/providers/llm.ts`
     - _Requirements: 10.2, 10.3, 10.4, 10.5, 10.9, 10.12_
   - [ ]* 14.3 Write property test for Property 9 (safety rules prompt is always prepended)
     - **Property 9: Safety rules prompt is always prepended**
     - **Validates: Requirements 10.2**
-  - [~] 14.4 Extend `api/_lib/providers/llm.ts` with per-User Girl_AI rate limiting, timeout handling and Local_Demo_Mode labeling (not-configured / error fallback)
+  - [x] 14.4 Extend `api/_lib/providers/llm.ts` with per-User Girl_AI rate limiting, timeout handling and Local_Demo_Mode labeling (not-configured / error fallback)
     - _Requirements: 10.6, 10.7, 10.8, 10.11_
-  - [~] 14.5 Implement `api/memory/index.ts`/`[id].ts` gated on a granted AI-memory Consent_Record, with propose-then-approve flow and delete-all
+  - [x] 14.5 Implement `api/memory/index.ts`/`[id].ts` gated on a granted AI-memory Consent_Record, with propose-then-approve flow and delete-all
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 13.8_
-  - [~] 14.6 Implement `api/cycle/index.ts`/`[id].ts` with date validation, symptom-based professional-consultation suggestion, delete-all and export inclusion, gated client sharing-with-Girl_AI toggle
+  - [x] 14.6 Implement `api/cycle/index.ts`/`[id].ts` with date validation, symptom-based professional-consultation suggestion, delete-all and export inclusion, gated client sharing-with-Girl_AI toggle
     - _Requirements: 14.1, 14.2, 14.3, 14.6, 14.7, 14.8, 14.9, 14.10_
   - [ ]* 14.7 Write property test for Property 10 (cycle record date validation) and Property 11 (cycle estimate is a deterministic function of history, always labeled)
     - **Property 10: Cycle record date validation**
     - **Property 11: Cycle estimate is a deterministic function of history, always labeled**
     - **Validates: Requirements 14.1, 14.2, 14.4, 14.5**
 
-- [ ] 15. Phase D: vision, voice and avatar
-  - [~] 15.1 Implement `api/_lib/providers/vision.ts` and image-upload consent/validation flow (content-signature + size checks server-side, client type/size rejection messages, no retention unless the user saves it)
+- [x] 15. Phase D: vision, voice and avatar
+  - [x] 15.1 Implement `api/_lib/providers/vision.ts` and image-upload consent/validation flow (content-signature + size checks server-side, client type/size rejection messages, no retention unless the user saves it)
     - _Requirements: 15.1, 15.2, 15.3, 15.4, 15.5, 15.6, 15.7_
-  - [~] 15.2 Implement voice input/output (`useSpeechRecognition`, `useSpeechSynthesis` hooks) with unsupported-browser and denied-microphone fallbacks, and the voice-call-style screen (mute/end/speaker/state)
+  - [x] 15.2 Implement voice input/output (`useSpeechRecognition`, `useSpeechSynthesis` hooks) with unsupported-browser and denied-microphone fallbacks, and the voice-call-style screen (mute/end/speaker/state)
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8_
-  - [~] 15.3 Implement `Avatar.tsx`, `useSpeechAmplitude.ts` (boundary-event viseme approximation with fixed-rate fallback) and `useMicAmplitude.ts` (AnalyserNode-driven listening animation), honoring `prefers-reduced-motion` and pausing while hidden
+  - [x] 15.3 Implement `Avatar.tsx`, `useSpeechAmplitude.ts` (boundary-event viseme approximation with fixed-rate fallback) and `useMicAmplitude.ts` (AnalyserNode-driven listening animation), honoring `prefers-reduced-motion` and pausing while hidden
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7_
   - [ ]* 15.4 Write unit tests for the avatar state machine (idle/listening/thinking/speaking transitions) and the reduced-motion static-pose fallback
     - _Requirements: 12.5_
 
-- [~] 16. Phase D checkpoint
+- [ ] 16. Phase D checkpoint
   - Run `npm run build`, `npm test`; manually-scripted smoke check of voice/avatar unsupported-browser fallbacks is out of scope for automation and is deferred to Phase G's Playwright suite; ensure all tests pass, ask the user if questions arise
   - Commit as one logical change: "Phase D: Girl AI v2 voice, avatar, memory, cycle tracker, vision"
 
 - [ ] 17. Phase E: notification provider and SOS delivery status
-  - [~] 17.1 Implement `api/_lib/providers/notification.ts` (`NotificationProvider` interface, `TwilioProvider`, `NullNotificationProvider`) and wire `api/sos/index.ts` to offer provider sends only when configured and the contact is verified/consented
+  - [ ] 17.1 Implement `api/_lib/providers/notification.ts` (`NotificationProvider` interface, `TwilioProvider`, `NullNotificationProvider`) and wire `api/sos/index.ts` to offer provider sends only when configured and the contact is verified/consented
     - _Requirements: 16.2, 16.5, 16.6, 16.9_
-  - [~] 17.2 Implement `api/notifications/webhooks/twilio.ts` verifying `X-Twilio-Signature` before any Delivery_Status update, storing one `notification_deliveries` row per contact
+  - [ ] 17.2 Implement `api/notifications/webhooks/twilio.ts` verifying `X-Twilio-Signature` before any Delivery_Status update, storing one `notification_deliveries` row per contact
     - _Requirements: 16.3, 16.4, 16.11_
   - [ ]* 17.3 Write property test for Property 12 (delivery status reflects only the latest valid provider callback) and Property 13 (webhook signature verification is sound and complete) using a mock Twilio signer
     - **Property 12: Delivery status reflects only the latest valid provider callback**
@@ -180,74 +180,74 @@ Convert the design into incremental coding tasks across Phases A–G. Each phase
     - **Validates: Requirements 16.3, 16.4, 16.11**
 
 - [ ] 18. Phase E: journeys check-in scheduler
-  - [~] 18.1 Implement `api/cron/check-ins.ts` (Check_In_Job sweep marking overdue check-ins "missed" and triggering the notification workflow) and add the `crons` entry to `vercel.json`
+  - [ ] 18.1 Implement `api/cron/check-ins.ts` (Check_In_Job sweep marking overdue check-ins "missed" and triggering the notification workflow) and add the `crons` entry to `vercel.json`
     - _Requirements: 18.2, 18.5, 18.6, 18.8_
   - [ ]* 18.2 Write property test for Property 14 (missed check-in detection is idempotent)
     - **Property 14: Missed check-in detection is idempotent**
     - **Validates: Requirements 18.5**
-  - [~] 18.3 Implement `api/_lib/providers/routing.ts` (`RoutingProvider` interface, `OsrmProvider`, `NullProvider`) and wire the Journey Planner page to show route/distance when configured, "Not configured" label otherwise
+  - [ ] 18.3 Implement `api/_lib/providers/routing.ts` (`RoutingProvider` interface, `OsrmProvider`, `NullProvider`) and wire the Journey Planner page to show route/distance when configured, "Not configured" label otherwise
     - _Requirements: 18.9, 18.10, 18.11_
-  - [~] 18.4 Display the last Check_In_Job run time on the Journey Planner page and the "awaiting configuration" labeling when no provider/scheduler is set
+  - [ ] 18.4 Display the last Check_In_Job run time on the Journey Planner page and the "awaiting configuration" labeling when no provider/scheduler is set
     - _Requirements: 18.7, 18.8_
 
-- [~] 19. Phase E checkpoint
+- [ ] 19. Phase E checkpoint
   - Run `npm run build`, `npm test`; verify the Twilio webhook route rejects an invalid signature on a running preview; ensure all tests pass, ask the user if questions arise
   - Commit as one logical change: "Phase E: notifications, SMS and missed check-in"
 
 - [ ] 20. Phase F: admin dashboard
-  - [~] 20.1 Implement `api/admin/users.ts` (list/suspend/reactivate/change role), `api/admin/resources.ts`, `api/admin/flags.ts`, `api/admin/plans.ts`, `api/admin/analytics.ts`, `api/admin/health.ts`, all enforcing the `admin` Role server-side
+  - [ ] 20.1 Implement `api/admin/users.ts` (list/suspend/reactivate/change role), `api/admin/resources.ts`, `api/admin/flags.ts`, `api/admin/plans.ts`, `api/admin/analytics.ts`, `api/admin/health.ts`, all enforcing the `admin` Role server-side
     - _Requirements: 23.1, 23.2, 23.3, 23.4, 23.8_
-  - [~] 20.2 Seed `plans` (Free/Premium/Organization) in a migration and enforce Girl_AI daily message limits server-side via `usage_counters`; label Premium/Organization billing "Planned – not implemented" in the client with no checkout UI
+  - [ ] 20.2 Seed `plans` (Free/Premium/Organization) in a migration and enforce Girl_AI daily message limits server-side via `usage_counters`; label Premium/Organization billing "Planned – not implemented" in the client with no checkout UI
     - _Requirements: 23.5, 23.6, 23.7_
-  - [~] 20.3 Implement `api/support-tickets/index.ts` and the signed-in Support_Ticket form/status view, and wire `api/contact.ts` form submission (Public_Site) to create a Support_Ticket, with the "awaiting configuration" contact-email fallback when the API is not configured
+  - [ ] 20.3 Implement `api/support-tickets/index.ts` and the signed-in Support_Ticket form/status view, and wire `api/contact.ts` form submission (Public_Site) to create a Support_Ticket, with the "awaiting configuration" contact-email fallback when the API is not configured
     - _Requirements: 5.6, 5.7, 23.9_
-  - [~] 20.4 Build the client Admin_Dashboard pages (user management, resources, flags, plans, usage/analytics, tickets, system health) consuming the admin routes and `/api/health`
+  - [ ] 20.4 Build the client Admin_Dashboard pages (user management, resources, flags, plans, usage/analytics, tickets, system health) consuming the admin routes and `/api/health`
     - _Requirements: 23.4, 23.8_
-  - [~] 20.5 Implement analytics-consent-gated event collection (no third-party trackers) and aggregate-only analytics display
+  - [ ] 20.5 Implement analytics-consent-gated event collection (no third-party trackers) and aggregate-only analytics display
     - _Requirements: 23.10, 23.4_
   - [ ]* 20.6 Write API integration tests asserting a non-admin User receives 403 on every admin route and that role/suspend/flag changes write an Audit_Log entry
     - _Requirements: 7.4, 23.3_
 
-- [~] 21. Phase F checkpoint
+- [ ] 21. Phase F checkpoint
   - Run `npm run build`, `npm test`; verify admin-route 403 enforcement on a running preview; ensure all tests pass, ask the user if questions arise
   - Commit as one logical change: "Phase F: admin, plans and analytics"
 
 - [ ] 22. Phase G: security and dependency hardening
-  - [~] 22.1 Add `npm run lint` (ESLint configuration) and run it; fix reported issues; run full TypeScript type checking for `src/`, `server/` and `api/`
+  - [ ] 22.1 Add `npm run lint` (ESLint configuration) and run it; fix reported issues; run full TypeScript type checking for `src/`, `server/` and `api/`
     - _Requirements: 27.1, 27.2_
-  - [~] 22.2 Write/extend API integration tests covering authentication, authorization isolation across every resource type, rate limiting and Audit_Log writes for every sensitive action listed in Requirement 7.10
+  - [ ] 22.2 Write/extend API integration tests covering authentication, authorization isolation across every resource type, rate limiting and Audit_Log writes for every sensitive action listed in Requirement 7.10
     - _Requirements: 7.10, 27.4_
-  - [~] 22.3 Verify security headers (CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, HSTS) are present on the Production_Domain configuration and `.env.example` files document every environment variable with its honesty status when unset
+  - [ ] 22.3 Verify security headers (CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, HSTS) are present on the Production_Domain configuration and `.env.example` files document every environment variable with its honesty status when unset
     - _Requirements: 7.9, 26.2, 26.3_
 
 - [ ] 23. Phase G: end-to-end, accessibility and performance verification
-  - [~] 23.1 Add Playwright (or, if its browser install is blocked, `puppeteer-core` pointed at the installed system Chrome) and write e2e specs for sign-up, login, SOS Test_Mode (asserting no network/provider calls), Girl_AI local-demo fallback, and logout
+  - [ ] 23.1 Add Playwright (or, if its browser install is blocked, `puppeteer-core` pointed at the installed system Chrome) and write e2e specs for sign-up, login, SOS Test_Mode (asserting no network/provider calls), Girl_AI local-demo fallback, and logout
     - _Requirements: 27.6_
-  - [~] 23.2 Add `@axe-core/playwright` accessibility checks for each Public_Site page and a representative authenticated page, and viewport checks at 360px/768px/1280px for no horizontal scroll
+  - [ ] 23.2 Add `@axe-core/playwright` accessibility checks for each Public_Site page and a representative authenticated page, and viewport checks at 360px/768px/1280px for no horizontal scroll
     - _Requirements: 25.7, 27.7_
-  - [~] 23.3 Write a script verifying SEO metadata (unique title/description/canonical/OG/JSON-LD) and `/sitemap.xml`/`/robots.txt` content against the built output
+  - [ ] 23.3 Write a script verifying SEO metadata (unique title/description/canonical/OG/JSON-LD) and `/sitemap.xml`/`/robots.txt` content against the built output
     - _Requirements: 24.1, 24.2, 24.3, 24.5, 24.6, 27.7_
-  - [~] 23.4 Run the `lighthouse` CLI against a local preview for home and dashboard at mobile/desktop if headless Chrome is available in the execution environment, writing scores to `docs/LIGHTHOUSE.md`; otherwise record in `docs/LIGHTHOUSE.md` that it was not run and why
+  - [ ] 23.4 Run the `lighthouse` CLI against a local preview for home and dashboard at mobile/desktop if headless Chrome is available in the execution environment, writing scores to `docs/LIGHTHOUSE.md`; otherwise record in `docs/LIGHTHOUSE.md` that it was not run and why
     - _Requirements: 25.4, 25.5_
-  - [~] 23.5 Record the production bundle size per chunk from the Phase G build output into the Final_Report draft
+  - [ ] 23.5 Record the production bundle size per chunk from the Phase G build output into the Final_Report draft
     - _Requirements: 25.6_
 
-- [~] 24. Phase G checkpoint
+- [ ] 24. Phase G checkpoint
   - Run `npm run build`, `npm test`, `npm run lint`, and the Phase G e2e/accessibility/SEO scripts; ensure all tests pass, ask the user if questions arise
   - Commit as one logical change: "Phase G: hardening and verification"
 
 - [ ] 25. Phase G: deployment verification and documentation
-  - [~] 25.1 Update `vercel.json` so the SPA rewrite explicitly excludes `^/api/` and add the Vercel Cron entry for `api/cron/check-ins.ts`; document required Vercel dashboard environment variables in `docs/DEPLOYMENT.md`
+  - [ ] 25.1 Update `vercel.json` so the SPA rewrite explicitly excludes `^/api/` and add the Vercel Cron entry for `api/cron/check-ins.ts`; document required Vercel dashboard environment variables in `docs/DEPLOYMENT.md`
     - _Requirements: 26.4, 26.9_
-  - [~] 25.2 Write a script that, given a base URL, issues HTTP requests to the home page, `/api/health`, `/sitemap.xml`, `/robots.txt` and `/manifest.webmanifest`, and fails loudly (non-zero exit, printed reason) if any check fails, for use before reporting deployment success
+  - [ ] 25.2 Write a script that, given a base URL, issues HTTP requests to the home page, `/api/health`, `/sitemap.xml`, `/robots.txt` and `/manifest.webmanifest`, and fails loudly (non-zero exit, printed reason) if any check fails, for use before reporting deployment success
     - _Requirements: 26.7, 26.10_
-  - [~] 25.3 Write `docs/NATIVE_ASSESSMENT.md` from the design's Native Android/iOS Feasibility table, marking every capability "Not implemented or requires platform support – requires native development"
+  - [ ] 25.3 Write `docs/NATIVE_ASSESSMENT.md` from the design's Native Android/iOS Feasibility table, marking every capability "Not implemented or requires platform support – requires native development"
     - _Requirements: 17.7, 17.8_
-  - [~] 25.4 Write/maintain `docs/STATUS.md` assigning one of the three honesty statuses to every v2 capability listed in the requirements document
+  - [ ] 25.4 Write/maintain `docs/STATUS.md` assigning one of the three honesty statuses to every v2 capability listed in the requirements document
     - _Requirements: 1.7_
 
 - [ ] 26. Phase G: final completion report
-  - [~] 26.1 Assemble the Final_Report containing the fourteen required items (architecture, pages redesigned, CSS/UI improvements, features implemented, features needing credentials, database changes, security improvements, SEO improvements, tests and results, build status, Vercel status, limitations, environment variables, native-only features), stating as passed only checks actually run with their outputs, and assigning one of the three honesty statuses to every listed feature
+  - [ ] 26.1 Assemble the Final_Report containing the fourteen required items (architecture, pages redesigned, CSS/UI improvements, features implemented, features needing credentials, database changes, security improvements, SEO improvements, tests and results, build status, Vercel status, limitations, environment variables, native-only features), stating as passed only checks actually run with their outputs, and assigning one of the three honesty statuses to every listed feature
     - _Requirements: 25.8, 25.9, 25.10, 27.9, 27.10_
 
 ## Notes

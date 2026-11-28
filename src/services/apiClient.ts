@@ -41,6 +41,10 @@ export interface ApiRequestOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
   /** Serialised as JSON. */
   body?: unknown;
+  /** Sent as-is instead of JSON (see `apiUploadRaw`). Takes precedence over `body`. */
+  rawBody?: Blob;
+  /** Extra request headers (raw uploads: `Content-Type` of the raw body is set by `apiUploadRaw`). */
+  headers?: Record<string, string>;
   signal?: AbortSignal;
   /** Default 10000 ms. */
   timeoutMs?: number;
@@ -123,13 +127,18 @@ async function attempt<T>(path: string, opts: ApiRequestOptions, token: string |
   opts.signal?.addEventListener('abort', onAbort);
   try {
     const headers: Record<string, string> = { Accept: 'application/json' };
-    if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
+    if (opts.body !== undefined && opts.rawBody === undefined) headers['Content-Type'] = 'application/json';
+    Object.assign(headers, opts.headers);
     if (method !== 'GET' && token) headers[CSRF_HEADER] = token;
     const res = await fetch(path, {
       method,
       credentials: 'include',
       headers,
-      ...(opts.body !== undefined ? { body: JSON.stringify(opts.body) } : {}),
+      ...(opts.rawBody !== undefined
+        ? { body: opts.rawBody }
+        : opts.body !== undefined
+          ? { body: JSON.stringify(opts.body) }
+          : {}),
       signal: controller.signal,
     });
     if (!res.ok) return { ok: false, error: await toApiError(res) };
@@ -179,6 +188,19 @@ export const apiGet = <T = unknown>(path: string, opts: Omit<ApiRequestOptions, 
   apiRequest<T>(path, { ...opts, method: 'GET' });
 export const apiPost = <T = unknown>(path: string, body?: unknown, opts: Omit<ApiRequestOptions, 'method' | 'body'> = {}) =>
   apiRequest<T>(path, { ...opts, method: 'POST', body: body ?? {} });
+/** POST a raw body (e.g. an image file). Same CSRF handling and error typing as `apiPost`. */
+export const apiUploadRaw = <T = unknown>(
+  path: string,
+  file: Blob,
+  opts: Omit<ApiRequestOptions, 'method' | 'body' | 'rawBody'> = {},
+) =>
+  apiRequest<T>(path, {
+    timeoutMs: 45000,
+    ...opts,
+    method: 'POST',
+    rawBody: file,
+    headers: { 'Content-Type': file.type || 'application/octet-stream', ...opts.headers },
+  });
 export const apiPut = <T = unknown>(path: string, body?: unknown, opts: Omit<ApiRequestOptions, 'method' | 'body'> = {}) =>
   apiRequest<T>(path, { ...opts, method: 'PUT', body: body ?? {} });
 export const apiPatch = <T = unknown>(path: string, body?: unknown, opts: Omit<ApiRequestOptions, 'method' | 'body'> = {}) =>

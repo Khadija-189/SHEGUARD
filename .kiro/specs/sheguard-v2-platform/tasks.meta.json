@@ -470,6 +470,11 @@
         "executionId": "22bc94c9-8bdf-4e5e-b435-ed8921b3c782",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795787491858
+      },
+      {
+        "executionId": "22bc94c9-8bdf-4e5e-b435-ed8921b3c782",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795797819789
       }
     ],
     "14.1 Implement `api/conversations/index.ts`/`[id].ts`/`messages.ts` (per-user conversation storage, rename/delete) and extend `api/chat.ts` to persist messages in Account_Mode while keeping the existing `/api/chat` contract": [
@@ -477,6 +482,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766306482
+      },
+      {
+        "executionId": "d1760c08-fd65-4bde-a091-5f090111c98e",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795797893787
+      },
+      {
+        "executionId": "d1760c08-fd65-4bde-a091-5f090111c98e",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795803267754
       }
     ],
     "14.2 Build the Safety_Rules system-prompt constructor shared by `api/chat.ts` and `api/_lib/providers/llm.ts`": [
@@ -484,6 +499,21 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766307010
+      },
+      {
+        "executionId": "d1760c08-fd65-4bde-a091-5f090111c98e",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795803285019
+      },
+      {
+        "executionId": "aa21c294-5870-4a45-8d1e-3e0874584fe5",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795804053410
+      },
+      {
+        "executionId": "aa21c294-5870-4a45-8d1e-3e0874584fe5",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795804854861
       }
     ],
     "14.4 Extend `api/_lib/providers/llm.ts` with per-User Girl_AI rate limiting, timeout handling and Local_Demo_Mode labeling (not-configured / error fallback)": [
@@ -491,6 +521,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766307549
+      },
+      {
+        "executionId": "aa21c294-5870-4a45-8d1e-3e0874584fe5",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795805435815
+      },
+      {
+        "executionId": "aa21c294-5870-4a45-8d1e-3e0874584fe5",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795806523324
       }
     ],
     "14.5 Implement `api/memory/index.ts`/`[id].ts` gated on a granted AI-memory Consent_Record, with propose-then-approve flow and delete-all": [
@@ -498,6 +538,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766307977
+      },
+      {
+        "executionId": "d1760c08-fd65-4bde-a091-5f090111c98e",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795797896289
+      },
+      {
+        "executionId": "d1760c08-fd65-4bde-a091-5f090111c98e",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795803270078
       }
     ],
     "14.6 Implement `api/cycle/index.ts`/`[id].ts` with date validation, symptom-based professional-consultation suggestion, delete-all and export inclusion, gated client sharing-with-Girl_AI toggle": [
@@ -505,6 +555,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766308480
+      },
+      {
+        "executionId": "d1760c08-fd65-4bde-a091-5f090111c98e",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795797897982
+      },
+      {
+        "executionId": "d1760c08-fd65-4bde-a091-5f090111c98e",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795803270726
       }
     ],
     "15.1 Implement `api/_lib/providers/vision.ts` and image-upload consent/validation flow (content-signature + size checks server-side, client type/size rejection messages, no retention unless the user saves it)": [
@@ -512,6 +572,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766309068
+      },
+      {
+        "executionId": "d1760c08-fd65-4bde-a091-5f090111c98e",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795797898912
+      },
+      {
+        "executionId": "d1760c08-fd65-4bde-a091-5f090111c98e",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795803271573
       }
     ],
     "15.2 Implement voice input/output (`useSpeechRecognition`, `useSpeechSynthesis` hooks) with unsupported-browser and denied-microphone fallbacks, and the voice-call-style screen (mute/end/speaker/state)": [
@@ -519,6 +589,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766309993
+      },
+      {
+        "executionId": "aa21c294-5870-4a45-8d1e-3e0874584fe5",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795804863214
+      },
+      {
+        "executionId": "aa21c294-5870-4a45-8d1e-3e0874584fe5",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795805422097
       }
     ],
     "15.3 Implement `Avatar.tsx`, `useSpeechAmplitude.ts` (boundary-event viseme approximation with fixed-rate fallback) and `useMicAmplitude.ts` (AnalyserNode-driven listening animation), honoring `prefers-reduced-motion` and pausing while hidden": [
@@ -526,6 +606,21 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766310731
+      },
+      {
+        "executionId": "d1760c08-fd65-4bde-a091-5f090111c98e",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795803286008
+      },
+      {
+        "executionId": "aa21c294-5870-4a45-8d1e-3e0874584fe5",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795804050685
+      },
+      {
+        "executionId": "aa21c294-5870-4a45-8d1e-3e0874584fe5",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795804856403
       }
     ],
     "16. Phase D checkpoint": [
@@ -533,6 +628,21 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766311657
+      },
+      {
+        "executionId": "aa21c294-5870-4a45-8d1e-3e0874584fe5",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795806536685
+      },
+      {
+        "executionId": "df7229a6-3e5b-4834-9abc-319780e9344c",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795807670168
+      },
+      {
+        "executionId": "4aced9ab-34a5-4f0d-958c-d6c920f49d34",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795807919224
       }
     ],
     "17.1 Implement `api/_lib/providers/notification.ts` (`NotificationProvider` interface, `TwilioProvider`, `NullNotificationProvider`) and wire `api/sos/index.ts` to offer provider sends only when configured and the contact is verified/consented": [
@@ -771,6 +881,20 @@
         "executionId": "22bc94c9-8bdf-4e5e-b435-ed8921b3c782",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795787485129
+      }
+    ],
+    "15. Phase D: vision, voice and avatar": [
+      {
+        "executionId": "aa21c294-5870-4a45-8d1e-3e0874584fe5",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795805425158
+      }
+    ],
+    "14. Phase D: conversations, memory and cycle persistence": [
+      {
+        "executionId": "aa21c294-5870-4a45-8d1e-3e0874584fe5",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795806524830
       }
     ]
   }

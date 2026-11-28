@@ -4,6 +4,8 @@ import type { ChatMessage } from '../../types';
 export interface UiMessage extends ChatMessage {
   /** Show SOS and Emergency Services actions before the text (Req 11.9). */
   showEmergencyActions?: boolean;
+  /** A local status note (for example about memory). Not sent to the AI. */
+  note?: boolean;
 }
 interface Props {
   messages: UiMessage[];

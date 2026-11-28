@@ -9,6 +9,11 @@ import { journeysRouter } from '../api/_lib/journeys/index.ts';
 import { incidentsRouter } from '../api/_lib/incidents/index.ts';
 import { contactsRouter } from '../api/_lib/contacts/index.ts';
 import { resourcesRouter } from '../api/_lib/resources/index.ts';
+import { conversationsRouter } from '../api/_lib/conversations/index.ts';
+import { visionRouter } from '../api/_lib/vision/index.ts';
+import type { VisionProvider } from '../api/_lib/providers/vision.ts';
+import { memoryRouter } from '../api/_lib/memory/index.ts';
+import { cycleRouter } from '../api/_lib/cycle/index.ts';
 import { DatabaseNotConfiguredError } from '../api/_lib/db.ts';
 import { securityHeaders } from './securityHeaders.ts';
 import { createLlmClient, type LlmClient } from './llmClient.ts';
@@ -26,6 +31,8 @@ export function parseAllowedOrigins(value: string | undefined): string[] {
 export interface AppOptions {
   llm?: LlmClient;
   allowedOrigins?: string[];
+  /** Vision provider override (tests); defaults to the env-configured provider. */
+  vision?: VisionProvider;
 }
 
 export function createApp(options: AppOptions = {}): Express {
@@ -62,6 +69,10 @@ export function createApp(options: AppOptions = {}): Express {
   app.use('/api/incidents', incidentsRouter());
   app.use('/api/contacts', contactsRouter());
   app.use('/api/resources', resourcesRouter());
+  app.use('/api/conversations', conversationsRouter());
+  app.use('/api/memory', memoryRouter());
+  app.use('/api/cycle', cycleRouter());
+  app.use('/api/vision', visionRouter(options.vision ? () => options.vision! : undefined));
 
   // Malformed JSON and other errors: generic response, nothing logged.
   app.use((err: { status?: number }, _req: Request, res: Response, _next: NextFunction) => {

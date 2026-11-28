@@ -68,12 +68,38 @@ Errors:
 | 400 | `{"error":"invalid_role"}` | role not `user`/`assistant` |
 | 400 | `{"error":"invalid_content"}` | content not a string |
 | 400 | `{"error":"content_too_long"}` | content over 2000 chars |
-| 503 | `{"error":"ai_not_configured"}` | no API key or model |
-| 502 | `{"error":"ai_unavailable"}` | provider error, bad response or timeout (generic, no details) |
+| 429 | `{"error":"rate_limited","retryAfterSeconds":N}` + `Retry-After` | per-user limit (signed in: 20/min and 30/hour, keyed by user id) or per-IP limit (anonymous: `chat` preset, 20/min) |
+| 429 | `{"error":"ai_rate_limited","retryAfterSeconds":N}` + `Retry-After` | the LLM provider returned 429 (after one retry); `Retry-After` is capped at 60 s |
+| 503 | `{"error":"ai_not_configured"}` | no API key or model (null provider) |
+| 502 | `{"error":"ai_unavailable"}` | provider error (including 401/403), bad response or network failure (generic, no details) |
+| 504 | `{"error":"ai_timeout"}` | no provider answer within 30 s |
+Provider handling (`api/_lib/providers/llm.ts`): one `AbortController` deadline of 30 s covers everything. A single retry happens only on provider 429 or 5xx, after a 500 ms backoff, and only if it fits inside the deadline. Provider bodies, headers and the API key are never returned or logged.
 
-Client behaviour (`src/services/girlAiService.ts`): messages flagged as danger, self-harm or abuse are answered by the local vetted reply and never sent to the proxy. Any proxy failure falls back to Local Demo Mode.
+Client behaviour (`src/services/girlAiService.ts`): messages flagged as danger, self-harm or abuse are answered by the local vetted reply and never sent to the proxy. Any proxy failure falls back to Local Demo Mode. The mode label stays `Local demo mode (not a real AI model)` whenever the real AI was not used, and a separate note (`data-testid="mode-notice"`) says why: `AI not configured`, `AI temporarily unavailable, using local demo`, or `Rate limit reached, try again in N seconds` (N from `Retry-After`). Local replies are never presented as real AI.
 
 **Known gap:** the client calls the relative URLs `/api/health` and `/api/chat`. `VITE_API_BASE_URL` is not read anywhere in `src/`, and `vite.config.ts` defines no dev proxy. The proxy is therefore reachable from the app only on the same origin. **Not tested with a real LLM.**
+
+### Saving conversations from `/api/chat` (optional)
+
+Add `"conversationId": "<uuid>"` or `"save": true` to the body to save the exchange to the signed-in user's account. The request is saved only when **all** hold: a valid session cookie, the user's `conversation_history` consent is `granted` (default off; set it with `PUT /api/users/consents`), and the CSRF header and rate limit (chat preset, 20 per minute) pass. `save: true` without `conversationId` creates a new conversation titled "New conversation". The last `user` message and the reply are stored, encrypted with AES-256-GCM (AAD `messages.content_enc:<userId>`); conversation titles are plain text, so do not put sensitive text in them.
+
+Without these fields, or when anonymous, the endpoint behaves exactly as above and stores nothing. When saving was requested the response adds fields: `{ "reply", "saved": true, "conversationId" }` or `{ "reply", "saved": false, "reason": "not_signed_in" | "consent_not_granted" | "save_failed" }`. The reply is returned even if saving fails. Extra errors: `400 invalid_payload` (malformed `conversationId`/`save`), `403 csrf_failed`, `429 rate_limited`, `404 not_found` (conversation is not yours).
+
+Server extension point: `chatContextProviders` in `api/_lib/conversations/chatPersistence.ts` is an empty list of functions `({ user, db }) => string | null`. For signed-in users, their results are sent to the LLM as system messages after the Safety_Rules (which stay first). Providers must check their own consent.
+
+## Saved conversations (`/api/conversations`)
+
+Source: `api/_lib/conversations/`. Session required (`401`), `503 database_not_configured` without a database, strict ownership (other users' ids answer `404 not_found`). Writes need CSRF and an allowed `Origin`.
+
+- `GET /api/conversations`: `200 {"conversations":[{id,title,createdAt}]}`, newest first (max 200).
+- `POST /api/conversations`: body `{"title"?: string 1-120}` (unknown fields rejected). `201 {"conversation"}`.
+- `GET /api/conversations/:id`: `200 {"conversation"}`.
+- `PATCH /api/conversations/:id`: rename, body `{"title": string 1-120}`. `200 {"conversation"}`.
+- `DELETE /api/conversations/:id`: `204`; its messages are deleted too.
+- `DELETE /api/conversations`: delete all of the caller's conversations. `200 {"deleted": n}`.
+- `GET /api/conversations/:id/messages?limit=50&offset=0`: oldest first, `limit` 1-100. `200 {"messages":[{id,role,content,source,createdAt}],"total":n,"nextOffset":n|null}`. Bad paging values: `400 invalid_request`.
+
+Audit entries: `conversation.create|rename|delete|delete_all` (no content). Account deletion and `/api/users/export` already cover conversations.
 
 ## POST /api/sync
 
@@ -176,11 +202,24 @@ Body: `{ "password": "<current password>" }`. Checks session, CSRF and the passw
 
 ### GET /api/users/consents
 
-Returns `{ "consents": [{ "purpose", "state", "policyVersion", "updatedAt" }] }` with one entry for each purpose: `location_sharing`, `ai_memory`, `journey_sharing`, `analytics`, `image_analysis`. `state` is `granted`, `revoked` or `not_set`.
+Returns `{ "consents": [{ "purpose", "state", "policyVersion", "updatedAt" }] }` with one entry for each purpose: `location_sharing`, `ai_memory`, `journey_sharing`, `analytics`, `image_analysis`, `cycle_sharing_with_ai`, `conversation_history`. `state` is `granted`, `revoked` or `not_set`.
 
 ### PUT /api/users/consents
 
 Body: `{ "purpose": "<purpose>", "state": "granted" | "revoked", "policyVersion": "<string, max 32>" }`. Appends a consent record (history is kept; the newest record wins) and writes an audit entry `consent.change` with the purpose and state. `400 invalid_request` with per-field codes on bad input. Response: `200 {"consent": {...}}`.
+## AI memory (`/api/memory`)
+
+Requires a session. Every route except the two DELETE routes also requires a current granted `ai_memory` consent (the newest consent record for that purpose is `granted`); otherwise `403 {"error":"consent_required"}`. Writes need CSRF and are rate limited; reads use the default rate limit. Another user's item id answers `404 {"error":"not_found"}`. Items are stored encrypted (AES-256-GCM, AAD `ai_memory.content_enc:<userId>`); without `ENCRYPTION_KEY` answers `503 encryption_not_configured`. Raw conversation text is never stored automatically: an item exists only after a proposal.
+
+- `GET /api/memory`: `{ "items": [approved], "proposals": [pending] }`. Each entry: `id, category, text, sensitive, status ("approved"|"proposed"), approvedAt, createdAt`.
+- `POST /api/memory/proposals`: body `{ "category": "preference"|"routine"|"people"|"interest"|"health"|"cycle"|"other", "text": "<1-300 chars>" }`. Stores a `proposed` item, which the AI does not use. `201 {"item"}`; `409 memory_full` at 200 items.
+- `POST /api/memory/:id/approve`: makes the item usable by the AI. Sensitive categories (`health`, `cycle`) need body `{ "confirmSensitive": true }`, otherwise `400 sensitive_confirmation_required`. Nothing is ever auto-approved.
+- `POST /api/memory/:id/reject`: deletes a pending proposal (`409 not_a_proposal` for an approved item).
+- `PATCH /api/memory/:id`: body `{ "text" }`; edits the text, keeping category and approval state.
+- `DELETE /api/memory/:id` and `DELETE /api/memory` (delete all, returns `{ "ok": true, "deleted": n }`): allowed without consent so a user who withdrew consent can still erase memory.
+
+Server helpers: `getApprovedMemoryForPrompt(userId, db, { maxItems = 20, maxChars = 2000 })` returns approved texts only, and `[]` unless consent is currently granted. `onConsentRevoked(userId, db)` runs when `PUT /api/users/consents` revokes `ai_memory`: memory use stops at once, pending proposals are discarded, and the consent response includes `memory: { approvedRemaining, offerDelete }` so the client can offer deletion.
+
 ## Resource directory (`/api/resources`)
 Source: `api/_lib/resources/`. Needs `DATABASE_URL` (`503 database_not_configured` otherwise). Entry shape: `{ id, category, name, contact, region, source, lastVerifiedAt, verifiedBy, verificationStatus }`. `verificationStatus` is `verified` only when both `source` and `lastVerifiedAt` are set; otherwise `unverified`. Unverified entries are returned, flagged, never hidden. No entries are invented: the table starts empty until `npm run db:seed` loads the client seed (`src/data/pakistanServices.ts`) or an admin adds entries.
 ### GET /api/resources
@@ -258,3 +297,38 @@ Session required, CSRF on writes, `default` rate limit, own incidents only (anyt
 - `DELETE /api/incidents/:id/attachments/:attId`: `204`; deletes the blob, then the row.
 - **Metadata**: EXIF (including GPS), XMP, IPTC, comments and PNG text/time chunks are removed losslessly before storing (`imageMeta.ts`), and `metadataWarning` says what was found. `sharp` is not used: it is a large native dependency that is heavy for serverless and would re-encode the image.
 - **Storage drivers** (`STORAGE_DRIVER`, `BLOB_READ_WRITE_TOKEN`): Vercel Blob REST API with the read-write token (private access, fetched server-side only); `STORAGE_DRIVER=local` stores under `.data/uploads` for development and tests only and is ignored when `NODE_ENV=production`. Deleting an incident or the account deletes the files too (account deletion is best effort and audits the failure count in `metadata.count`).
+
+## Image analysis (`/api/vision`)
+
+### POST /api/vision/analyze
+
+Describes an image for Girl AI. Requires a session, CSRF token, and a **current granted `image_analysis` consent** (`PUT /api/users/consents`). Rate limit: 6 requests per minute per IP.
+
+- Body: the **raw image bytes** (not JSON, not base64; a JSON content type is rejected with 415). Raw bytes were chosen over base64 JSON because they avoid the 33% size overhead, so the 4 MB limit (under Vercel's ~4.5 MB request cap) holds real images. The `Content-Type` header is ignored; the type is detected by magic bytes (JPEG, PNG, WebP).
+- Optional header `X-Vision-Question`: URL-encoded question, at most 500 characters.
+- Embedded metadata (EXIF/GPS, XMP, comments) is stripped before the bytes go to the provider.
+- Response `200`: `{ "analysis": "..." }`.
+- Errors: `401` no session, `403 csrf_failed`, `403 consent_required`, `400 invalid_request` (bad question) or `invalid_image` (unparseable image), `413 payload_too_large`, `415 unsupported_media_type`, `429 rate_limited`, `503 vision_not_configured` (no provider; no description is ever produced), `502 vision_failed` (provider error; nothing is invented).
+- **No retention:** the image is held in memory for the request only. It is not written to the database, storage or logs. Saving an image to a conversation is a separate, explicit user action.
+- Env: `VISION_API_KEY` (required, also drives the `vision` state in `/api/health`), `VISION_MODEL` (default `gpt-4o-mini`), `VISION_BASE_URL` (default `https://api.openai.com/v1`). No fallback to `LLM_*`.
+- Client: `src/services/visionService.ts`, `src/components/girlAi/ImageAttach.tsx`.
+
+## Cycle tracker (`/api/cycle`)
+
+Source: `api/_lib/cycle/`, shared logic in `src/shared/cycle.ts`. Requires a session (`401`), `503 database_not_configured` without a database. Writes need CSRF and an allowed `Origin`. Every query is filtered by the session user id; another user's id (or a malformed id) is `404 not_found`. Records are listed newest first (max 600 per user; `409 record_limit_reached` beyond that).
+
+- `GET /api/cycle`: `200 {"records":[{id, periodStart, periodEnd, symptoms[], flow, notes}], "suggestion": {suggest, reasons[], message?}}`.
+- `POST /api/cycle`: body `{periodStart: "YYYY-MM-DD", periodEnd?: "YYYY-MM-DD"|null, symptoms?: string[], flow?: "spotting"|"light"|"medium"|"heavy"|"very_heavy"|null, notes?: string (max 1000)|null}`. Unknown fields are rejected. `201 {"record", "suggestion"}`.
+- `GET /api/cycle/:id`, `PATCH /api/cycle/:id` (non-empty subset of the create fields; `null` clears `periodEnd`, `flow` and `notes`), `DELETE /api/cycle/:id` (`204`).
+- `DELETE /api/cycle`: deletes every cycle record of the user. `200 {"ok":true,"deleted":n}`.
+- `GET /api/cycle/estimate`: `200 {"estimate", "suggestion"}`. With fewer than 3 records `estimate` is `{"status":"insufficient_data","recordsNeeded":3,"recordCount":n,...}`. Otherwise `{"status":"ok","averageCycleLengthDays","variabilityDays","shortestCycleDays","longestCycleDays","lastPeriodStart","nextPeriod":{"estimated","earliest","latest"}}`. `estimated` is the last start plus the rounded mean interval between consecutive starts; `earliest`/`latest` is a range that always contains it. Every estimate carries `label: "Estimate only – not a medical diagnosis"` and `disclaimer: "This is an estimate, not a guarantee, and not medical advice."`. It never diagnoses.
+
+**Date validation** (field-specific codes in `400 {"error":"invalid_request","fields":{...}}`): `periodStart`/`periodEnd` must be real calendar dates (`invalid_date`); neither may be more than one day after today in UTC (`date_in_future`); `periodEnd` must not be earlier than `periodStart` (`end_before_start`) and the period must be shorter than 31 days (`period_too_long`). The `cycle_records_dates_check` database constraint is the last line of defence.
+
+**Documented symptom list**: `cramps, headache, fatigue, mood_changes, bloating, nausea, back_pain, breast_tenderness, spotting, severe_pain, very_heavy_bleeding, passing_large_clots, fainting, fever, bleeding_between_periods`. Anything else is `400 symptoms.<i>: invalid_value`.
+
+**Professional-consultation suggestion**: looking at the 6 most recent records, `suggest` is true (with `message: "Consider speaking to a healthcare professional about this."`) when a record has `severe_pain`, `very_heavy_bleeding`, `passing_large_clots`, `fainting`, `fever` or `bleeding_between_periods` (`concerning_symptoms`) or flow `very_heavy` (`very_heavy_flow`); when starts are fewer than 21 days apart (`short_cycles`), more than 35 (`long_cycles`) or more than 90 (`long_gap`) days apart; or when a period lasts more than 10 days (`long_period`). The tracker never names a medication or a dose.
+
+**Storage**: symptoms and flow are one AES-256-GCM encrypted JSON document in `symptoms_enc` (AAD `cycle_records.symptoms_enc:<userId>`); notes are in `notes_enc` (AAD `cycle_records.notes_enc:<userId>`). Dates are plain columns. Without `ENCRYPTION_KEY`, routes that touch these fields answer `503 encryption_not_configured`. Export (`/api/users/export`, `cycleRecords[]`, where `symptoms` is that JSON text), import and account deletion (cascade) already cover cycle records; the audit log records `cycle.create|update|delete|delete_all` without content.
+
+**Sharing with Girl AI**: the consent purpose `cycle_sharing_with_ai` (via `PUT /api/users/consents`) is off until granted. Server helper `getCycleSummaryForPrompt(userId, db)` (`api/_lib/cycle/index.ts`) returns `null` unless the newest consent records for both `ai_memory` and `cycle_sharing_with_ai` are `granted` (Req 14.10). When granted it returns only `{lastPeriodStart, recordCount, averageCycleLengthDays, estimatedNextWindow:{earliest,latest}|null, label}`, read from the plain date columns; symptoms, flow and notes are never read or returned. It is not yet wired into `chatContextProviders`; that wiring is a follow-up for the chat task.

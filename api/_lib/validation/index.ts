@@ -7,3 +7,4 @@ export * from './incidents';
 export * from './resources';
 export * from './consent';
 export * from './sos';
+export * from './cycle';

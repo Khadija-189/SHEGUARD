@@ -4,6 +4,7 @@ import request from 'supertest';
 import { eq } from 'drizzle-orm';
 import { aiMemory, auditLogs, consentRecords, sessions, trustedContacts, users } from '../db/schema.ts';
 import { getApiDb } from '../api/_lib/db.ts';
+import { CONSENT_PURPOSES } from '../api/_lib/validation/index.ts';
 import { encryptField } from '../api/_lib/crypto.ts';
 import { createApp } from './index.ts';
 
@@ -121,7 +122,7 @@ describe('users API', () => {
     const a = await signedUp('consent@example.com');
     const initial = await a.c.get('/api/users/consents');
     expect(initial.status).toBe(200);
-    expect(initial.body.consents).toHaveLength(5);
+    expect(initial.body.consents).toHaveLength(CONSENT_PURPOSES.length);
     expect(initial.body.consents.every((c: { state: string }) => c.state === 'not_set')).toBe(true);
 
     const put = await a.c.put('/api/users/consents', { purpose: 'ai_memory', state: 'granted', policyVersion: '1' });
