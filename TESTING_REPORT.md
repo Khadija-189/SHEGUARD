@@ -179,3 +179,12 @@ Setup: a small Node script in /tmp served `dist/` and proxied `/api/*` to the Ex
 
 ### Not tested in Phase C
 Real Postgres or Neon, a deployed preview, a real SMS or push provider, geolocation with permission granted, Safari and Firefox.
+
+## v2 Phase D (Girl AI client panels) checkpoint
+
+Run on branch phase-d-girl-ai-wip:
+- `npx tsc -b`: no errors.
+- `npm run build`: succeeded.
+- `npx vitest run --maxWorkers=2` (full suite): 60 test files passed, 433 tests passed, 0 failed.
+
+Browser e2e for Phase D was NOT run in this checkpoint.

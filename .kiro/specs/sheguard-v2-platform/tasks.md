@@ -165,7 +165,7 @@ Convert the design into incremental coding tasks across Phases A–G. Each phase
   - [ ]* 15.4 Write unit tests for the avatar state machine (idle/listening/thinking/speaking transitions) and the reduced-motion static-pose fallback
     - _Requirements: 12.5_
 
-- [ ] 16. Phase D checkpoint
+- [-] 16. Phase D checkpoint
   - Run `npm run build`, `npm test`; manually-scripted smoke check of voice/avatar unsupported-browser fallbacks is out of scope for automation and is deferred to Phase G's Playwright suite; ensure all tests pass, ask the user if questions arise
   - Commit as one logical change: "Phase D: Girl AI v2 voice, avatar, memory, cycle tracker, vision"
 
