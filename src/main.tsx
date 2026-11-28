@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
+import AnalyticsRouteTracker from './components/common/AnalyticsRouteTracker';
 import App from './App';
 import './index.css';
 import { AuthProvider } from './store/AuthContext';
@@ -35,6 +36,7 @@ createRoot(root).render(
   <StrictMode>
     <BrowserRouter>
       <AuthProvider>
+        <AnalyticsRouteTracker />
         <App />
       </AuthProvider>
     </BrowserRouter>

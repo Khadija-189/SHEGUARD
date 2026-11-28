@@ -1,6 +1,7 @@
 import { useLanguage } from '../i18n';
 import ComingSoonBadge from '../components/common/ComingSoonBadge';
 import { Card } from '../components/ui';
+import MyPlanNotice from '../components/common/MyPlanNotice';
 import { PageHero } from '../components/public';
 
 interface PlanFeature {
@@ -67,6 +68,9 @@ export default function PricingPage() {
         intro="Plan details are informational only. No payment is taken, no payment details are collected, and no subscription is active."
       />
       <main className="mx-auto max-w-6xl px-4 py-10">
+        <div className="mb-4">
+          <MyPlanNotice />
+        </div>
         <div className="grid gap-4 md:grid-cols-3">
           {PLANS.map((plan) => (
             <Card
@@ -79,6 +83,11 @@ export default function PricingPage() {
                 {plan.name}
               </h2>
               <p className="mt-1">{plan.summary}</p>
+              {plan.id !== 'free' && (
+                <p data-testid={`billing-${plan.id}`} className="mt-1 text-sm font-semibold">
+                  Planned – not implemented
+                </p>
+              )}
               <ul className="mt-3 space-y-2">
                 {plan.features.map((f) => (
                   <li key={f.label} className="flex items-center gap-2">

@@ -1,4 +1,5 @@
 import { apiDelete, apiGet, apiPatch, apiPost, type ApiClientResult } from './apiClient';
+import { trackEvent } from './analyticsService';
 import { getConsents, setConsent } from './accountService';
 import type { ConsentPurpose } from './accountService';
 import type { ConsultSuggestion, CycleEstimate, CycleFlow, CycleSymptom } from '../shared/cycle';
@@ -28,9 +29,13 @@ export const CYCLE_SHARING_PURPOSE: ConsentPurpose = 'cycle_sharing_with_ai';
 export const listCycle = (): Promise<ApiClientResult<{ records: CycleRecord[]; suggestion: ConsultSuggestion }>> =>
   apiGet('/api/cycle');
 
-export const createCycle = (input: CycleRecordInput): Promise<ApiClientResult<{ record: CycleRecord; suggestion: ConsultSuggestion }>> =>
-  apiPost('/api/cycle', input);
-
+export async function createCycle(
+  input: CycleRecordInput,
+): Promise<ApiClientResult<{ record: CycleRecord; suggestion: ConsultSuggestion }>> {
+  const res = await apiPost<{ record: CycleRecord; suggestion: ConsultSuggestion }>('/api/cycle', input);
+  if (res.ok) trackEvent('cycle_record_added');
+  return res;
+}
 export const updateCycle = (
   id: string,
   input: Partial<CycleRecordInput>,

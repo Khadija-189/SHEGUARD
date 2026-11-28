@@ -93,3 +93,14 @@ describe('migrations on PGlite', () => {
     await fresh.close();
   });
 });
+
+describe('plan seed migration', () => {
+  it('seeds three plans and is idempotent when re-run', async () => {
+    const count = async () => Number((await db.query<{ n: string }>(`select count(*) n from plans`)).rows[0]!.n);
+    expect(await count()).toBe(3);
+    await db.query(
+      `INSERT INTO plans (name, girl_ai_daily_limit, max_contacts) VALUES ('Free', 1, 1) ON CONFLICT (name) DO NOTHING`,
+    );
+    expect(await count()).toBe(3);
+  });
+});

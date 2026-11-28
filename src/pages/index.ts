@@ -15,3 +15,5 @@ export { default as AboutPage } from './AboutPage';
 export { default as NotFoundPage } from './NotFoundPage';
 export { default as ResourceAdminPage } from './ResourceAdminPage';
 export { default as CyclePage } from './CyclePage';
+export { default as SupportPage } from './SupportPage';
+export { default as AdminPage } from './AdminPage';

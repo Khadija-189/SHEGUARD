@@ -51,15 +51,14 @@ describe('routing', () => {
     expect(screen.getAllByTestId('status-completed').length).toBeGreaterThan(0);
   });
 
-  it('contact page offers mailto and does not render a fake form', () => {
+  it('contact page offers mailto and a real contact form', () => {
     render(
       <MemoryRouter initialEntries={['/contact']}>
         <App />
       </MemoryRouter>,
     );
     expect(screen.getByRole('link', { name: /@/ }).getAttribute('href')).toMatch(/^mailto:/);
-    expect(document.querySelector('form')).toBeNull();
-    expect(screen.getByText(/awaiting backend configuration/i)).toBeInTheDocument();
+    expect(screen.getByTestId('contact-form')).toBeInTheDocument();
   });
 
   it('renders a not-found page for unknown routes', () => {

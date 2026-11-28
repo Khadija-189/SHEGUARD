@@ -45,3 +45,16 @@ export interface ImportReport {
 export async function importIntoAccount(file: unknown): Promise<ApiResult<ImportReport>> {
   return apiRequest('POST', '/api/users/import', file);
 }
+
+export interface MyPlan {
+  plan: string;
+  girlAiDailyLimit: number;
+  maxContacts: number;
+  girlAiUsedToday: number;
+  resetsAt: string;
+  billingStatus: string;
+}
+
+export async function getMyPlan(): Promise<ApiResult<MyPlan>> {
+  return apiRequest('GET', '/api/users/plan');
+}

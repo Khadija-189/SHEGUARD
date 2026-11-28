@@ -11,13 +11,14 @@ import {
   type ConsentView,
 } from '../../services/accountService';
 import { ACCOUNTS_UNAVAILABLE_MESSAGE } from '../../services/authService';
+import { resetAnalyticsConsentCache } from '../../services/analyticsService';
 import { useAuth } from '../../store/AuthContext';
 
 const PURPOSE_LABELS: Record<ConsentPurpose, { label: string; hint: string }> = {
   location_sharing: { label: 'Location sharing', hint: 'Attach your location to SOS alerts.' },
   ai_memory: { label: 'Girl AI memory', hint: 'Let Girl AI remember details you approve.' },
   journey_sharing: { label: 'Journey sharing', hint: 'Share journey progress with trusted contacts.' },
-  analytics: { label: 'Analytics', hint: 'Privacy-friendly usage statistics. No advertising trackers.' },
+  analytics: { label: 'Analytics', hint: 'Counts which pages and features are used (event name and day only, linked to your account). Never message text, location, contacts or cycle data. No third-party trackers. Not sent if your browser signals Do Not Track or Global Privacy Control.' },
   cycle_sharing_with_ai: { label: 'Share cycle summary with Girl AI', hint: 'Lets Girl AI see only your last period date and estimated window, never symptoms or notes. Needs Girl AI memory too. Off by default.' },
   image_analysis: { label: 'Image analysis', hint: 'Send images you choose to an image-understanding provider.' },
   conversation_history: { label: 'Save Girl AI conversations', hint: 'Store your chats, encrypted, in your account. Off by default.' },
@@ -61,6 +62,7 @@ export default function AccountPrivacyPanel() {
   const toggle = async (purpose: ConsentPurpose, granted: boolean) => {
     setMessage(null);
     const res = await setConsent(purpose, granted);
+    resetAnalyticsConsentCache();
     if (res.ok) {
       setConsents((prev) => ({ ...prev, [purpose]: res.data.consent }));
       setMessage({ variant: 'success', text: `${PURPOSE_LABELS[purpose].label} ${granted ? 'allowed' : 'turned off'}. Change recorded.` });

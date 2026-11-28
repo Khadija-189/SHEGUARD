@@ -4,6 +4,7 @@
  * Pure functions only: no logging and no storage of message content (Req 22.7).
  */
 
+import { trackEvent } from './analyticsService';
 import { ensureCsrfToken } from './apiClient';
 import { detectTopic, pickReply, type CrisisServiceRef, type GirlAiTopic } from './localDemoReplies';
 export type GirlAiLanguage = 'en' | 'ur' | 'ur-roman';
@@ -76,7 +77,7 @@ export function checkSafetyTriggers(text: string): SafetyFlags {
 }
 
 /** Why the real AI was not used. Absent when it was used, or when a safety-flagged message got the vetted local reply. */
-export type AiFallbackReason = 'not_configured' | 'unavailable' | 'rate_limited';
+export type AiFallbackReason = 'not_configured' | 'unavailable' | 'rate_limited' | 'plan_limit';
 
 export interface SendMessageResult {
   content: string;
@@ -102,7 +103,9 @@ export const AI_NOT_CONFIGURED_NOTE = 'AI not configured';
 export const AI_UNAVAILABLE_NOTE = 'AI temporarily unavailable, using local demo';
 
 /** The visible note explaining why a reply came from Local demo mode. Empty when there is nothing to explain. */
+export const PLAN_LIMIT_NOTE = "You've reached today's Girl AI message limit for your plan. It resets at 00:00 UTC. Replies use local demo mode until then.";
 export function fallbackNotice(reason: AiFallbackReason | undefined, retryAfterSeconds?: number): string {
+  if (reason === 'plan_limit') return PLAN_LIMIT_NOTE;
   if (reason === 'not_configured') return AI_NOT_CONFIGURED_NOTE;
   if (reason === 'unavailable') return AI_UNAVAILABLE_NOTE;
   if (reason === 'rate_limited') {
@@ -115,6 +118,7 @@ export function fallbackNotice(reason: AiFallbackReason | undefined, retryAfterS
 /** Maps a /api/chat error response to a fallback reason. Provider details never reach this code. */
 export function reasonFromResponse(status: number, code: unknown): AiFallbackReason {
   if (code === 'ai_not_configured' || status === 503) return 'not_configured';
+  if (code === 'plan_limit_reached') return 'plan_limit';
   if (code === 'ai_rate_limited' || code === 'rate_limited' || status === 429) return 'rate_limited';
   return 'unavailable'; // ai_unavailable, ai_timeout, 5xx, anything else
 }
@@ -139,6 +143,7 @@ export async function sendMessage(
   crisisServices: CrisisServiceRef[] = [],
   saveOpts?: SaveOptions,
 ): Promise<SendMessageResult> {
+  trackEvent('girl_ai_message');
   const language = detectLanguage(text);
   const flags = checkSafetyTriggers(text);
   const local = (fallbackReason?: AiFallbackReason, retryAfterSeconds?: number): SendMessageResult => {

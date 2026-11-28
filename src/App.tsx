@@ -4,6 +4,7 @@ import { PublicLayout } from './components/public';
 import { NoIndexSeo } from './seo';
 import {
   AboutPage,
+  AdminPage,
   CyclePage,
   DashboardPage,
   EmergencyServicesPage,
@@ -18,6 +19,7 @@ import {
   SafePlacesPage,
   SafetyHistoryPage,
   SettingsPage,
+  SupportPage,
   SosPage,
   TrustedContactsPage,
 } from './pages';
@@ -61,6 +63,8 @@ export default function App() {
         <Route path="/cycle" element={<CyclePage />} />
         <Route path="/journey" element={<JourneyPlannerPage />} />
         <Route path="/emergency-services" element={<EmergencyServicesPage />} />
+        <Route path="/admin" element={<AdminPage />} />
+        <Route path="/admin/:section" element={<AdminPage />} />
         <Route path="/resources-admin" element={<ResourceAdminPage />} />
         <Route path="/contacts" element={<TrustedContactsPage />} />
         <Route path="/safety-center" element={<OfflineSafetyCenterPage />} />
@@ -68,6 +72,7 @@ export default function App() {
         <Route path="/incident-documentation" element={<IncidentDocumentationPage />} />
         <Route path="/history" element={<SafetyHistoryPage />} />
         <Route path="/settings" element={<SettingsPage />} />
+        <Route path="/support" element={<SupportPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

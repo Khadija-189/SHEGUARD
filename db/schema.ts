@@ -419,6 +419,21 @@ export const usageCounters = pgTable(
 );
 
 /**
+ * First-party usage events, stored only for users whose latest `analytics` consent is granted.
+ * Holds the event name and a UTC day bucket: no timestamps finer than a day, no payload, no IP.
+ */
+export const usageEvents = pgTable(
+  'usage_events',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+    name: text('name').notNull(),
+    day: date('day', { mode: 'string' }).notNull(),
+  },
+  (t) => [index('usage_events_name_day_idx').on(t.name, t.day), index('usage_events_user_id_idx').on(t.userId)],
+);
+
+/**
  * Token-bucket state for the Rate_Limiter. `key_hash` is sha256(route + client IP); no raw IPs are
  * stored. `allowed` records whether the most recent consume succeeded.
  */

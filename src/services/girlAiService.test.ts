@@ -9,6 +9,13 @@ function stubFetch(health: Response, chat?: Response) {
 }
 afterEach(() => vi.unstubAllGlobals());
 
+describe('plan limit notice', () => {
+  it('maps plan_limit_reached to an honest notice', () => {
+    expect(reasonFromResponse(429, 'plan_limit_reached')).toBe('plan_limit');
+    expect(fallbackNotice('plan_limit')).toMatch(/Girl AI message limit/i);
+  });
+});
+
 describe('girlAiService fallback honesty', () => {
   it('uses the real reply when the proxy works', async () => {
     stubFetch(json(200, { configured: true }), json(200, { reply: 'real' }));

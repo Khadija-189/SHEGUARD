@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Button, focusRing } from '../ui';
 import { useAuth } from '../../store/AuthContext';
+import { canSeeAdmin } from '../../services/adminService';
 
 /** Shown in the app shell only while signed in; local-only users see nothing. */
 export default function AccountMenu() {
@@ -14,6 +15,11 @@ export default function AccountMenu() {
       <Link to="/settings" className={`font-semibold underline ${focusRing}`}>
         Account &amp; privacy
       </Link>
+      {canSeeAdmin(user.role) && (
+        <Link to="/admin" className={`font-semibold underline ${focusRing}`}>
+          Admin
+        </Link>
+      )}
       <Button variant="secondary" className="min-h-[36px] px-3 py-1" onClick={() => void logout()}>
         Log out
       </Button>

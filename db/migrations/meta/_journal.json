@@ -36,6 +36,20 @@
       "when": 1795872856552,
       "tag": "0004_fat_mole_man",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795874835615,
+      "tag": "0005_seed_plans",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795875822248,
+      "tag": "0006_usage_events",
+      "breakpoints": true
     }
   ]
 }

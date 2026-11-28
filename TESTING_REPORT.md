@@ -198,3 +198,21 @@ Run on branch phase-d-girl-ai-wip:
 - Security grep: no `.env` or `.pem` files tracked by git; no `console.log/info/debug` in `api/_lib/providers` or `api/_lib/notifications`.
 
 Not tested against real services: SMS sending, Twilio status callbacks and the Vercel Cron sweep were exercised only with fakes/test doubles. No real Twilio account and no real deployment were used. On Vercel Hobby, cron runs at most daily, so the missed check-in sweep runs once per day there. Browser e2e for Phase E was NOT run.
+
+## v2 Phase F (admin dashboard, plans and limits, support tickets, consent-gated analytics)
+
+Commands run on branch `phase-d-girl-ai-wip`:
+
+| Check | Result |
+|---|---|
+| `npx tsc -b` | Passed, no errors |
+| `npm run build` | Passed, no errors |
+| `npx drizzle-kit generate` | "No schema changes, nothing to migrate" |
+| `npx vitest run --maxWorkers=2` (full suite) | 74 test files passed (74), 528 tests passed (528), 0 failures |
+| Secret scan of tracked files | No `.env`, `.data/` or key-pattern matches tracked |
+| Admin route gate | Every handler file in `api/_lib/admin` (users, resources, flags, plans, tickets, analytics, health) calls `adminRead`/`adminWrite`. `grant.ts` is a CLI helper, not a route |
+
+Limitations:
+- No payment provider exists. Billing is not configured; plans are assigned by admins only.
+- The admin dashboard and analytics UI were tested with unit/component tests only (Vitest, `AdminPage.test.tsx`, `server/*.test.ts`). They were not tested in a browser.
+- 403 enforcement on a running preview was not checked manually. It is covered by `server/admin.test.ts`.

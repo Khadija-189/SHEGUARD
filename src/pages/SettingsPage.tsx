@@ -4,6 +4,7 @@ import FloatingSosScopeNotice from '../components/layout/FloatingSosScopeNotice'
 import LanguageSwitch from '../components/layout/LanguageSwitch';
 import ConfirmDialog from '../components/common/ConfirmDialog';
 import SyncStatusPanel from '../components/common/SyncStatusPanel';
+import MyPlanNotice from '../components/common/MyPlanNotice';
 import AccountPrivacyPanel from '../components/common/AccountPrivacyPanel';
 import DataTransferPanel from '../components/common/DataTransferPanel';
 import PinSettingsPanel from '../components/common/PinSettingsPanel';
@@ -139,6 +140,7 @@ export default function SettingsPage() {
         <p>{t('settings.privacyBody')}</p>
         <p data-testid="settings-storage-limits">{t('settings.storageLimits')}</p>
       </Card>
+      <MyPlanNotice />
       <AccountPrivacyPanel />
       <DataTransferPanel />
       <Card title={t('settings.dataTitle')} className="space-y-3">
@@ -155,6 +157,11 @@ export default function SettingsPage() {
               </Link>
             </li>
           ))}
+          <li>
+            <Link to="/support" className={`font-semibold text-brand-700 underline ${focusRing}`}>
+              Help &amp; support
+            </Link>
+          </li>
         </ul>
         <Button variant="danger" data-testid="settings-clear-all" onClick={() => setConfirmOpen(true)}>
           {t('settings.clearAll')}

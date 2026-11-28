@@ -3,7 +3,8 @@ import type { LlmClient } from '../llmClient.ts';
 import { validateChatPayload } from '../validation.ts';
 import { LLM_ERROR_HTTP, LlmError } from '../../api/_lib/providers/llm.ts';
 import { consume, rateLimit, type RateLimitPreset } from '../../api/_lib/rateLimit.ts';
-import { isDatabaseConfigured } from '../../api/_lib/db.ts';
+import { getApiDb, isDatabaseConfigured } from '../../api/_lib/db.ts';
+import { getPlanLimits, nextUtcReset, refundAiMessage, tryConsumeAiMessage } from '../../api/_lib/plans/usage.ts';
 import {
   collectChatContext,
   optionalSessionUser,
@@ -77,6 +78,22 @@ export function chatRouter(llm: LlmClient): Router {
       return;
     }
     if (plan === 'responded') return;
+    // Plan daily limit: only for signed-in users, counted just before a real LLM call.
+    let counted: { userId: string } | null = null;
+    if (session && isDatabaseConfigured()) {
+      try {
+        const db = await getApiDb();
+        const limits = await getPlanLimits(db, session.user.id);
+        if (!(await tryConsumeAiMessage(db, session.user.id, limits.girlAiDailyLimit))) {
+          res.status(429).json({ error: 'plan_limit_reached', limit: limits.girlAiDailyLimit, resetsAt: nextUtcReset() });
+          return;
+        }
+        counted = { userId: session.user.id };
+      } catch {
+        res.status(500).json({ error: 'internal_error' });
+        return;
+      }
+    }
     try {
       const context = session ? await collectChatContext(session) : [];
       const reply = await llm.complete(result.messages, context.length ? { context } : undefined);
@@ -96,6 +113,7 @@ export function chatRouter(llm: LlmClient): Router {
         res.json({ reply, saved: false, reason: 'save_failed' });
       }
     } catch (err) {
+      if (counted) await getApiDb().then((db) => refundAiMessage(db, counted!.userId)).catch(() => undefined);
       const code = err instanceof LlmError ? err.code : 'unavailable';
       const { status, error } = LLM_ERROR_HTTP[code];
       if (code === 'rate_limited') {

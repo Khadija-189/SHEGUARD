@@ -353,3 +353,45 @@ Not a user route. Vercel Cron (or any external scheduler) calls it with `Authori
 - Every run writes a `cron_runs` row (`job`, `startedAt`, `finishedAt`, `outcome` ok/error, `missedCount`, `notifiedCount`, `failedCount`, `reason`). Response: `{outcome, missed, notified, failed, reason}`.
 - `GET /api/cron/status` (session required, `database_not_configured` 503 without a DB, `401` signed out): `{"lastRunAt": "<ISO time>"|null, "outcome": "ok"|"error"|null}` for the most recent `check-ins` run. No counts or journey data. The Journey Planner page shows "Missed check-in alerts: last checked <relative time>" with the Hobby once-a-day note when `scheduler` and `notification` are both `configured`, and "Missed check-in alerts: awaiting configuration" otherwise. In-app reminders still only appear while the app is open.
 - Schedule: `vercel.json` has a daily cron (`0 3 * * *`). Vercel's Hobby plan allows cron jobs to run only once per day ([Vercel cron usage and pricing](https://vercel.com/docs/cron-jobs/usage-and-pricing)), so on Hobby a missed check-in is only noticed once a day. Timely alerts need the Pro plan with a more frequent schedule, or an external scheduler that calls this endpoint with the secret.
+
+## Admin API (`/api/admin`)
+
+Source: `api/_lib/admin/`, mounted by `server/index.ts`. Every route checks the Role on the server: `401 {"error":"unauthenticated"}` without a session, `403 {"error":"forbidden"}` for other roles, `503 database_not_configured` without a database. Writes also need the CSRF header and an allowed `Origin`, are rate limited (default preset), and write an audit entry with allowlisted, non-personal metadata. Only the `admin` role is allowed, except the ticket routes (`admin` and `support`). There is no admin UI in this API; create the first admin from the CLI (below).
+
+**Bootstrap:** `DATABASE_URL=... npm run admin:grant -- <email>` promotes an existing user to `admin`, revokes their sessions and audits `admin.grant_cli` (script: `scripts/admin-grant.ts`).
+
+| Route | Purpose |
+|---|---|
+| `GET /users?q=<email prefix>&limit=1..100&offset=` | `{users:[{id,email,role,status,createdAt,emailVerified}],total,limit,offset}`. Never returns password hashes, tokens or health data. |
+| `POST /users/:id/suspend` | Sets `status: suspended` and deletes all of the user's sessions. Audit `admin.user.suspend`. |
+| `POST /users/:id/reactivate` | Clears the suspension. Audit `admin.user.reactivate`. |
+| `PATCH /users/:id/role` `{role: admin\|support\|user}` | Changes the role (the user's sessions are revoked). Audit `admin.user.role_change`. |
+| `GET /resources` | All directory entries plus `counts {total, verified, unverified}`. Create, update, delete and verify stay on `/api/resources`. |
+| `GET /flags`, `PUT /flags/:key` `{enabled, description?}`, `DELETE /flags/:key` | Feature flag CRUD (`PUT` creates or updates; key `[a-z0-9_.-]`, max 64). Audit `admin.flag.create\|update\|delete`. |
+| `GET /plans`, `PATCH /plans/:name` `{girlAiDailyLimit?, maxContacts?}` | Free, Premium and Organization definitions (created with default limits on first read). |
+| `GET\|PUT /plans/assignments/:userId` `{plan}` | Per-user plan assignment (limits only). Audit `admin.plan.assign`. |
+| `GET /analytics?days=1..90` | Aggregate counts only. |
+| `GET /health` | The `/api/health` body plus `databaseReachability` (`reachable`/`unreachable`) and `lastCheckInRun` (`{at, outcome}` or `null`). |
+| `GET /tickets?status=`, `PATCH /tickets/:id` `{status: open\|in_progress\|resolved\|closed}` | Support tickets for `admin` and `support`. Audit `admin.ticket.update`. |
+
+**Errors on user changes:** `409 {"error":"cannot_modify_self"}` when an admin tries to demote or suspend themselves; `409 {"error":"last_admin"}` when the change would leave no active admin (the self-check normally triggers first, because only an active admin can call these routes).
+
+**Billing:** no Billing_Provider exists. Plan and assignment responses always carry `billing: "not_configured"` (assignments also `paymentStatus: "none"`). Nothing is charged and no paid subscription is ever reported as active; Premium and Organization billing is "Planned – not implemented".
+
+**Analytics:** `{windowDays, generatedAt, users:{total,emailVerified,suspended}, signupsPerDay:[{day,count}], activeSessions, behaviour:{basis:"analytics_consent_granted", consentedUsers, sosEventsByMode:{real,test}, journeysByStatus, journeysTotal}}`. Account counts cover all users. SOS and journey counts include only users whose latest `analytics` consent is `granted`. No per-user data, message contents, locations, cycle data or memory is returned.
+
+## Support tickets and the public contact form
+
+Source: `api/_lib/support/index.ts`, mounted by `server/index.ts`. Without a database every route answers `503 {"error":"database_not_configured"}`. Messages are stored as plain text in `support_tickets.body` (the table has no encrypted column); staff read them through `/api/admin/tickets`.
+
+### Signed-in tickets: `/api/support-tickets`
+
+| Route | Behaviour |
+| --- | --- |
+| `POST /api/support-tickets` `{subject, message}` | Session, CSRF and Origin required; strict rate limit (5 per hour per IP, preset `supportTicket`). `subject` 1-150 chars, `message` 1-2000 chars, unknown fields rejected. `201 {"ticket": {id, reference, subject, message, status, createdAt}}`. `400 invalid_request` with `fields` codes (never the input). |
+| `GET /api/support-tickets` | The caller's own tickets, newest first (max 100), with `status` (`open`, `in_progress`, `resolved`, `closed`). `401` without a session. |
+| `GET /api/support-tickets/:id` | One own ticket. `404 not_found` for another user's ticket, an anonymous ticket or a malformed id. |
+
+### Public contact form: `POST /api/contact`
+
+No session. Needs the CSRF token (`GET /api/auth/csrf`, header `x-csrf-token` plus cookie) and an allowed Origin (`403 csrf_failed` otherwise). Rate limited per IP (3 per hour, preset `contact`; `429 rate_limited` with `Retry-After`). Body `{email, message, website?}`: `email` must be a valid address, `message` 1-2000 chars, `website` is a honeypot that must stay empty. Creates a ticket with no user (subject "Contact form message"; the body begins with `Reply to: <email>`). Response `201 {"ok": true, "ticketReference": "SG-XXXXXXXX"}`; the input is never echoed. A filled honeypot gets the same success shape but nothing is stored. The web client shows "Contact form awaiting configuration" and keeps the mailto link when this endpoint answers 503, fails, or is unreachable. The mailto address (`CONTACT_EMAIL` in `src/pages/public/ContactPage.tsx`) is a placeholder and must be replaced before launch.

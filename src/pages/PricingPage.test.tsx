@@ -30,4 +30,12 @@ describe('PricingPage', () => {
     expect(document.querySelector('input')).toBeNull();
     expect(screen.queryByText(/active subscription|subscribed|current plan/i)).toBeNull();
   });
+  it('labels Premium and Organization billing as planned, with no checkout', () => {
+    renderPricing();
+    for (const id of ['premium', 'organization']) {
+      expect(screen.getByTestId(`billing-${id}`).textContent).toBe('Planned – not implemented');
+    }
+    expect(screen.queryByTestId('billing-free')).toBeNull();
+    expect(screen.queryByText(/checkout|pay now|card number/i)).toBeNull();
+  });
 });

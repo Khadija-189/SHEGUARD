@@ -6,6 +6,7 @@ import { writeAuditLog } from '../audit.ts';
 import { sha256Hex } from '../crypto.ts';
 import { getApiDb, type Db } from '../db.ts';
 import { guardStateChanging } from '../auth/guard.ts';
+import { getPlanLimits } from '../plans/usage.ts';
 import { rateLimit } from '../rateLimit.ts';
 import { requireSession } from '../session.ts';
 import {
@@ -126,6 +127,8 @@ export async function createContactHandler(req: Request, res: Response): Promise
         .from(trustedContacts)
         .where(eq(trustedContacts.userId, ctx.userId));
       if (existing.length >= MAX_CONTACTS) return 'limit' as const;
+      const planLimits = await getPlanLimits(tx as unknown as Db, ctx.userId);
+      if (existing.length >= planLimits.maxContacts) return 'plan_limit' as const;
       // The first contact is always primary; later ones only when asked, demoting the old primary.
       const makePrimary = existing.length === 0 || isPrimary === true;
       if (makePrimary && existing.length > 0) {
@@ -140,6 +143,7 @@ export async function createContactHandler(req: Request, res: Response): Promise
         .returning();
       return row!;
     });
+    if (outcome === 'plan_limit') return void res.status(409).json({ error: 'plan_limit_reached' });
     if (outcome === 'limit') return void res.status(409).json({ error: 'contact_limit_reached' });
     await writeAuditLog(ctx.userId, 'contact.create', 'trusted_contact', outcome.id, { result: 'success' }, ctx.db);
     res.status(201).json({ contact: view(outcome) });

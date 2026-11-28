@@ -750,6 +750,11 @@
         "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795873679355
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795874271606
       }
     ],
     "20.1 Implement `api/admin/users.ts` (list/suspend/reactivate/change role), `api/admin/resources.ts`, `api/admin/flags.ts`, `api/admin/plans.ts`, `api/admin/analytics.ts`, `api/admin/health.ts`, all enforcing the `admin` Role server-side": [
@@ -757,6 +762,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766317135
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795874282428
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795874687551
       }
     ],
     "20.2 Seed `plans` (Free/Premium/Organization) in a migration and enforce Girl_AI daily message limits server-side via `usage_counters`; label Premium/Organization billing \"Planned – not implemented\" in the client with no checkout UI": [
@@ -764,6 +779,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766317764
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795874696354
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795875556405
       }
     ],
     "20.3 Implement `api/support-tickets/index.ts` and the signed-in Support_Ticket form/status view, and wire `api/contact.ts` form submission (Public_Site) to create a Support_Ticket, with the \"awaiting configuration\" contact-email fallback when the API is not configured": [
@@ -771,6 +796,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766319595
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795874696967
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795875556958
       }
     ],
     "20.4 Build the client Admin_Dashboard pages (user management, resources, flags, plans, usage/analytics, tickets, system health) consuming the admin routes and `/api/health`": [
@@ -778,6 +813,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766321207
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795875557928
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795876353470
       }
     ],
     "20.5 Implement analytics-consent-gated event collection (no third-party trackers) and aggregate-only analytics display": [
@@ -785,6 +830,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766323059
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795875558421
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795876354602
       }
     ],
     "21. Phase F checkpoint": [
@@ -792,6 +847,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766323575
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795876363124
+      },
+      {
+        "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795879424111
       }
     ],
     "22.1 Add `npm run lint` (ESLint configuration) and run it; fix reported issues; run full TypeScript type checking for `src/`, `server/` and `api/`": [
@@ -974,6 +1039,13 @@
         "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795873672238
+      }
+    ],
+    "20. Phase F: admin dashboard": [
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795876354968
       }
     ]
   }

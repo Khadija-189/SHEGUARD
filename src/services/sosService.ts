@@ -1,4 +1,5 @@
 import { getRecord, putRecord } from '../store/db';
+import { trackEvent } from './analyticsService';
 import { getSettings } from '../store/localStorage';
 import type { SosLocation, SosRecord } from '../types';
 import { enqueue, getServerId, processQueue } from './syncService';
@@ -168,6 +169,7 @@ export async function finalizeSos(ready: SosReady, recipientContactIds: string[]
   };
   await putRecord('sosRecords', record);
   await enqueue('sos', record.id, 'create');
+  if (ready.isTest) trackEvent('sos_test_run');
   return record;
 }
 

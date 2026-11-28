@@ -21,7 +21,10 @@ import { DatabaseNotConfiguredError } from '../api/_lib/db.ts';
 import { securityHeaders } from './securityHeaders.ts';
 import { createLlmClient, type LlmClient } from './llmClient.ts';
 import { chatRouter } from './routes/chat.ts';
-import { healthRouter } from './routes/health.ts';
+import { buildHealth, healthRouter } from './routes/health.ts';
+import { contactHandler, supportTicketsRouter } from '../api/_lib/support/index.ts';
+import { adminRouter } from '../api/_lib/admin/index.ts';
+import { analyticsRouter } from '../api/_lib/analytics/index.ts';
 import { syncRouter } from './routes/sync.ts';
 
 export function parseAllowedOrigins(value: string | undefined): string[] {
@@ -79,6 +82,10 @@ export function createApp(options: AppOptions = {}): Express {
   app.use('/api/memory', memoryRouter());
   app.use('/api/cycle', cycleRouter());
   app.use('/api/routing', routingRouter());
+  app.post('/api/contact', contactHandler);
+  app.use('/api/support-tickets', supportTicketsRouter());
+  app.use('/api/analytics', analyticsRouter());
+  app.use('/api/admin', adminRouter({ health: () => buildHealth(llm) }));
   app.use('/api/vision', visionRouter(options.vision ? () => options.vision! : undefined));
 
   // Malformed JSON and other errors: generic response, nothing logged.

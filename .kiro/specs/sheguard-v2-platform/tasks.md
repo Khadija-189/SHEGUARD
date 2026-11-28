@@ -190,25 +190,25 @@ Convert the design into incremental coding tasks across Phases A–G. Each phase
   - [x] 18.4 Display the last Check_In_Job run time on the Journey Planner page and the "awaiting configuration" labeling when no provider/scheduler is set
     - _Requirements: 18.7, 18.8_
 
-- [-] 19. Phase E checkpoint
+- [x] 19. Phase E checkpoint
   - Run `npm run build`, `npm test`; verify the Twilio webhook route rejects an invalid signature on a running preview; ensure all tests pass, ask the user if questions arise
   - Commit as one logical change: "Phase E: notifications, SMS and missed check-in"
 
-- [ ] 20. Phase F: admin dashboard
-  - [ ] 20.1 Implement `api/admin/users.ts` (list/suspend/reactivate/change role), `api/admin/resources.ts`, `api/admin/flags.ts`, `api/admin/plans.ts`, `api/admin/analytics.ts`, `api/admin/health.ts`, all enforcing the `admin` Role server-side
+- [x] 20. Phase F: admin dashboard
+  - [x] 20.1 Implement `api/admin/users.ts` (list/suspend/reactivate/change role), `api/admin/resources.ts`, `api/admin/flags.ts`, `api/admin/plans.ts`, `api/admin/analytics.ts`, `api/admin/health.ts`, all enforcing the `admin` Role server-side
     - _Requirements: 23.1, 23.2, 23.3, 23.4, 23.8_
-  - [ ] 20.2 Seed `plans` (Free/Premium/Organization) in a migration and enforce Girl_AI daily message limits server-side via `usage_counters`; label Premium/Organization billing "Planned – not implemented" in the client with no checkout UI
+  - [x] 20.2 Seed `plans` (Free/Premium/Organization) in a migration and enforce Girl_AI daily message limits server-side via `usage_counters`; label Premium/Organization billing "Planned – not implemented" in the client with no checkout UI
     - _Requirements: 23.5, 23.6, 23.7_
-  - [ ] 20.3 Implement `api/support-tickets/index.ts` and the signed-in Support_Ticket form/status view, and wire `api/contact.ts` form submission (Public_Site) to create a Support_Ticket, with the "awaiting configuration" contact-email fallback when the API is not configured
+  - [x] 20.3 Implement `api/support-tickets/index.ts` and the signed-in Support_Ticket form/status view, and wire `api/contact.ts` form submission (Public_Site) to create a Support_Ticket, with the "awaiting configuration" contact-email fallback when the API is not configured
     - _Requirements: 5.6, 5.7, 23.9_
-  - [ ] 20.4 Build the client Admin_Dashboard pages (user management, resources, flags, plans, usage/analytics, tickets, system health) consuming the admin routes and `/api/health`
+  - [x] 20.4 Build the client Admin_Dashboard pages (user management, resources, flags, plans, usage/analytics, tickets, system health) consuming the admin routes and `/api/health`
     - _Requirements: 23.4, 23.8_
-  - [ ] 20.5 Implement analytics-consent-gated event collection (no third-party trackers) and aggregate-only analytics display
+  - [x] 20.5 Implement analytics-consent-gated event collection (no third-party trackers) and aggregate-only analytics display
     - _Requirements: 23.10, 23.4_
   - [ ]* 20.6 Write API integration tests asserting a non-admin User receives 403 on every admin route and that role/suspend/flag changes write an Audit_Log entry
     - _Requirements: 7.4, 23.3_
 
-- [ ] 21. Phase F checkpoint
+- [-] 21. Phase F checkpoint
   - Run `npm run build`, `npm test`; verify admin-route 403 enforcement on a running preview; ensure all tests pass, ask the user if questions arise
   - Commit as one logical change: "Phase F: admin, plans and analytics"
 

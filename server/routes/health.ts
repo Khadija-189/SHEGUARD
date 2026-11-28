@@ -31,17 +31,22 @@ export function readServiceStates(llm: LlmClient): HealthServices {
   };
 }
 
+/** Body of GET /api/health (also embedded in the admin health view). */
+export function buildHealth(llm: LlmClient) {
+  return {
+    configured: llm.isConfigured(),
+    services: readServiceStates(llm),
+    scheduler: set('CRON_SECRET'),
+    version: API_VERSION,
+    time: new Date().toISOString(),
+  };
+}
+
 /** `configured` is kept for backward compatibility (girlAiService reads it). */
 export function healthRouter(llm: LlmClient): Router {
   const router = Router();
   router.get('/health', (_req, res) => {
-    res.json({
-      configured: llm.isConfigured(),
-      services: readServiceStates(llm),
-      scheduler: set('CRON_SECRET'),
-      version: API_VERSION,
-      time: new Date().toISOString(),
-    });
+    res.json(buildHealth(llm));
   });
   return router;
 }

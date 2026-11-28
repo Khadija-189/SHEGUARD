@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n';
+import { useAuth } from '../store/AuthContext';
+import { getResourcesSummary, type ResourcesSummary } from '../services/adminService';
 import { Alert, Button, Card, FormField, PageHeader, controlClass, focusRing } from '../components/ui';
 import {
   addServiceEntry,
@@ -28,6 +30,22 @@ const EMPTY: FormState = { category: '', name: '', number: '', description: '', 
 
 export default function ResourceAdminPage() {
   const { t } = useLanguage();
+  const { status: authStatus, user } = useAuth();
+  const isAdmin = authStatus === 'signedIn' && user?.role === 'admin';
+  const [server, setServer] = useState<ResourcesSummary | null>(null);
+  const [serverError, setServerError] = useState(false);
+  useEffect(() => {
+    if (!isAdmin) return;
+    let live = true;
+    void getResourcesSummary().then((r) => {
+      if (!live) return;
+      if (r.ok) setServer(r.data);
+      else setServerError(true);
+    });
+    return () => {
+      live = false;
+    };
+  }, [isAdmin]);
   const [entries, setEntries] = useState<ServiceEntry[]>([]);
   const [form, setForm] = useState<FormState>(EMPTY);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -134,6 +152,28 @@ export default function ResourceAdminPage() {
           changes stay on this device. A shared organization admin dashboard is planned for the future.
         </Alert>
       </div>
+      {isAdmin && (
+        <Card title="Server directory" className="space-y-1" data-testid="server-directory">
+          {server ? (
+            <>
+              <p>
+                Server entries: {server.counts.total} (verified {server.counts.verified}, unverified {server.counts.unverified}).
+                Manage them through the server API (/api/resources).
+              </p>
+              <ul className="text-sm">
+                {server.resources.slice(0, 50).map((r) => (
+                  <li key={r.id}>{r.name} · {r.category} · {r.verificationStatus}</li>
+                ))}
+              </ul>
+            </>
+          ) : serverError ? (
+            <p>The server directory is unavailable. Only the on-device list below is shown.</p>
+          ) : (
+            <p>Loading server directory…</p>
+          )}
+          <p className="text-sm font-semibold">Everything below edits the on-device list only; it does not change the server directory.</p>
+        </Card>
+      )}
       <p>
         <Link to="/emergency-services" className={`font-semibold text-brand-700 underline ${focusRing}`}>
           {t('page.emergencyServices')}

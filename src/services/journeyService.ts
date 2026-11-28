@@ -1,4 +1,5 @@
 import { getDb, getRecord } from '../store/db';
+import { trackEvent } from './analyticsService';
 import { getSettings } from '../store/localStorage';
 import type { Journey } from '../types';
 import { apiGet } from './apiClient';
@@ -71,6 +72,7 @@ export async function createJourney(input: JourneyInput): Promise<JourneyResult>
   const db = await getDb();
   await db.put('journeys', journey);
   await enqueue('journey', journey.id, 'create');
+  trackEvent('journey_started');
   return { ok: true, journey };
 }
 
