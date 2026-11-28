@@ -4,8 +4,10 @@ import { useLanguage } from '../i18n';
 import { Alert, Button, Card, EmptyState, LoadingState, PageHeader, focusRing } from '../components/ui';
 import { SmsComposerPanel } from '../components/sms';
 import { SosButton, SosCountdown, TestModeBanner } from '../components/sos';
+import { useAuth } from '../store/AuthContext';
+import { useHealth } from '../services/healthService';
 import { listContacts } from '../services/contactsService';
-import { finalizeSos, isTestMode, runSosFlow, updateSosRecipients, type SosFlowHandle, type SosReady, type SosState } from '../services/sosService';
+import { finalizeSos, isTestMode, runSosFlow, sendSosViaProvider, updateSosRecipients, type ProviderSendOutcome, type SosFlowHandle, type SosReady, type SosState } from '../services/sosService';
 import type { TrustedContact } from '../types';
 
 const linkBtn = `inline-flex min-h-[44px] items-center rounded-full px-4 py-2 font-semibold ${focusRing}`;
@@ -20,6 +22,9 @@ export default function SosPage() {
   const [cancelled, setCancelled] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
   const [testMode, setTestMode] = useState(isTestMode());
+  const { status: authStatus } = useAuth();
+  const { report: health } = useHealth();
+  const [provider, setProvider] = useState<{ sending: boolean; outcome: ProviderSendOutcome | null }>({ sending: false, outcome: null });
   const recordId = useRef<string | null>(null);
   const flow = useRef<SosFlowHandle | null>(null);
 
@@ -29,6 +34,7 @@ export default function SosPage() {
     setCancelled(false);
     setSaveFailed(false);
     setReady(null);
+    setProvider({ sending: false, outcome: null });
     recordId.current = null;
     setTestMode(isTestMode());
     const handle = runSosFlow({ onStateChange: setState, onTick: setRemaining });
@@ -55,6 +61,14 @@ export default function SosPage() {
   }
 
 
+  const canProviderSend =
+    health?.services.notification === 'configured' && authStatus === 'signedIn' && ready !== null && !ready.isTest && contacts.length > 0;
+  async function sendViaProvider() {
+    if (!recordId.current) return;
+    setProvider({ sending: true, outcome: null });
+    const outcome = await sendSosViaProvider(recordId.current);
+    setProvider({ sending: false, outcome });
+  }
   const showResult = state === 'prepared' && ready !== null;
 
   return (
@@ -105,6 +119,28 @@ export default function SosPage() {
                 if (recordId.current) void updateSosRecipients(recordId.current, ids).catch(() => setSaveFailed(true));
               }}
             />
+          )}
+          {canProviderSend && (
+            <Card title={t('sos.providerSend')}>
+              <p className="mb-2 text-sm">{t('sos.providerHint')}</p>
+              <Button onClick={() => void sendViaProvider()} disabled={provider.sending || saveFailed}>
+                {provider.sending ? t('sos.providerSending') : t('sos.providerSend')}
+              </Button>
+              {provider.outcome?.ok && (
+                <div className="mt-2 space-y-1" role="status">
+                  {provider.outcome.sent > 0 && <Alert variant="info">{t('sos.providerSent')}</Alert>}
+                  {provider.outcome.failed > 0 && (
+                    <Alert variant="error">{t('sos.providerFailed').replace('{count}', String(provider.outcome.failed))}</Alert>
+                  )}
+                  {provider.outcome.skipped > 0 && (
+                    <Alert variant="warning">{t('sos.providerSkipped').replace('{count}', String(provider.outcome.skipped))}</Alert>
+                  )}
+                </div>
+              )}
+              {provider.outcome && !provider.outcome.ok && (
+                <Alert variant="error">{t('sos.providerError').replace('{code}', provider.outcome.code)}</Alert>
+              )}
+            </Card>
           )}
           <Button
             variant="secondary"

@@ -1,4 +1,5 @@
 import { getEmailProvider } from '../providers/email.ts';
+import { getNotificationProvider } from '../providers/notification.ts';
 
 export type VerificationChannel = 'sms' | 'email';
 
@@ -11,36 +12,14 @@ export interface VerificationSender {
 const messageText = (code: string) =>
   `Your SHEGUARD trusted-contact verification code is ${code}. It expires in 10 minutes. If you did not expect this, ignore it.`;
 
-/** Twilio Messages API over plain fetch. Only constructed when all three TWILIO_* variables are set. */
-export class TwilioSmsSender implements VerificationSender {
+/** Verification codes go out through the shared notification provider (no duplicate Twilio logic). */
+class SmsCodeSender implements VerificationSender {
   readonly channel = 'sms' as const;
-  constructor(
-    private readonly accountSid: string,
-    private readonly authToken: string,
-    private readonly from: string,
-    private readonly fetchImpl: typeof fetch = fetch,
-  ) {}
   async send(to: string, code: string): Promise<boolean> {
-    try {
-      const res = await this.fetchImpl(
-        `https://api.twilio.com/2010-04-01/Accounts/${encodeURIComponent(this.accountSid)}/Messages.json`,
-        {
-          method: 'POST',
-          headers: {
-            Authorization: `Basic ${Buffer.from(`${this.accountSid}:${this.authToken}`).toString('base64')}`,
-            'Content-Type': 'application/x-www-form-urlencoded',
-          },
-          body: new URLSearchParams({ To: to, From: this.from, Body: messageText(code) }).toString(),
-          signal: AbortSignal.timeout(10000),
-        },
-      );
-      return res.ok;
-    } catch {
-      return false;
-    }
+    const r = await getNotificationProvider().send({ to, body: messageText(code) });
+    return r.status === 'accepted';
   }
 }
-
 class EmailCodeSender implements VerificationSender {
   readonly channel = 'email' as const;
   async send(to: string, code: string): Promise<boolean> {
@@ -67,8 +46,5 @@ export function setVerificationSender(channel: VerificationChannel, sender: Veri
 export function getVerificationSender(channel: VerificationChannel): VerificationSender | null {
   if (channel in overrides) return overrides[channel] ?? null;
   if (channel === 'email') return getEmailProvider().configured ? new EmailCodeSender() : null;
-  const sid = process.env.TWILIO_ACCOUNT_SID?.trim();
-  const token = process.env.TWILIO_AUTH_TOKEN?.trim();
-  const from = process.env.TWILIO_FROM_NUMBER?.trim();
-  return sid && token && from ? new TwilioSmsSender(sid, token, from) : null;
+  return getNotificationProvider().configured ? new SmsCodeSender() : null;
 }

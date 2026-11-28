@@ -165,32 +165,32 @@ Convert the design into incremental coding tasks across Phases A–G. Each phase
   - [ ]* 15.4 Write unit tests for the avatar state machine (idle/listening/thinking/speaking transitions) and the reduced-motion static-pose fallback
     - _Requirements: 12.5_
 
-- [-] 16. Phase D checkpoint
+- [x] 16. Phase D checkpoint
   - Run `npm run build`, `npm test`; manually-scripted smoke check of voice/avatar unsupported-browser fallbacks is out of scope for automation and is deferred to Phase G's Playwright suite; ensure all tests pass, ask the user if questions arise
   - Commit as one logical change: "Phase D: Girl AI v2 voice, avatar, memory, cycle tracker, vision"
 
-- [ ] 17. Phase E: notification provider and SOS delivery status
-  - [ ] 17.1 Implement `api/_lib/providers/notification.ts` (`NotificationProvider` interface, `TwilioProvider`, `NullNotificationProvider`) and wire `api/sos/index.ts` to offer provider sends only when configured and the contact is verified/consented
+- [x] 17. Phase E: notification provider and SOS delivery status
+  - [x] 17.1 Implement `api/_lib/providers/notification.ts` (`NotificationProvider` interface, `TwilioProvider`, `NullNotificationProvider`) and wire `api/sos/index.ts` to offer provider sends only when configured and the contact is verified/consented
     - _Requirements: 16.2, 16.5, 16.6, 16.9_
-  - [ ] 17.2 Implement `api/notifications/webhooks/twilio.ts` verifying `X-Twilio-Signature` before any Delivery_Status update, storing one `notification_deliveries` row per contact
+  - [x] 17.2 Implement `api/notifications/webhooks/twilio.ts` verifying `X-Twilio-Signature` before any Delivery_Status update, storing one `notification_deliveries` row per contact
     - _Requirements: 16.3, 16.4, 16.11_
   - [ ]* 17.3 Write property test for Property 12 (delivery status reflects only the latest valid provider callback) and Property 13 (webhook signature verification is sound and complete) using a mock Twilio signer
     - **Property 12: Delivery status reflects only the latest valid provider callback**
     - **Property 13: Webhook signature verification is sound and complete**
     - **Validates: Requirements 16.3, 16.4, 16.11**
 
-- [ ] 18. Phase E: journeys check-in scheduler
-  - [ ] 18.1 Implement `api/cron/check-ins.ts` (Check_In_Job sweep marking overdue check-ins "missed" and triggering the notification workflow) and add the `crons` entry to `vercel.json`
+- [x] 18. Phase E: journeys check-in scheduler
+  - [x] 18.1 Implement `api/cron/check-ins.ts` (Check_In_Job sweep marking overdue check-ins "missed" and triggering the notification workflow) and add the `crons` entry to `vercel.json`
     - _Requirements: 18.2, 18.5, 18.6, 18.8_
   - [ ]* 18.2 Write property test for Property 14 (missed check-in detection is idempotent)
     - **Property 14: Missed check-in detection is idempotent**
     - **Validates: Requirements 18.5**
-  - [ ] 18.3 Implement `api/_lib/providers/routing.ts` (`RoutingProvider` interface, `OsrmProvider`, `NullProvider`) and wire the Journey Planner page to show route/distance when configured, "Not configured" label otherwise
+  - [x] 18.3 Implement `api/_lib/providers/routing.ts` (`RoutingProvider` interface, `OsrmProvider`, `NullProvider`) and wire the Journey Planner page to show route/distance when configured, "Not configured" label otherwise
     - _Requirements: 18.9, 18.10, 18.11_
-  - [ ] 18.4 Display the last Check_In_Job run time on the Journey Planner page and the "awaiting configuration" labeling when no provider/scheduler is set
+  - [x] 18.4 Display the last Check_In_Job run time on the Journey Planner page and the "awaiting configuration" labeling when no provider/scheduler is set
     - _Requirements: 18.7, 18.8_
 
-- [ ] 19. Phase E checkpoint
+- [-] 19. Phase E checkpoint
   - Run `npm run build`, `npm test`; verify the Twilio webhook route rejects an invalid signature on a running preview; ensure all tests pass, ask the user if questions arise
   - Commit as one logical change: "Phase E: notifications, SMS and missed check-in"
 

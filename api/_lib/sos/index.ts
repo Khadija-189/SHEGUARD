@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { requireDatabase } from '../ownedRoute.ts';
-import { createSosHandler, getSosHandler, listSosHandler, updateSosHandler } from './events.ts';
+import { createSosHandler, notifySosHandler, getSosHandler, listSosHandler, updateSosHandler } from './events.ts';
 
 /** Emergency_Event routes, mounted at /api/sos. */
 export function sosRouter(): Router {
@@ -10,5 +10,6 @@ export function sosRouter(): Router {
   router.post('/', createSosHandler);
   router.get('/:id', getSosHandler);
   router.patch('/:id', updateSosHandler);
+  router.post('/:id/notify', notifySosHandler);
   return router;
 }

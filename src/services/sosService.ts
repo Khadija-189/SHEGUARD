@@ -1,7 +1,8 @@
 import { getRecord, putRecord } from '../store/db';
 import { getSettings } from '../store/localStorage';
 import type { SosLocation, SosRecord } from '../types';
-import { enqueue } from './syncService';
+import { enqueue, getServerId, processQueue } from './syncService';
+import { apiPost, describeApiError } from './apiClient';
 import { requestLocation, type LocationResult } from './locationService';
 import { listContacts } from './contactsService';
 
@@ -183,4 +184,32 @@ export async function updateSosRecipients(recordId: string, recipientContactIds:
   await putRecord('sosRecords', updated);
   await enqueue('sos', recordId, 'update');
   return updated;
+}
+
+/** Outcome of asking the server to hand the prepared message to the SMS provider. */
+export type ProviderSendOutcome =
+  | { ok: true; sent: number; failed: number; skipped: number }
+  | { ok: false; code: string };
+/**
+ * Hand the event's message to the SHEGUARD SMS provider for its verified, consented contacts. A success
+ * means the provider accepted the message, not that anyone received it (Delivery_Status stays honest).
+ */
+export async function sendSosViaProvider(recordId: string): Promise<ProviderSendOutcome> {
+  await processQueue({ force: true }).catch(() => undefined);
+  const mapping = await getServerId('sos', recordId);
+  if (!mapping) return { ok: false, code: 'not_synced' };
+  const res = await apiPost<{
+    results?: { status: string }[];
+    skipped?: unknown[];
+  }>(`/api/sos/${encodeURIComponent(mapping.serverId)}/notify`);
+  if (!res.ok) {
+    return { ok: false, code: describeApiError(res.error) };
+  }
+  const results = res.data.results ?? [];
+  return {
+    ok: true,
+    sent: results.filter((r) => r.status === 'sent_to_provider').length,
+    failed: results.filter((r) => r.status === 'failed').length,
+    skipped: res.data.skipped?.length ?? 0,
+  };
 }

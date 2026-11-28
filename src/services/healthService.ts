@@ -13,6 +13,8 @@ export type ServiceName =
 export interface HealthReport {
   configured: boolean;
   services: Record<ServiceName, ServiceState>;
+  /** Check_In_Job scheduler secret (CRON_SECRET) is set. */
+  scheduler: ServiceState;
   version: string;
   time: string;
 }
@@ -35,6 +37,7 @@ export async function fetchHealth(signal?: AbortSignal): Promise<HealthReport | 
     return {
       configured: body.configured === true,
       services,
+      scheduler: body.scheduler === 'configured' ? 'configured' : 'not_configured',
       version: typeof body.version === 'string' ? body.version : '',
       time: typeof body.time === 'string' ? body.time : '',
     };

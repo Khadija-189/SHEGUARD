@@ -262,6 +262,8 @@ export const checkIns = pgTable(
     dueAt: tz('due_at').notNull(),
     confirmedAt: tz('confirmed_at'),
     status: text('status').notNull().default('pending'),
+    /** Why no notification was handed to the provider for a missed check-in (null when one was attempted). */
+    missedNotifyReason: text('missed_notify_reason'),
   },
   (t) => [
     index('check_ins_status_due_idx').on(t.status, t.dueAt),
@@ -429,4 +431,25 @@ export const rateLimits = pgTable(
     updatedAt: tz('updated_at').notNull().defaultNow(),
   },
   (t) => [index('rate_limits_updated_at_idx').on(t.updatedAt)],
+);
+
+/** One row per Check_In_Job run: when it ran, what it did and how it ended. */
+export const cronRuns = pgTable(
+  'cron_runs',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    job: text('job').notNull(),
+    startedAt: tz('started_at').notNull(),
+    finishedAt: tz('finished_at'),
+    outcome: text('outcome').notNull(),
+    missedCount: integer('missed_count').notNull().default(0),
+    notifiedCount: integer('notified_count').notNull().default(0),
+    failedCount: integer('failed_count').notNull().default(0),
+    /** e.g. 'notification_not_configured' when check-ins were marked missed but nothing could be sent. */
+    reason: text('reason'),
+  },
+  (t) => [
+    index('cron_runs_job_started_idx').on(t.job, t.startedAt),
+    check('cron_runs_outcome_check', sql`${t.outcome} in ('ok','error')`),
+  ],
 );

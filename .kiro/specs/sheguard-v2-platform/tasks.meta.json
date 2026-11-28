@@ -648,6 +648,11 @@
         "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795871721102
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795872184277
       }
     ],
     "17.1 Implement `api/_lib/providers/notification.ts` (`NotificationProvider` interface, `TwilioProvider`, `NullNotificationProvider`) and wire `api/sos/index.ts` to offer provider sends only when configured and the contact is verified/consented": [
@@ -655,6 +660,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766312507
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795872193565
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795872648553
       }
     ],
     "17.2 Implement `api/notifications/webhooks/twilio.ts` verifying `X-Twilio-Signature` before any Delivery_Status update, storing one `notification_deliveries` row per contact": [
@@ -662,6 +677,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766313093
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795872659038
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795873250119
       }
     ],
     "18.1 Implement `api/cron/check-ins.ts` (Check_In_Job sweep marking overdue check-ins \"missed\" and triggering the notification workflow) and add the `crons` entry to `vercel.json`": [
@@ -669,6 +694,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766313476
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795872659915
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795873248949
       }
     ],
     "18.3 Implement `api/_lib/providers/routing.ts` (`RoutingProvider` interface, `OsrmProvider`, `NullProvider`) and wire the Journey Planner page to show route/distance when configured, \"Not configured\" label otherwise": [
@@ -676,6 +711,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766314755
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795872194764
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795872649596
       }
     ],
     "18.4 Display the last Check_In_Job run time on the Journey Planner page and the \"awaiting configuration\" labeling when no provider/scheduler is set": [
@@ -683,6 +728,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766315228
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795873258627
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795873671250
       }
     ],
     "19. Phase E checkpoint": [
@@ -690,6 +745,11 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766316059
+      },
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795873679355
       }
     ],
     "20.1 Implement `api/admin/users.ts` (list/suspend/reactivate/change role), `api/admin/resources.ts`, `api/admin/flags.ts`, `api/admin/plans.ts`, `api/admin/analytics.ts`, `api/admin/health.ts`, all enforcing the `admin` Role server-side": [
@@ -900,6 +960,20 @@
         "executionId": "aa21c294-5870-4a45-8d1e-3e0874584fe5",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795806524830
+      }
+    ],
+    "17. Phase E: notification provider and SOS delivery status": [
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795873250449
+      }
+    ],
+    "18. Phase E: journeys check-in scheduler": [
+      {
+        "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795873672238
       }
     ]
   }

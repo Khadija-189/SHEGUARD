@@ -188,3 +188,13 @@ Run on branch phase-d-girl-ai-wip:
 - `npx vitest run --maxWorkers=2` (full suite): 60 test files passed, 433 tests passed, 0 failed.
 
 Browser e2e for Phase D was NOT run in this checkpoint.
+
+## v2 Phase E (SMS provider, delivery-status webhook, missed check-in sweep, routing)
+Run on branch phase-d-girl-ai-wip:
+- `npx tsc -b`: no errors.
+- `npm run build`: succeeded, no errors in log.
+- `npx drizzle-kit generate`: "No schema changes, nothing to migrate".
+- `npx vitest run --maxWorkers=2` (full suite, 66 files): first run 65 files passed, 1 failed (469 of 470 tests passed). The failure was a property test in `src/services/accountTransfer.test.ts` whose generator produced `-0` for latitude, which JSON export turns into `0`. This was a test-generator flaw, not a product bug. The generator now normalises `-0`, and that file re-ran with 5 of 5 passing. The full suite was not re-run after that fix.
+- Security grep: no `.env` or `.pem` files tracked by git; no `console.log/info/debug` in `api/_lib/providers` or `api/_lib/notifications`.
+
+Not tested against real services: SMS sending, Twilio status callbacks and the Vercel Cron sweep were exercised only with fakes/test doubles. No real Twilio account and no real deployment were used. On Vercel Hobby, cron runs at most daily, so the missed check-in sweep runs once per day there. Browser e2e for Phase E was NOT run.

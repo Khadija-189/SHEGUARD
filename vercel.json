@@ -1,6 +1,12 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "crons": [
+    {
+      "path": "/api/cron/check-ins",
+      "schedule": "0 3 * * *"
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/|assets/|icons/|sw\\.js|workbox-|manifest\\.webmanifest|sitemap\\.xml|robots\\.txt|og/|.*\\.[a-zA-Z0-9]+$).*)",

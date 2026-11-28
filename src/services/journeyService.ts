@@ -1,6 +1,7 @@
 import { getDb, getRecord } from '../store/db';
 import { getSettings } from '../store/localStorage';
 import type { Journey } from '../types';
+import { apiGet } from './apiClient';
 import { enqueue } from './syncService';
 import { isNonEmpty, limitText } from '../utils/validation';
 
@@ -186,4 +187,26 @@ export async function getAiSuggestions(journey: Pick<Journey, 'start' | 'destina
   } catch {
     return { ok: false, reason: 'unavailable' };
   }
+}
+export interface CheckInJobStatus {
+  lastRunAt: string | null;
+  outcome: 'ok' | 'error' | null;
+}
+/** Last Check_In_Job run. Null when signed out, the server has no database, or the request fails. */
+export async function fetchCheckInJobStatus(): Promise<CheckInJobStatus | null> {
+  const r = await apiGet<Partial<CheckInJobStatus> | null>('/api/cron/status');
+  if (!r.ok || !r.data || typeof r.data !== 'object') return null;
+  const at = typeof r.data.lastRunAt === 'string' && !Number.isNaN(Date.parse(r.data.lastRunAt)) ? r.data.lastRunAt : null;
+  return { lastRunAt: at, outcome: r.data.outcome === 'ok' || r.data.outcome === 'error' ? r.data.outcome : null };
+}
+
+/** "5 minutes ago" style text in the current UI language. */
+export function formatRelativeTime(iso: string, now = Date.now(), locale?: string): string {
+  const diffSec = Math.round((Date.parse(iso) - now) / 1000);
+  const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
+  const abs = Math.abs(diffSec);
+  if (abs < 60) return rtf.format(0, 'minute');
+  if (abs < 3600) return rtf.format(Math.round(diffSec / 60), 'minute');
+  if (abs < 86400) return rtf.format(Math.round(diffSec / 3600), 'hour');
+  return rtf.format(Math.round(diffSec / 86400), 'day');
 }

@@ -5,6 +5,7 @@ import cors from 'cors';
 import { authRouter } from '../api/_lib/auth/index.ts';
 import { usersRouter } from '../api/_lib/users/index.ts';
 import { sosRouter } from '../api/_lib/sos/index.ts';
+import { cronRouter } from '../api/_lib/cron/index.ts';
 import { journeysRouter } from '../api/_lib/journeys/index.ts';
 import { incidentsRouter } from '../api/_lib/incidents/index.ts';
 import { contactsRouter } from '../api/_lib/contacts/index.ts';
@@ -14,6 +15,8 @@ import { visionRouter } from '../api/_lib/vision/index.ts';
 import type { VisionProvider } from '../api/_lib/providers/vision.ts';
 import { memoryRouter } from '../api/_lib/memory/index.ts';
 import { cycleRouter } from '../api/_lib/cycle/index.ts';
+import { routingRouter } from '../api/_lib/routing/index.ts';
+import { twilioWebhookHandler } from '../api/_lib/notifications/twilioWebhook.ts';
 import { DatabaseNotConfiguredError } from '../api/_lib/db.ts';
 import { securityHeaders } from './securityHeaders.ts';
 import { createLlmClient, type LlmClient } from './llmClient.ts';
@@ -59,6 +62,8 @@ export function createApp(options: AppOptions = {}): Express {
     req.method === 'POST' && req.path === '/api/users/import' ? next() : smallJson(req, res, next),
   );
 
+  // Twilio posts application/x-www-form-urlencoded; parsed only here. Signature is verified inside the handler.
+  app.post('/api/notifications/webhooks/twilio', express.urlencoded({ extended: false, limit: '64kb' }), twilioWebhookHandler);
   app.use('/api', healthRouter(llm));
   app.use('/api', chatRouter(llm));
   app.use('/api', syncRouter());
@@ -66,12 +71,14 @@ export function createApp(options: AppOptions = {}): Express {
   app.use('/api/users', usersRouter());
   app.use('/api/sos', sosRouter());
   app.use('/api/journeys', journeysRouter());
+  app.use('/api/cron', cronRouter());
   app.use('/api/incidents', incidentsRouter());
   app.use('/api/contacts', contactsRouter());
   app.use('/api/resources', resourcesRouter());
   app.use('/api/conversations', conversationsRouter());
   app.use('/api/memory', memoryRouter());
   app.use('/api/cycle', cycleRouter());
+  app.use('/api/routing', routingRouter());
   app.use('/api/vision', visionRouter(options.vision ? () => options.vision! : undefined));
 
   // Malformed JSON and other errors: generic response, nothing logged.

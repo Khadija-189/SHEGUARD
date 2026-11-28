@@ -43,3 +43,6 @@ Status meanings: **Implemented** = built and working in the app. **Prototype** =
 - Password reset and verification emails are only sent when an email provider is configured. Otherwise the app says it cannot confirm that a message was sent.
 - When signed in with a configured backend, trusted contacts, SOS records (including Test_Mode runs, stored with mode `test` and no deliveries), journeys, incident reports and consent changes are stored per account through the offline Sync_Queue. A record shows "synced (backend acknowledged)" only after a 2xx answer; that never means a message reached a person. On first sign-in the app asks before importing data already on the device. Importing an export file never restores consent as granted.
 - Not yet on the server: conversations, AI memory, cycle data (Phase D).
+
+## Missed check-in sweep (v2 Phase E)
+`GET /api/cron/check-ins` (protected by `CRON_SECRET`) marks overdue check-ins on active journeys as missed, exactly once, and hands an SMS to verified, consenting contacts of journeys shared with consent. Without an SMS provider it only records the missed check-in. On the Vercel Hobby plan the scheduled job runs once per day ([Vercel docs](https://vercel.com/docs/cron-jobs/usage-and-pricing)), so alerts are not real-time unless you use Pro or an external scheduler.

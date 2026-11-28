@@ -105,6 +105,7 @@ The frontend is a static SPA. Build with `npm run build` and deploy `dist/`. Rou
 - **Local storage is not encrypted.** Anyone with access to the unlocked device/browser profile can read it. The Duress PIN does not lock the app.
 - **Girl AI local demo is not a real AI.** Replies are prewritten by topic and labelled so.
 - **Premium and Organization plans are "Coming soon" labels only.** No payments, no subscriptions.
+- **Missed check-ins are swept once a day on Vercel Hobby.** Hobby cron jobs can run only once per day ([Vercel docs](https://vercel.com/docs/cron-jobs/usage-and-pricing)), so real-time missed-check-in alerts need the Pro plan or an external scheduler that calls `GET /api/cron/check-ins` with `Authorization: Bearer $CRON_SECRET`. Alerts also need a configured SMS provider; otherwise check-ins are marked missed and nothing is sent.
 - Sync is a reference prototype: queue metadata only, and the sample server does not store anything.
 
 ## Future work

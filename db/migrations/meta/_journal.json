@@ -29,6 +29,13 @@
       "when": 1795810000000,
       "tag": "0003_sos_journeys_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795872856552,
+      "tag": "0004_fat_mole_man",
+      "breakpoints": true
     }
   ]
 }

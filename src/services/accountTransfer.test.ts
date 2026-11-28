@@ -51,7 +51,7 @@ describe('accountTransfer (device data)', () => {
     await fc.assert(
       fc.asyncProperty(
         fc.array(fc.stringMatching(/^[A-Za-z][A-Za-z ]{0,18}[A-Za-z]$/), { minLength: 1, maxLength: 4 }),
-        fc.array(fc.record({ name: fc.stringMatching(/^[A-Za-z]{1,12}$/), lat: fc.double({ min: -90, max: 90, noNaN: true }) }), { maxLength: 3 }),
+        fc.array(fc.record({ name: fc.stringMatching(/^[A-Za-z]{1,12}$/), lat: fc.double({ min: -90, max: 90, noNaN: true }).map((x) => (x === 0 ? 0 : x)) }), { maxLength: 3 }),
         async (names, places) => {
           await clearAllStores();
           for (const [i, n] of names.entries()) await putRecord('contacts', contact(`c${i}`, n, i === 0));

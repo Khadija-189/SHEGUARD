@@ -1,10 +1,12 @@
 import type { Request, Response } from 'express';
-import { and, desc, eq } from 'drizzle-orm';
-import { emergencyEvents, notificationDeliveries } from '../../../db/schema.ts';
+import { randomUUID } from 'node:crypto';
+import { and, desc, eq, inArray } from 'drizzle-orm';
+import { emergencyEvents, notificationDeliveries, trustedContacts } from '../../../db/schema.ts';
 import { writeAuditLog } from '../audit.ts';
 import { decryptField, encryptField } from '../crypto.ts';
 import type { Db } from '../db.ts';
 import { authorize, idParam, invalid, notFound, resolveOwnContactIds } from '../ownedRoute.ts';
+import { getNotificationProvider } from '../providers/notification.ts';
 import { parseBody, sosCreateSchema, sosUpdateSchema } from '../validation/index.ts';
 
 type EventRow = typeof emergencyEvents.$inferSelect;
@@ -125,4 +127,86 @@ export async function updateSosHandler(req: Request, res: Response): Promise<voi
     .returning();
   await writeAuditLog(ctx.user.id, 'sos.update', 'emergency_event', id, { status: updated!.status }, ctx.db);
   res.json({ event: view(updated!, await deliveriesFor(ctx.db, id)) });
+}
+
+type NotifyResult = { contactId: string; status: 'sent_to_provider' | 'failed' };
+type NotifySkip = { contactId: string; reason: 'unverified' | 'no_consent' | 'disabled' | 'already_sent' };
+/**
+ * POST /api/sos/:id/notify: hands the event's message to the SMS provider for the selected contacts that are
+ * verified and consented. 'sent_to_provider' means only that the provider accepted it; 'delivered' is set
+ * exclusively by the provider webhook. Test events never send.
+ */
+export async function notifySosHandler(req: Request, res: Response): Promise<void> {
+  const ctx = await authorize(req, res, { write: true, route: 'sos' });
+  if (!ctx) return;
+  const id = idParam(req, res);
+  if (!id) return;
+  const row = await findOwned(ctx, id);
+  if (!row) return notFound(res);
+  if (row.mode === 'test') {
+    res.status(409).json({ error: 'test_mode_never_sends' });
+    return;
+  }
+  if (row.status === 'cancelled') {
+    res.status(409).json({ error: 'event_cancelled' });
+    return;
+  }
+  const provider = getNotificationProvider();
+  if (!provider.configured) {
+    res.status(503).json({ error: 'notification_not_configured' });
+    return;
+  }
+  const body = row.messageEnc ? decryptField(row.messageEnc, aad(row.userId)) : null;
+  if (!body) return invalid(res, { message: 'required' });
+  const ids = row.contactIds as string[];
+  const contacts = ids.length
+    ? await ctx.db
+        .select()
+        .from(trustedContacts)
+        .where(and(eq(trustedContacts.userId, ctx.user.id), inArray(trustedContacts.id, ids)))
+    : [];
+  const existing = await deliveriesFor(ctx.db, id);
+  const alreadySent = new Set(existing.filter((d) => d.status !== 'failed').map((d) => d.contactId));
+  const skipped: NotifySkip[] = [];
+  const eligible: (typeof contacts)[number][] = [];
+  for (const c of contacts) {
+    if (alreadySent.has(c.id)) skipped.push({ contactId: c.id, reason: 'already_sent' });
+    else if (c.disabled) skipped.push({ contactId: c.id, reason: 'disabled' });
+    else if (c.verificationState !== 'verified') skipped.push({ contactId: c.id, reason: 'unverified' });
+    else if (!c.notifySos) skipped.push({ contactId: c.id, reason: 'no_consent' });
+    else eligible.push(c);
+  }
+  if (eligible.length === 0) {
+    res.status(422).json({ error: 'no_eligible_contacts', skipped });
+    return;
+  }
+  const results: NotifyResult[] = [];
+  for (const c of eligible) {
+    const r = await provider.send({ to: c.phone, body });
+    const status = r.status === 'accepted' ? 'sent_to_provider' : 'failed';
+    const messageId = r.providerMessageId ?? `${status === 'failed' ? 'failed' : 'unknown'}:${randomUUID()}`;
+    // One row per contact: a retry replaces the earlier failed row.
+    await ctx.db
+      .delete(notificationDeliveries)
+      .where(
+        and(
+          eq(notificationDeliveries.emergencyEventId, id),
+          eq(notificationDeliveries.contactId, c.id),
+          eq(notificationDeliveries.status, 'failed'),
+        ),
+      );
+    await ctx.db
+      .insert(notificationDeliveries)
+      .values({ emergencyEventId: id, contactId: c.id, providerMessageId: messageId, status });
+    results.push({ contactId: c.id, status });
+  }
+  const anyAccepted = results.some((r) => r.status === 'sent_to_provider') || alreadySent.size > 0;
+  const aggregate = row.deliveryStatus === 'delivered' ? 'delivered' : anyAccepted ? 'sent_to_provider' : 'failed';
+  const [updated] = await ctx.db
+    .update(emergencyEvents)
+    .set({ deliveryStatus: aggregate })
+    .where(and(eq(emergencyEvents.id, id), eq(emergencyEvents.userId, ctx.user.id)))
+    .returning();
+  await writeAuditLog(ctx.user.id, 'sos.notify', 'emergency_event', id, { status: aggregate }, ctx.db);
+  res.json({ event: view(updated!, await deliveriesFor(ctx.db, id)), results, skipped });
 }

@@ -38,6 +38,7 @@ export function healthRouter(llm: LlmClient): Router {
     res.json({
       configured: llm.isConfigured(),
       services: readServiceStates(llm),
+      scheduler: set('CRON_SECRET'),
       version: API_VERSION,
       time: new Date().toISOString(),
     });

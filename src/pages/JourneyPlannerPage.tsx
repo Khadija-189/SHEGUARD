@@ -6,12 +6,24 @@ import { listContacts } from '../services/contactsService';
 import {
   createJourney,
   endJourney,
+  fetchCheckInJobStatus,
+  formatRelativeTime,
+  type CheckInJobStatus,
   generateChecklist,
   getAiSuggestions,
   recordCheckIn,
   startReminders,
   type JourneyFieldErrors,
 } from '../services/journeyService';
+import { useHealth } from '../services/healthService';
+import { requestLocation } from '../services/locationService';
+import {
+  fetchRouteEstimate,
+  formatDistance,
+  formatDuration,
+  parseLatLng,
+  type RouteEstimate,
+} from '../services/routingService';
 import type { Journey, TrustedContact } from '../types';
 
 function todayIso(): string {
@@ -20,6 +32,112 @@ function todayIso(): string {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
+type RouteState = 'idle' | 'loading' | 'invalid' | 'locationFailed' | RouteEstimate;
+
+function RoutePreview() {
+  const { t } = useLanguage();
+  const { report } = useHealth();
+  const [startText, setStartText] = useState('');
+  const [destText, setDestText] = useState('');
+  const [state, setState] = useState<RouteState>('idle');
+
+  if (report?.services.routing !== 'configured') {
+    return (
+      <Card className="space-y-1" data-testid="route-preview">
+        <h2 className="text-lg font-bold">{t('journey.route.title')}</h2>
+        <p className="text-sm" data-testid="route-not-configured">{t('journey.route.notConfigured')}</p>
+      </Card>
+    );
+  }
+
+  async function useLocation() {
+    const r = await requestLocation();
+    if (r.status === 'ok') {
+      setStartText(`${r.lat},${r.lng}`);
+      setState('idle');
+    } else {
+      setState('locationFailed');
+    }
+  }
+
+  async function submit() {
+    const from = parseLatLng(startText);
+    const to = parseLatLng(destText);
+    if (!from || !to) {
+      setState('invalid');
+      return;
+    }
+    setState('loading');
+    setState(await fetchRouteEstimate(from, to, 'foot'));
+  }
+
+  const result = typeof state === 'object' ? state : null;
+  return (
+    <Card className="space-y-3" data-testid="route-preview">
+      <h2 className="text-lg font-bold">{t('journey.route.title')}</h2>
+      <FormField label={t('journey.route.startCoords')}>
+        <input value={startText} onChange={(e) => setStartText(e.target.value)} className={controlClass} />
+      </FormField>
+      <p className="text-xs">{t('journey.route.locationConsent')}</p>
+      <Button type="button" variant="secondary" onClick={() => void useLocation()}>
+        {t('journey.route.useLocation')}
+      </Button>
+      <FormField label={t('journey.route.destCoords')}>
+        <input value={destText} onChange={(e) => setDestText(e.target.value)} className={controlClass} />
+      </FormField>
+      <Button type="button" onClick={() => void submit()} disabled={state === 'loading'}>
+        {t('journey.route.get')}
+      </Button>
+      {state === 'loading' && <p role="status">{t('journey.route.loading')}</p>}
+      {state === 'invalid' && <Alert variant="error">{t('journey.route.invalid')}</Alert>}
+      {state === 'locationFailed' && <Alert variant="info">{t('journey.route.locationFailed')}</Alert>}
+      {result?.status === 'no_route' && <Alert variant="info">{t('journey.route.noRoute')}</Alert>}
+      {(result?.status === 'failed' || result?.status === 'not_configured') && (
+        <Alert variant="info">{t('journey.route.failed')}</Alert>
+      )}
+      {result?.status === 'ok' && (
+        <div data-testid="route-result" className="space-y-1">
+          <p>{t('journey.route.distance')}: {formatDistance(result.distanceMeters)}</p>
+          <p>{t('journey.route.duration')}: {formatDuration(result.durationSeconds)}</p>
+          <p className="text-xs">{t('journey.route.label')}</p>
+        </div>
+      )}
+    </Card>
+  );
+}
+
+function MissedCheckInStatus() {
+  const { t, language } = useLanguage();
+  const { report } = useHealth();
+  const [status, setStatus] = useState<CheckInJobStatus | null>(null);
+  useEffect(() => {
+    let live = true;
+    void fetchCheckInJobStatus().then((s) => live && setStatus(s));
+    return () => {
+      live = false;
+    };
+  }, []);
+  // null: signed out or server journeys unavailable, so there is nothing server-side to describe.
+  if (!status || !report) return null;
+  const ready = report.scheduler === 'configured' && report.services.notification === 'configured';
+  return (
+    <Card className="space-y-1" data-testid="missed-checkin-status">
+      {!ready ? (
+        <p className="text-sm" data-testid="missed-awaiting">{t('journey.missed.awaiting')}</p>
+      ) : (
+        <>
+          <p className="text-sm" data-testid="missed-last-run">
+            {status.lastRunAt
+              ? `${t('journey.missed.lastChecked')} ${formatRelativeTime(status.lastRunAt, Date.now(), language)}`
+              : t('journey.missed.never')}
+          </p>
+          <p className="text-xs">{t('journey.missed.hobbyNote')}</p>
+        </>
+      )}
+      <p className="text-xs">{t('journey.reminderNote')}</p>
+    </Card>
+  );
+}
 export default function JourneyPlannerPage() {
   const { t } = useLanguage();
   const id = useId();
@@ -151,6 +269,8 @@ export default function JourneyPlannerPage() {
           <Button type="submit">{t('journey.submit')}</Button>
         </Card>
       </form>
+      <RoutePreview />
+      <MissedCheckInStatus />
       {failed && <ErrorState message={t('journey.error.load')} />}
       {journey && (
         <>

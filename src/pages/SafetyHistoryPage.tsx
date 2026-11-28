@@ -3,6 +3,7 @@ import { useLanguage } from '../i18n';
 import { ConfirmDialog, ErrorState } from '../components/common';
 import { Badge, Button, Card, EmptyState, LoadingState, PageHeader } from '../components/ui';
 import { deleteHistoryEntry, listHistory, type HistoryEntry } from '../services/historyService';
+import SosDeliveryList from '../components/common/SosDeliveryList';
 import { subscribeSync } from '../services/syncService';
 
 const SYNC_KEYS = {
@@ -76,6 +77,7 @@ export default function SafetyHistoryPage() {
                 <p className="text-sm text-brand-700">
                   <time dateTime={e.timestamp}>{formatTime(e.timestamp)}</time>
                 </p>
+                {e.kind === 'sos' && e.sosStatus !== 'test' && <SosDeliveryList localSosId={e.entityId} />}
                 <div>
                   <Badge variant={e.sync === 'error' ? 'error' : e.sync === 'synced' ? 'success' : 'neutral'}>{t(SYNC_KEYS[e.sync])}</Badge>
                 </div>
