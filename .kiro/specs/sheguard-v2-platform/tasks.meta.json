@@ -857,6 +857,11 @@
         "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795879424111
+      },
+      {
+        "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795880182603
       }
     ],
     "22.1 Add `npm run lint` (ESLint configuration) and run it; fix reported issues; run full TypeScript type checking for `src/`, `server/` and `api/`": [
@@ -864,6 +869,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766324140
+      },
+      {
+        "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795880191610
+      },
+      {
+        "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795882239524
       }
     ],
     "22.2 Write/extend API integration tests covering authentication, authorization isolation across every resource type, rate limiting and Audit_Log writes for every sensitive action listed in Requirement 7.10": [
@@ -871,6 +886,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766325265
+      },
+      {
+        "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795882250460
+      },
+      {
+        "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795883049493
       }
     ],
     "22.3 Verify security headers (CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, HSTS) are present on the Production_Domain configuration and `.env.example` files document every environment variable with its honesty status when unset": [
@@ -878,6 +903,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766325805
+      },
+      {
+        "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795882251183
+      },
+      {
+        "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795883047949
       }
     ],
     "23.1 Add Playwright (or, if its browser install is blocked, `puppeteer-core` pointed at the installed system Chrome) and write e2e specs for sign-up, login, SOS Test_Mode (asserting no network/provider calls), Girl_AI local-demo fallback, and logout": [
@@ -885,6 +920,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766326381
+      },
+      {
+        "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795883057808
+      },
+      {
+        "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795883904200
       }
     ],
     "23.2 Add `@axe-core/playwright` accessibility checks for each Public_Site page and a representative authenticated page, and viewport checks at 360px/768px/1280px for no horizontal scroll": [
@@ -892,6 +937,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766327186
+      },
+      {
+        "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795883914111
+      },
+      {
+        "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795885610068
       }
     ],
     "23.3 Write a script verifying SEO metadata (unique title/description/canonical/OG/JSON-LD) and `/sitemap.xml`/`/robots.txt` content against the built output": [
@@ -899,6 +954,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766327943
+      },
+      {
+        "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795883914764
+      },
+      {
+        "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795885606960
       }
     ],
     "23.4 Run the `lighthouse` CLI against a local preview for home and dashboard at mobile/desktop if headless Chrome is available in the execution environment, writing scores to `docs/LIGHTHOUSE.md`; otherwise record in `docs/LIGHTHOUSE.md` that it was not run and why": [
@@ -906,6 +971,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766328459
+      },
+      {
+        "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795883915963
+      },
+      {
+        "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795885608213
       }
     ],
     "23.5 Record the production bundle size per chunk from the Phase G build output into the Final_Report draft": [
@@ -913,6 +988,16 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766329167
+      },
+      {
+        "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795883916840
+      },
+      {
+        "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795885609474
       }
     ],
     "24. Phase G checkpoint": [
@@ -920,6 +1005,11 @@
         "executionId": "ef5764f8-a1e8-4251-9bcb-ebe87e8bb075",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795766329759
+      },
+      {
+        "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795885618032
       }
     ],
     "25.1 Update `vercel.json` so the SPA rewrite explicitly excludes `^/api/` and add the Vercel Cron entry for `api/cron/check-ins.ts`; document required Vercel dashboard environment variables in `docs/DEPLOYMENT.md`": [
@@ -1046,6 +1136,20 @@
         "executionId": "e8edbe15-fa26-4983-9847-52a424984452",
         "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
         "timestamp": 1795876354968
+      }
+    ],
+    "22. Phase G: security and dependency hardening": [
+      {
+        "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795883049982
+      }
+    ],
+    "23. Phase G: end-to-end, accessibility and performance verification": [
+      {
+        "executionId": "3fd34de9-2904-48fc-aa4a-440afe8687e2",
+        "chatSessionId": "sess_ccb9dd9c-3fef-4544-8249-37e849b41b48",
+        "timestamp": 1795885610509
       }
     ]
   }

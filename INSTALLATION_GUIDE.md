@@ -25,6 +25,19 @@ cp server/.env.example server/.env  # server values (only if you run the proxy)
 
 `.env` and `server/.env` are git-ignored. Never put an API key in a `VITE_` variable. Full list with comments: [.env.example](.env.example).
 
+| Variable | Purpose | When unset |
+|---|---|---|
+| `DATABASE_URL` | Postgres connection | Accounts and cloud sync unavailable |
+| `ENCRYPTION_KEY`, `SESSION_SECRET` | Encryption / signing secrets | Sensitive-text routes report "encryption not configured" |
+| `LLM_API_KEY`, `LLM_MODEL` (`LLM_PROVIDER`, `LLM_BASE_URL`) | Girl AI model | Girl AI runs in Local demo mode (not a real AI model) |
+| `VISION_API_KEY` (`VISION_MODEL`, `VISION_BASE_URL`) | Image analysis | Image analysis unavailable |
+| `ROUTING_BASE_URL` | Route estimates | "Route preview not configured" |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Email | No email sent |
+| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER` | SMS | SMS sending: awaiting configuration |
+| `BLOB_READ_WRITE_TOKEN` | Attachment storage | Uploads unavailable |
+| `CRON_SECRET` | Scheduled check-ins | Cron endpoint answers 503 |
+| `SITE_URL`, `VITE_SITE_URL`, `ALLOWED_ORIGINS`, `PORT` | URLs and proxy | Local/default values |
+
 ## 4. Run the client
 
 ```bash

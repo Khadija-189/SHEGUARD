@@ -1,7 +1,7 @@
 import robotsTxt from '../../public/robots.txt?raw';
 import vercelJson from '../../vercel.json';
 import { FAQ } from '../pages/public/content';
-import { render } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from '../App';
 import {
@@ -13,12 +13,15 @@ import {
 } from './routes';
 
 const head = (sel: string) => document.head.querySelector(sel);
-const renderAt = (path: string) =>
-  render(
+const renderAt = async (path: string) => {
+  const result = render(
     <MemoryRouter initialEntries={[path]}>
       <App />
     </MemoryRouter>,
   );
+  await waitFor(() => expect(screen.queryByText('Loading…')).toBeNull());
+  return result;
+};
 
 describe('seo route table', () => {
   it('has unique titles and descriptions for every public route', () => {
@@ -46,8 +49,8 @@ describe('seo route table', () => {
 });
 
 describe('head metadata', () => {
-  it('home page gets title, description, canonical, OG, Twitter and JSON-LD', () => {
-    renderAt('/');
+  it('home page gets title, description, canonical, OG, Twitter and JSON-LD', async () => {
+    await renderAt('/');
     expect(document.title).toBe(PUBLIC_ROUTE_SEO[0]!.title);
     expect(head('meta[name="description"]')).toHaveAttribute('content', PUBLIC_ROUTE_SEO[0]!.description);
     expect(head('link[rel="canonical"]')).toHaveAttribute('href', `${DEFAULT_SITE_URL}/`);
@@ -58,15 +61,15 @@ describe('head metadata', () => {
     );
     expect(types).toEqual(['Organization', 'WebSite']);
   });
-  it('FAQ page gets FAQPage JSON-LD and cleans up on unmount', () => {
-    const { unmount } = renderAt('/faq');
+  it('FAQ page gets FAQPage JSON-LD and cleans up on unmount', async () => {
+    const { unmount } = await renderAt('/faq');
     expect(head('link[rel="canonical"]')).toHaveAttribute('href', `${DEFAULT_SITE_URL}/faq`);
     expect(JSON.parse(head('script[type="application/ld+json"]')?.textContent ?? '{}')['@type']).toBe('FAQPage');
     unmount();
     expect(head('[data-seo]')).toBeNull();
   });
-  it.each(['/dashboard', '/settings', '/resources-admin', '/no-such-page'])('%s is noindex without canonical', (path) => {
-    renderAt(path);
+  it.each(['/dashboard', '/settings', '/resources-admin', '/no-such-page'])('%s is noindex without canonical', async (path) => {
+    await renderAt(path);
     expect(head('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
     expect(head('link[rel="canonical"]')).toBeNull();
     expect(head('script[type="application/ld+json"]')).toBeNull();

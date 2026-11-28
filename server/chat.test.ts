@@ -1,6 +1,8 @@
 // @vitest-environment node
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
+import { eq } from 'drizzle-orm';
+import { plans, subscriptions, users } from '../db/schema.ts';
 import { getApiDb } from '../api/_lib/db.ts';
 import { createLlmClient } from './llmClient.ts';
 import { createApp } from './index.ts';
@@ -80,6 +82,11 @@ describe('POST /api/chat errors and limits', () => {
   it('limits a signed-in user per user id, not per IP, with Retry-After', async () => {
     mode = 'ok';
     const cookie = await signedInCookie('10.9.1.1', 'chatlimit@example.com');
+    // Premium (200/day) keeps the daily plan limit out of the way, so only the per-minute user limit (20) can trigger 429.
+    const db = await getApiDb();
+    const [u] = await db.select().from(users).where(eq(users.email, 'chatlimit@example.com'));
+    const [premium] = await db.select().from(plans).where(eq(plans.name, 'Premium'));
+    await db.insert(subscriptions).values({ userId: u!.id, planId: premium!.id });
     const statuses: number[] = [];
     let last: request.Response | undefined;
     for (let i = 0; i < 21; i++) {

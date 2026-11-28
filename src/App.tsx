@@ -2,29 +2,49 @@ import { Outlet, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout';
 import { PublicLayout } from './components/public';
 import { NoIndexSeo } from './seo';
-import {
-  AboutPage,
-  AdminPage,
-  CyclePage,
-  DashboardPage,
-  EmergencyServicesPage,
-  GirlAiPage,
-  IncidentDocumentationPage,
-  JourneyPlannerPage,
-  LandingPage,
-  NotFoundPage,
-  OfflineSafetyCenterPage,
-  PricingPage,
-  ResourceAdminPage,
-  SafePlacesPage,
-  SafetyHistoryPage,
-  SettingsPage,
-  SupportPage,
-  SosPage,
-  TrustedContactsPage,
-} from './pages';
-import { ForgotPasswordPage, LoginPage, ResetPasswordPage, SignupPage, VerifyEmailPage } from './pages/auth/AuthPages';
-import { ContactPage, FaqPage, FeaturesPage, HowItWorksPage, PrivacySecurityPage, SafetyPage } from './pages/public';
+import { lazy, Suspense, type ComponentType } from 'react';
+import DashboardPage from './pages/DashboardPage';
+import LandingPage from './pages/LandingPage';
+import NotFoundPage from './pages/NotFoundPage';
+import OfflineSafetyCenterPage from './pages/OfflineSafetyCenterPage';
+import SosPage from './pages/SosPage';
+
+// Emergency pages (SOS, Dashboard, Offline Safety Center) and the shell stay in the main chunk so they
+// load instantly and offline. Everything else is split per route; the service worker precaches every chunk.
+type Page = ComponentType;
+const named = <T extends Record<string, Page>>(load: () => Promise<T>, key: keyof T) =>
+  lazy(() => load().then((m) => ({ default: m[key] })));
+
+const AdminPage = lazy(() => import('./pages/AdminPage'));
+const CyclePage = lazy(() => import('./pages/CyclePage'));
+const GirlAiPage = lazy(() => import('./pages/GirlAiPage'));
+const JourneyPlannerPage = lazy(() => import('./pages/JourneyPlannerPage'));
+const IncidentDocumentationPage = lazy(() => import('./pages/IncidentDocumentationPage'));
+const SettingsPage = lazy(() => import('./pages/SettingsPage'));
+const ResourceAdminPage = lazy(() => import('./pages/ResourceAdminPage'));
+const EmergencyServicesPage = lazy(() => import('./pages/EmergencyServicesPage'));
+const TrustedContactsPage = lazy(() => import('./pages/TrustedContactsPage'));
+const SafePlacesPage = lazy(() => import('./pages/SafePlacesPage'));
+const SafetyHistoryPage = lazy(() => import('./pages/SafetyHistoryPage'));
+const SupportPage = lazy(() => import('./pages/SupportPage'));
+const lazyAuth = {
+  LoginPage: named(() => import('./pages/auth/AuthPages'), 'LoginPage'),
+  SignupPage: named(() => import('./pages/auth/AuthPages'), 'SignupPage'),
+  ForgotPasswordPage: named(() => import('./pages/auth/AuthPages'), 'ForgotPasswordPage'),
+  ResetPasswordPage: named(() => import('./pages/auth/AuthPages'), 'ResetPasswordPage'),
+  VerifyEmailPage: named(() => import('./pages/auth/AuthPages'), 'VerifyEmailPage'),
+};
+const lazyPublic = {
+  AboutPage: lazy(() => import('./pages/AboutPage')),
+  PricingPage: lazy(() => import('./pages/PricingPage')),
+  ContactPage: named(() => import('./pages/public'), 'ContactPage'),
+  FaqPage: named(() => import('./pages/public'), 'FaqPage'),
+  FeaturesPage: named(() => import('./pages/public'), 'FeaturesPage'),
+  HowItWorksPage: named(() => import('./pages/public'), 'HowItWorksPage'),
+  PrivacySecurityPage: named(() => import('./pages/public'), 'PrivacySecurityPage'),
+  SafetyPage: named(() => import('./pages/public'), 'SafetyPage'),
+};
+export type PublicPages = Record<keyof typeof lazyPublic, Page>;
 
 function AppShellLayout() {
   return (
@@ -35,8 +55,12 @@ function AppShellLayout() {
   );
 }
 
-export default function App() {
+export default function App({ publicPages = lazyPublic }: { publicPages?: PublicPages } = {}) {
+  const { AboutPage, PricingPage, ContactPage, FaqPage, FeaturesPage, HowItWorksPage, PrivacySecurityPage, SafetyPage } =
+    publicPages;
+  const { LoginPage, SignupPage, ForgotPasswordPage, ResetPasswordPage, VerifyEmailPage } = lazyAuth;
   return (
+    <Suspense fallback={<div role="status" aria-live="polite" className="p-6">Loading…</div>}>
     <Routes>
       {/* Public_Site: marketing layout, no in-app navigation or floating SOS. */}
       <Route element={<PublicLayout />}>
@@ -76,5 +100,6 @@ export default function App() {
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
+    </Suspense>
   );
 }

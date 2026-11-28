@@ -1,6 +1,11 @@
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
-import App from './App';
+import App, { type PublicPages } from './App';
+import { AboutPage, PricingPage } from './pages';
+import { ContactPage, FaqPage, FeaturesPage, HowItWorksPage, PrivacySecurityPage, SafetyPage } from './pages/public';
+
+// Eager pages: lazy components would render only a fallback in renderToString.
+const publicPages: PublicPages = { AboutPage, PricingPage, ContactPage, FaqPage, FeaturesPage, HowItWorksPage, PrivacySecurityPage, SafetyPage };
 import { buildHeadTags, type HeadTag } from './seo/head';
 import { absoluteUrl, findPublicRoute, jsonLdForPath, OG_IMAGE_PATH, PUBLIC_ROUTE_SEO } from './seo/routes';
 import { SITE_URL } from './seo/site';
@@ -11,7 +16,7 @@ export function render(path: string): { html: string; title: string; tags: HeadT
   if (!route) throw new Error(`Not a Public_Site route: ${path}`);
   const html = renderToString(
     <StaticRouter location={path}>
-      <App />
+      <App publicPages={publicPages} />
     </StaticRouter>,
   );
   const tags = buildHeadTags({

@@ -50,7 +50,7 @@ function RoutePreview() {
     );
   }
 
-  async function useLocation() {
+  async function locateMe() {
     const r = await requestLocation();
     if (r.status === 'ok') {
       setStartText(`${r.lat},${r.lng}`);
@@ -79,7 +79,7 @@ function RoutePreview() {
         <input value={startText} onChange={(e) => setStartText(e.target.value)} className={controlClass} />
       </FormField>
       <p className="text-xs">{t('journey.route.locationConsent')}</p>
-      <Button type="button" variant="secondary" onClick={() => void useLocation()}>
+      <Button type="button" variant="secondary" onClick={() => void locateMe()}>
         {t('journey.route.useLocation')}
       </Button>
       <FormField label={t('journey.route.destCoords')}>

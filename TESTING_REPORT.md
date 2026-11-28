@@ -216,3 +216,47 @@ Limitations:
 - No payment provider exists. Billing is not configured; plans are assigned by admins only.
 - The admin dashboard and analytics UI were tested with unit/component tests only (Vitest, `AdminPage.test.tsx`, `server/*.test.ts`). They were not tested in a browser.
 - 403 enforcement on a running preview was not checked manually. It is covered by `server/admin.test.ts`.
+
+## v2 Phase G – accessibility
+
+Spec: `e2e/a11y.spec.ts` (Playwright + `@axe-core/playwright`, WCAG 2.0/2.1 A and AA tags; serious/critical violations fail). Run: `npx playwright test e2e/a11y.spec.ts` (20 tests, all passing).
+
+- axe: `/`, `/features`, `/how-it-works`, `/safety`, `/privacy-and-security`, `/about`, `/contact`, `/faq`, `/pricing`, `/login`, plus signed-in `/dashboard`, `/sos`, `/girl-ai`, `/settings`.
+- Viewport: `document.documentElement.scrollWidth <= innerWidth` at 360, 768 and 1280 px on all of those routes. No overflow defects found.
+- The signed-in routes share one sign-up (auth is rate limited, repeated sign-ups failed in `beforeAll`-less runs).
+
+Violations found and fixed (first run):
+
+| Rule | Where | Cause | Fix |
+|---|---|---|---|
+| color-contrast (serious) | `/how-it-works` "Step N" labels (`text-gold-600` on ivory) | `gold-600` `#a86858` was 4.39:1 | Darkened token `--color-gold-600` to `#8a4a3c` (about 6.3:1) in `src/design/tokens.css` |
+| color-contrast (serious) | Signed-in nav active item (white text on `bg-gold-600`) on `/dashboard`, `/sos`, `/girl-ai`, `/settings` | same token | same fix |
+
+No other serious/critical violations were found; no rules were disabled or weakened and there are no false-positive exclusions.
+
+Test infrastructure: `e2e/testServer.ts` accepts an optional `E2E_DIST` directory (default `dist`) so the suite could run against a separate build (`npx vite build --outDir a11y-dist`, git-ignored) while `dist/` was in use by another job.
+
+Checks: `npx tsc -b` and `npm run lint` pass. Only a CSS token changed (no components), so no component vitest files were affected.
+
+## v2 Phase G checkpoint (lint, security matrix, e2e, accessibility, SEO, code splitting)
+
+Date: 2026-11-28. All commands run from the repo root on macOS.
+
+| Command | Result |
+|---|---|
+| `npx tsc -b` | pass, 0 errors |
+| `npm run lint` | pass, 0 errors, 0 warnings |
+| `npm run build > /tmp/build.log` | pass; 9 Public_Site pages prerendered; PWA precache 50 entries (1426.14 KiB); no chunk-size warning |
+| `npm run verify:seo` | "SEO verification passed: 9 public routes, sitemap, robots, noindex logic." |
+| `npx drizzle-kit generate` | "No schema changes, nothing to migrate" |
+| `npx vitest run --maxWorkers=2` | 76 test files, 556 tests, all passed |
+| `npm run test:e2e` | 30 passed, 0 failed (4.2 min) |
+| Lighthouse mobile `/`, `/dashboard` | 74/100/100/100 and 82/100/100/58 (see `docs/LIGHTHOUSE.md`) |
+
+Changes made in this checkpoint:
+- Route-level code splitting in `src/App.tsx` with `React.lazy` + `Suspense`. SOS, Dashboard, Offline Safety Center, Landing, Not Found and the app shell stay in the main chunk; Admin, Girl AI, Cycle, Journey Planner, Incidents, Settings, Resource Admin, auth pages and secondary public pages are split. Main chunk went from 610.39 kB raw / 182.58 kB gzip to 287.99 kB / 87.05 kB (`docs/FINAL_REPORT_DRAFT.md`).
+- Prerender: `src/entry-server.tsx` passes eagerly imported public pages to `<App publicPages>`, so `renderToString` emits real content instead of the Suspense fallback. Verified: no "Loading…" in `dist/**/index.html`, and e.g. `dist/pricing/index.html` contains the "Pricing & Plans" `<h1>`.
+- Offline: `vite.config.ts` globPatterns `**/*.{js,...}` already covers the new chunks; `dist/sw.js` lists every lazy page chunk (e.g. `GirlAiPage-*.js`, `AdminPage-*.js`, `AuthPages-*.js`).
+- Tests touching lazy routes now await the page (`findBy*`, or waiting for the fallback to disappear): `src/App.test.tsx`, `src/seo/seo.test.tsx`, `src/pages/PricingPage.test.tsx`, `src/components/common/NoGuaranteedDeliveryNotice.test.tsx`. The first full vitest run after splitting had 26 failures, all from synchronous queries on lazy pages.
+- E2E: the first `npm run test:e2e` run had 1 failure (`e2e/sos.spec.ts`, "Too many attempts" on sign-up). The suite signs up 4 times against the 3/hour per-IP sign-up limit. `e2e/helpers.ts` `signUp` now sends a random `x-forwarded-for` per sign-up; the rate limiter itself is unchanged. Re-run: 30/30 passed.
+- `/dashboard` color-contrast: already fixed by the `--color-gold-600` token change; Lighthouse confirms a11y 100.

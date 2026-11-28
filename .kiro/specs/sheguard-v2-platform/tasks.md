@@ -208,31 +208,31 @@ Convert the design into incremental coding tasks across Phases A–G. Each phase
   - [ ]* 20.6 Write API integration tests asserting a non-admin User receives 403 on every admin route and that role/suspend/flag changes write an Audit_Log entry
     - _Requirements: 7.4, 23.3_
 
-- [-] 21. Phase F checkpoint
+- [x] 21. Phase F checkpoint
   - Run `npm run build`, `npm test`; verify admin-route 403 enforcement on a running preview; ensure all tests pass, ask the user if questions arise
   - Commit as one logical change: "Phase F: admin, plans and analytics"
 
-- [ ] 22. Phase G: security and dependency hardening
-  - [ ] 22.1 Add `npm run lint` (ESLint configuration) and run it; fix reported issues; run full TypeScript type checking for `src/`, `server/` and `api/`
+- [x] 22. Phase G: security and dependency hardening
+  - [x] 22.1 Add `npm run lint` (ESLint configuration) and run it; fix reported issues; run full TypeScript type checking for `src/`, `server/` and `api/`
     - _Requirements: 27.1, 27.2_
-  - [ ] 22.2 Write/extend API integration tests covering authentication, authorization isolation across every resource type, rate limiting and Audit_Log writes for every sensitive action listed in Requirement 7.10
+  - [x] 22.2 Write/extend API integration tests covering authentication, authorization isolation across every resource type, rate limiting and Audit_Log writes for every sensitive action listed in Requirement 7.10
     - _Requirements: 7.10, 27.4_
-  - [ ] 22.3 Verify security headers (CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, HSTS) are present on the Production_Domain configuration and `.env.example` files document every environment variable with its honesty status when unset
+  - [x] 22.3 Verify security headers (CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, HSTS) are present on the Production_Domain configuration and `.env.example` files document every environment variable with its honesty status when unset
     - _Requirements: 7.9, 26.2, 26.3_
 
-- [ ] 23. Phase G: end-to-end, accessibility and performance verification
-  - [ ] 23.1 Add Playwright (or, if its browser install is blocked, `puppeteer-core` pointed at the installed system Chrome) and write e2e specs for sign-up, login, SOS Test_Mode (asserting no network/provider calls), Girl_AI local-demo fallback, and logout
+- [x] 23. Phase G: end-to-end, accessibility and performance verification
+  - [x] 23.1 Add Playwright (or, if its browser install is blocked, `puppeteer-core` pointed at the installed system Chrome) and write e2e specs for sign-up, login, SOS Test_Mode (asserting no network/provider calls), Girl_AI local-demo fallback, and logout
     - _Requirements: 27.6_
-  - [ ] 23.2 Add `@axe-core/playwright` accessibility checks for each Public_Site page and a representative authenticated page, and viewport checks at 360px/768px/1280px for no horizontal scroll
+  - [x] 23.2 Add `@axe-core/playwright` accessibility checks for each Public_Site page and a representative authenticated page, and viewport checks at 360px/768px/1280px for no horizontal scroll
     - _Requirements: 25.7, 27.7_
-  - [ ] 23.3 Write a script verifying SEO metadata (unique title/description/canonical/OG/JSON-LD) and `/sitemap.xml`/`/robots.txt` content against the built output
+  - [x] 23.3 Write a script verifying SEO metadata (unique title/description/canonical/OG/JSON-LD) and `/sitemap.xml`/`/robots.txt` content against the built output
     - _Requirements: 24.1, 24.2, 24.3, 24.5, 24.6, 27.7_
-  - [ ] 23.4 Run the `lighthouse` CLI against a local preview for home and dashboard at mobile/desktop if headless Chrome is available in the execution environment, writing scores to `docs/LIGHTHOUSE.md`; otherwise record in `docs/LIGHTHOUSE.md` that it was not run and why
+  - [x] 23.4 Run the `lighthouse` CLI against a local preview for home and dashboard at mobile/desktop if headless Chrome is available in the execution environment, writing scores to `docs/LIGHTHOUSE.md`; otherwise record in `docs/LIGHTHOUSE.md` that it was not run and why
     - _Requirements: 25.4, 25.5_
-  - [ ] 23.5 Record the production bundle size per chunk from the Phase G build output into the Final_Report draft
+  - [x] 23.5 Record the production bundle size per chunk from the Phase G build output into the Final_Report draft
     - _Requirements: 25.6_
 
-- [ ] 24. Phase G checkpoint
+- [-] 24. Phase G checkpoint
   - Run `npm run build`, `npm test`, `npm run lint`, and the Phase G e2e/accessibility/SEO scripts; ensure all tests pass, ask the user if questions arise
   - Commit as one logical change: "Phase G: hardening and verification"
 

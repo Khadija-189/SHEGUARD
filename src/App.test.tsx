@@ -26,23 +26,23 @@ const ROUTES: Array<[string, string]> = [
 ];
 
 describe('routing', () => {
-  it.each(ROUTES)('renders %s with heading %s inside the layout', (path, heading) => {
+  it.each(ROUTES)('renders %s with heading %s inside the layout', async (path, heading) => {
     render(
       <MemoryRouter initialEntries={[path]}>
         <App />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('heading', { level: 1, name: heading })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: heading })).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
   });
 
-  it('public pages use the public layout with auth links and no floating SOS', () => {
+  it('public pages use the public layout with auth links and no floating SOS', async () => {
     render(
       <MemoryRouter initialEntries={['/features']}>
         <App />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/login');
+    expect(await screen.findByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/login');
     expect(screen.getByRole('link', { name: 'Sign up' })).toHaveAttribute('href', '/signup');
     expect(screen.getByText(/Accounts are optional/)).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument();
@@ -51,22 +51,22 @@ describe('routing', () => {
     expect(screen.getAllByTestId('status-completed').length).toBeGreaterThan(0);
   });
 
-  it('contact page offers mailto and a real contact form', () => {
+  it('contact page offers mailto and a real contact form', async () => {
     render(
       <MemoryRouter initialEntries={['/contact']}>
         <App />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('link', { name: /@/ }).getAttribute('href')).toMatch(/^mailto:/);
+    expect((await screen.findByRole('link', { name: /@/ })).getAttribute('href')).toMatch(/^mailto:/);
     expect(screen.getByTestId('contact-form')).toBeInTheDocument();
   });
 
-  it('renders a not-found page for unknown routes', () => {
+  it('renders a not-found page for unknown routes', async () => {
     render(
       <MemoryRouter initialEntries={['/nope']}>
         <App />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
   });
 });

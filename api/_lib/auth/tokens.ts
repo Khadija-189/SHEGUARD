@@ -28,6 +28,7 @@ export async function deliverLink(kind: Kind, to: string, token: string): Promis
   const provider = getEmailProvider();
   if (!provider.configured) {
     if (!isProduction() && process.env.EMAIL_DEV_LOG_LINKS === 'true') {
+      // eslint-disable-next-line no-console -- explicit opt-in dev-only logging (EMAIL_DEV_LOG_LINKS)
       console.log(`[dev email] ${kind} link for ${to}: ${link}`);
     }
     return { status: 'not_configured' };

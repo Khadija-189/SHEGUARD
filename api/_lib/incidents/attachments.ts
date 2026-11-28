@@ -144,7 +144,7 @@ export async function listAttachmentsHandler(req: Request, res: Response): Promi
   res.json({ attachments: rows.map(view) });
 }
 
-async function sendBlob(res: Response, storage: BlobStorage, row: Row): Promise<void> {
+async function sendBlob(res: Response, storage: BlobStorage, row: Row, db: Db, actorId: string): Promise<void> {
   const got = await storage.get(row.blobKey);
   if (got.status === 'not_found') return notFound(res);
   if (got.status === 'not_configured') {
@@ -155,6 +155,8 @@ async function sendBlob(res: Response, storage: BlobStorage, row: Row): Promise<
     res.status(502).json({ error: 'storage_failed' });
     return;
   }
+  // Requirement 7.10: reading an attachment is a sensitive action. No content or key is recorded.
+  await writeAuditLog(actorId, 'attachment.read', 'attachment', row.id, { result: 'success' }, db);
   const ext = row.contentType === 'image/png' ? 'png' : row.contentType === 'image/webp' ? 'webp' : 'jpg';
   res.setHeader('Content-Type', row.contentType);
   res.setHeader('Content-Length', String(got.data.length));
@@ -175,7 +177,7 @@ export async function downloadAttachmentHandler(req: Request, res: Response): Pr
   if (!row) return notFound(res);
   const storage = storageOrFail(res);
   if (!storage) return;
-  await sendBlob(res, storage, row);
+  await sendBlob(res, storage, row, ctx.db, ctx.user.id);
 }
 
 /** GET /api/incidents/:id/attachments/:attId/url: session required, returns a 5-minute signed link. */
@@ -230,7 +232,7 @@ export async function signedFileHandler(req: Request, res: Response): Promise<vo
   }
   const storage = storageOrFail(res);
   if (!storage) return;
-  await sendBlob(res, storage, found.att);
+  await sendBlob(res, storage, found.att, db, found.userId);
 }
 
 /** DELETE /api/incidents/:id/attachments/:attId */

@@ -130,3 +130,13 @@ Decision (see `.kiro/specs/sheguard-v2-platform/design.md`, "SEO strategy for th
 ## Brand assets
 
 `public/brand/sheguard-logo.png` (8 MB) is the master logo and a build input only. `scripts/generate-brand-assets.mjs` derives the small WebP and icon files from it, and the postbuild step removes the master from `dist/` so it is never deployed or precached.
+
+## Google Search Console readiness
+
+`npm run verify:seo` checks the built `dist/` output (titles, descriptions, canonicals, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt`). Run it after `npm run build`.
+
+Status: the site is **not yet verified in Google Search Console and is not yet indexed**. To get there:
+
+1. Add the production URL as a property in Search Console and verify ownership, either with a DNS TXT record or by adding the HTML verification meta tag to `index.html`.
+2. Submit `<SITE_URL>/sitemap.xml` under Sitemaps.
+3. Use URL Inspection to request indexing of the home page. Indexing and ranking are decided by Google and are not guaranteed.

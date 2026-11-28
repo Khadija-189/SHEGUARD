@@ -11,3 +11,6 @@ server/.env
 *.tsbuildinfo
 .vercel
 .data/
+test-results
+playwright-report
+a11y-dist
