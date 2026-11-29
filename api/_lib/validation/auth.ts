@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { emailField, passwordField } from './common';
+import { emailField, passwordField } from './common.js';
 
 export const signupSchema = z
   .object({ email: emailField, password: passwordField })

@@ -22,9 +22,9 @@ process.env.SESSION_SECRET = randomBytes(32).toString('hex');
 process.env.ALLOWED_ORIGINS = origin;
 process.env.SITE_URL = origin;
 
-const { createApp } = await import('../server/index.ts');
+const { createApp } = await import('../server/index.js');
 // Open PGlite and apply migrations up front so the first request is not an ~18 s cold start.
-const { getApiDb } = await import('../api/_lib/db.ts');
+const { getApiDb } = await import('../api/_lib/db.js');
 await getApiDb();
 const dist = process.env.E2E_DIST ? resolve(process.env.E2E_DIST) : resolve(import.meta.dirname, '..', 'dist');
 const app = express();

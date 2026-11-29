@@ -1,14 +1,14 @@
 import { randomInt, timingSafeEqual } from 'node:crypto';
 import type { Request, Response } from 'express';
 import { and, asc, eq, sql } from 'drizzle-orm';
-import { contactVerificationCodes, trustedContacts } from '../../../db/schema.ts';
-import { writeAuditLog } from '../audit.ts';
-import { sha256Hex } from '../crypto.ts';
-import { getApiDb, type Db } from '../db.ts';
-import { guardStateChanging } from '../auth/guard.ts';
-import { getPlanLimits } from '../plans/usage.ts';
-import { rateLimit } from '../rateLimit.ts';
-import { requireSession } from '../session.ts';
+import { contactVerificationCodes, trustedContacts } from '../../../db/schema.js';
+import { writeAuditLog } from '../audit.js';
+import { sha256Hex } from '../crypto.js';
+import { getApiDb, type Db } from '../db.js';
+import { guardStateChanging } from '../auth/guard.js';
+import { getPlanLimits } from '../plans/usage.js';
+import { rateLimit } from '../rateLimit.js';
+import { requireSession } from '../session.js';
 import {
   contactCreateSchema,
   contactUpdateSchema,
@@ -16,8 +16,8 @@ import {
   contactVerifyRequestSchema,
   parseBody,
   uuid,
-} from '../validation/index.ts';
-import { getVerificationSender } from './sender.ts';
+} from '../validation/index.js';
+import { getVerificationSender } from './sender.js';
 
 export const MAX_CONTACTS = 25;
 export const CODE_TTL_MS = 10 * 60 * 1000;

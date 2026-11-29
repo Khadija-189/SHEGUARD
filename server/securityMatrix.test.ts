@@ -9,10 +9,10 @@ import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
 import { and, eq } from 'drizzle-orm';
-import { auditLogs, users } from '../db/schema.ts';
-import { getApiDb } from '../api/_lib/db.ts';
-import { setEmailProvider, type EmailMessage, type EmailProvider } from '../api/_lib/providers/email.ts';
-import { createApp } from './index.ts';
+import { auditLogs, users } from '../db/schema.js';
+import { getApiDb } from '../api/_lib/db.js';
+import { setEmailProvider, type EmailMessage, type EmailProvider } from '../api/_lib/providers/email.js';
+import { createApp } from './index.js';
 
 const ORIGIN = 'http://localhost:5173';
 const PASSWORD = 'correct horse battery';

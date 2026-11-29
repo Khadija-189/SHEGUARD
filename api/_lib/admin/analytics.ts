@@ -1,9 +1,9 @@
 import type { Request, Response } from 'express';
 import { count, gt, gte, sql } from 'drizzle-orm';
 import { z } from 'zod';
-import { emergencyEvents, journeys, sessions, usageEvents, users } from '../../../db/schema.ts';
-import { MIN_GROUP_SIZE } from '../../../src/shared/analyticsEvents.ts';
-import { adminRead, invalidRequest } from './gate.ts';
+import { emergencyEvents, journeys, sessions, usageEvents, users } from '../../../db/schema.js';
+import { MIN_GROUP_SIZE } from '../../../src/shared/analyticsEvents.js';
+import { adminRead, invalidRequest } from './gate.js';
 
 const query = z.object({ days: z.coerce.number().int().min(1).max(90).default(30) }).strict();
 

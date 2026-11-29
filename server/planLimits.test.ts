@@ -2,11 +2,11 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
 import { eq } from 'drizzle-orm';
-import { plans, usageCounters, users } from '../db/schema.ts';
-import { getApiDb } from '../api/_lib/db.ts';
-import { refundAiMessage, tryConsumeAiMessage } from '../api/_lib/plans/usage.ts';
-import { createLlmClient } from './llmClient.ts';
-import { createApp } from './index.ts';
+import { plans, usageCounters, users } from '../db/schema.js';
+import { getApiDb } from '../api/_lib/db.js';
+import { refundAiMessage, tryConsumeAiMessage } from '../api/_lib/plans/usage.js';
+import { createLlmClient } from './llmClient.js';
+import { createApp } from './index.js';
 
 const ORIGIN = 'http://localhost:5173';
 const originalEnv = { ...process.env };

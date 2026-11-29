@@ -1,7 +1,7 @@
 import { and, eq, lt } from 'drizzle-orm';
-import { sessions, users } from '../../db/schema.ts';
-import { randomToken, sha256Hex } from './crypto.ts';
-import { getApiDb, type Db } from './db.ts';
+import { sessions, users } from '../../db/schema.js';
+import { randomToken, sha256Hex } from './crypto.js';
+import { getApiDb, type Db } from './db.js';
 
 /** Name of the session cookie (Requirement 6). */
 export const SESSION_COOKIE = 'sg_session';

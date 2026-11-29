@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { textField } from './common';
+import { textField } from './common.js';
 
-import { CONSENT_PURPOSES } from '../../../src/shared/consentPurposes.ts';
+import { CONSENT_PURPOSES } from '../../../src/shared/consentPurposes.js';
 
 export { CONSENT_PURPOSES };
 

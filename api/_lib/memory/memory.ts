@@ -1,13 +1,13 @@
 import type { Request, Response } from 'express';
 import { and, count, desc, eq, isNotNull, isNull } from 'drizzle-orm';
 import { z } from 'zod';
-import { aiMemory, consentRecords } from '../../../db/schema.ts';
-import { writeAuditLog } from '../audit.ts';
-import { EncryptionNotConfiguredError, decryptField, encryptField } from '../crypto.ts';
-import type { Db } from '../db.ts';
-import { authorize, idParam, invalid, notFound, type AuthedContext } from '../ownedRoute.ts';
-import { fieldAad } from '../users/fieldAad.ts';
-import { parseBody } from '../validation/index.ts';
+import { aiMemory, consentRecords } from '../../../db/schema.js';
+import { writeAuditLog } from '../audit.js';
+import { EncryptionNotConfiguredError, decryptField, encryptField } from '../crypto.js';
+import type { Db } from '../db.js';
+import { authorize, idParam, invalid, notFound, type AuthedContext } from '../ownedRoute.js';
+import { fieldAad } from '../users/fieldAad.js';
+import { parseBody } from '../validation/index.js';
 
 export const MEMORY_CATEGORIES = ['preference', 'routine', 'people', 'interest', 'health', 'cycle', 'other'] as const;
 export type MemoryCategory = (typeof MEMORY_CATEGORIES)[number];

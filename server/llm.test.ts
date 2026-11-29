@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createLlmClient } from './llmClient.ts';
-import { createLlmProvider, LlmError, NullLlmProvider, OpenAiLlmProvider } from '../api/_lib/providers/llm.ts';
+import { createLlmClient } from './llmClient.js';
+import { createLlmProvider, LlmError, NullLlmProvider, OpenAiLlmProvider } from '../api/_lib/providers/llm.js';
 
 const KEY = 'sk-secret-key-123';
 const PROVIDER_BODY = 'PROVIDER-INTERNAL-DETAIL';

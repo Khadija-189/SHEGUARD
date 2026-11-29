@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
-import { getApiDb } from '../db.ts';
-import { requireSession } from '../session.ts';
+import { getApiDb } from '../db.js';
+import { requireSession } from '../session.js';
 
 /** GET /api/auth/me: the current user, or 401. */
 export async function meHandler(req: Request, res: Response): Promise<void> {

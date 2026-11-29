@@ -1,9 +1,9 @@
 // @vitest-environment node
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
-import { supportTickets } from '../db/schema.ts';
-import { getApiDb } from '../api/_lib/db.ts';
-import { createApp } from './index.ts';
+import { supportTickets } from '../db/schema.js';
+import { getApiDb } from '../api/_lib/db.js';
+import { createApp } from './index.js';
 
 const ORIGIN = 'http://localhost:5173';
 const PASSWORD = 'correct horse battery';

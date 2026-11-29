@@ -1,8 +1,8 @@
 import type { Request, Response } from 'express';
 import { asc } from 'drizzle-orm';
-import { resources } from '../../../db/schema.ts';
-import { toResourceView } from '../resources/index.ts';
-import { adminRead } from './gate.ts';
+import { resources } from '../../../db/schema.js';
+import { toResourceView } from '../resources/index.js';
+import { adminRead } from './gate.js';
 
 /**
  * GET /api/admin/resources: every directory entry with its verification status and counts.

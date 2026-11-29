@@ -1,10 +1,10 @@
 import type { Request, Response } from 'express';
 import { desc, eq } from 'drizzle-orm';
 import { z } from 'zod';
-import { supportTickets } from '../../../db/schema.ts';
-import { writeAuditLog } from '../audit.ts';
-import { parseBody, uuid } from '../validation/index.ts';
-import { adminRead, adminWrite, invalidRequest } from './gate.ts';
+import { supportTickets } from '../../../db/schema.js';
+import { writeAuditLog } from '../audit.js';
+import { parseBody, uuid } from '../validation/index.js';
+import { adminRead, adminWrite, invalidRequest } from './gate.js';
 
 export const TICKET_STATUSES = ['open', 'in_progress', 'resolved', 'closed'] as const;
 const STAFF = ['admin', 'support'];

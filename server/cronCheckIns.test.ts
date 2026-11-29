@@ -2,10 +2,10 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
 import { eq, inArray } from 'drizzle-orm';
-import { checkIns, cronRuns, journeyContacts, journeys, notificationDeliveries, trustedContacts, users } from '../db/schema.ts';
-import { getApiDb } from '../api/_lib/db.ts';
-import { NullNotificationProvider, setNotificationProvider, type NotificationMessage, type NotificationProvider } from '../api/_lib/providers/notification.ts';
-import { createApp } from './index.ts';
+import { checkIns, cronRuns, journeyContacts, journeys, notificationDeliveries, trustedContacts, users } from '../db/schema.js';
+import { getApiDb } from '../api/_lib/db.js';
+import { NullNotificationProvider, setNotificationProvider, type NotificationMessage, type NotificationProvider } from '../api/_lib/providers/notification.js';
+import { createApp } from './index.js';
 
 const originalEnv = { ...process.env };
 const SECRET = 'cron-secret-for-tests';

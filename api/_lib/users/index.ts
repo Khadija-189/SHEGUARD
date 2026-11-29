@@ -1,10 +1,10 @@
 import express, { Router, type NextFunction, type Request, type Response } from 'express';
-import { isDatabaseConfigured } from '../db.ts';
-import { getConsentsHandler, putConsentHandler } from './consents.ts';
-import { deleteAccountHandler } from './delete.ts';
-import { exportHandler } from './export.ts';
-import { getPlanHandler } from './plan.ts';
-import { IMPORT_BODY_LIMIT, importBodyErrorHandler, importHandler } from './import.ts';
+import { isDatabaseConfigured } from '../db.js';
+import { getConsentsHandler, putConsentHandler } from './consents.js';
+import { deleteAccountHandler } from './delete.js';
+import { exportHandler } from './export.js';
+import { getPlanHandler } from './plan.js';
+import { IMPORT_BODY_LIMIT, importBodyErrorHandler, importHandler } from './import.js';
 
 /** Account data routes, mounted at /api/users. Answers 503 database_not_configured without DATABASE_URL. */
 export function usersRouter(): Router {

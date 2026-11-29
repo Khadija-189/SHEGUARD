@@ -1,17 +1,17 @@
 import { Router, type Request } from 'express';
-import type { LlmClient } from '../llmClient.ts';
-import { validateChatPayload } from '../validation.ts';
-import { LLM_ERROR_HTTP, LlmError } from '../../api/_lib/providers/llm.ts';
-import { consume, rateLimit, type RateLimitPreset } from '../../api/_lib/rateLimit.ts';
-import { getApiDb, isDatabaseConfigured } from '../../api/_lib/db.ts';
-import { getPlanLimits, nextUtcReset, refundAiMessage, tryConsumeAiMessage } from '../../api/_lib/plans/usage.ts';
+import type { LlmClient } from '../llmClient.js';
+import { validateChatPayload } from '../validation.js';
+import { LLM_ERROR_HTTP, LlmError } from '../../api/_lib/providers/llm.js';
+import { consume, rateLimit, type RateLimitPreset } from '../../api/_lib/rateLimit.js';
+import { getApiDb, isDatabaseConfigured } from '../../api/_lib/db.js';
+import { getPlanLimits, nextUtcReset, refundAiMessage, tryConsumeAiMessage } from '../../api/_lib/plans/usage.js';
 import {
   collectChatContext,
   optionalSessionUser,
   parseChatExtras,
   persistExchange,
   planPersistence,
-} from '../../api/_lib/conversations/chatPersistence.ts';
+} from '../../api/_lib/conversations/chatPersistence.js';
 
 /** Per-user Girl_AI limits for signed-in users (anonymous users keep the per-IP `chat` preset). */
 export const CHAT_USER_LIMITS: Readonly<Record<'chat_user_minute' | 'chat_user_hour', RateLimitPreset>> = {

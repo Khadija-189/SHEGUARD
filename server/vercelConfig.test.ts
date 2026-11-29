@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { readFileSync, existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { createApp } from './index.ts';
+import { createApp } from './index.js';
 import request from 'supertest';
 
 const cfg = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')) as {

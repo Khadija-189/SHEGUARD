@@ -18,14 +18,14 @@ import {
   trustedContacts,
   usageCounters,
   users,
-} from '../../../db/schema.ts';
-import { writeAuditLog } from '../audit.ts';
-import { decryptField } from '../crypto.ts';
-import { decryptForExport, fieldAad } from './fieldAad.ts';
-import { EXPORT_FORMAT, EXPORT_FORMAT_VERSION } from '../../../src/shared/exportFormat.ts';
-import { getApiDb } from '../db.ts';
-import { rateLimit } from '../rateLimit.ts';
-import { requireSession } from '../session.ts';
+} from '../../../db/schema.js';
+import { writeAuditLog } from '../audit.js';
+import { decryptField } from '../crypto.js';
+import { decryptForExport, fieldAad } from './fieldAad.js';
+import { EXPORT_FORMAT, EXPORT_FORMAT_VERSION } from '../../../src/shared/exportFormat.js';
+import { getApiDb } from '../db.js';
+import { rateLimit } from '../rateLimit.js';
+import { requireSession } from '../session.js';
 
 function encryptionAvailable(): boolean {
   try {

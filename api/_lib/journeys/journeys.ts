@@ -1,10 +1,10 @@
 import type { Request, Response } from 'express';
 import { and, asc, desc, eq, inArray } from 'drizzle-orm';
-import { checkIns, journeyContacts, journeys } from '../../../db/schema.ts';
-import { writeAuditLog } from '../audit.ts';
-import type { Db } from '../db.ts';
-import { authorize, idParam, invalid, notFound, resolveOwnContactIds } from '../ownedRoute.ts';
-import { journeyCreateSchema, journeyUpdateSchema, parseBody } from '../validation/index.ts';
+import { checkIns, journeyContacts, journeys } from '../../../db/schema.js';
+import { writeAuditLog } from '../audit.js';
+import type { Db } from '../db.js';
+import { authorize, idParam, invalid, notFound, resolveOwnContactIds } from '../ownedRoute.js';
+import { journeyCreateSchema, journeyUpdateSchema, parseBody } from '../validation/index.js';
 
 export type JourneyRow = typeof journeys.$inferSelect;
 export type CheckInRow = typeof checkIns.$inferSelect;

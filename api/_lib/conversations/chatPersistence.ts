@@ -1,14 +1,14 @@
 import type { Request, Response } from 'express';
 import { and, desc, eq } from 'drizzle-orm';
-import { consentRecords, conversations, messages } from '../../../db/schema.ts';
-import { guardStateChanging } from '../auth/guard.ts';
-import { encryptField } from '../crypto.ts';
-import { getApiDb, isDatabaseConfigured, type Db } from '../db.ts';
-import { readSessionToken, requireSession, type SessionUser } from '../session.ts';
-import { fieldAad } from '../users/fieldAad.ts';
-import { uuid } from '../validation/index.ts';
-import { cycleContextProvider, memoryContextProvider } from '../ai/contextProviders.ts';
-import { DEFAULT_TITLE } from './conversations.ts';
+import { consentRecords, conversations, messages } from '../../../db/schema.js';
+import { guardStateChanging } from '../auth/guard.js';
+import { encryptField } from '../crypto.js';
+import { getApiDb, isDatabaseConfigured, type Db } from '../db.js';
+import { readSessionToken, requireSession, type SessionUser } from '../session.js';
+import { fieldAad } from '../users/fieldAad.js';
+import { uuid } from '../validation/index.js';
+import { cycleContextProvider, memoryContextProvider } from '../ai/contextProviders.js';
+import { DEFAULT_TITLE } from './conversations.js';
 
 /** Consent purpose that gates saving Girl AI conversations to the account. Default OFF (no record = not granted). */
 export const CONVERSATION_CONSENT_PURPOSE = 'conversation_history';

@@ -1,8 +1,8 @@
 import type { Request, Response } from 'express';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { and, eq } from 'drizzle-orm';
-import { emergencyEvents, notificationDeliveries } from '../../../db/schema.ts';
-import { DatabaseNotConfiguredError, getApiDb, type Db } from '../db.ts';
+import { emergencyEvents, notificationDeliveries } from '../../../db/schema.js';
+import { DatabaseNotConfiguredError, getApiDb, type Db } from '../db.js';
 
 export const TWILIO_WEBHOOK_PATH = '/api/notifications/webhooks/twilio';
 

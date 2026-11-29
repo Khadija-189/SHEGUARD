@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { emailField, nameField, phoneField } from './common';
+import { emailField, nameField, phoneField } from './common.js';
 
 const contactShape = {
   name: nameField,

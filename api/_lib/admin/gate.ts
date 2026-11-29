@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
-import { getApiDb, type Db } from '../db.ts';
-import { guardStateChanging } from '../auth/guard.ts';
-import { requireRole } from '../session.ts';
+import { getApiDb, type Db } from '../db.js';
+import { guardStateChanging } from '../auth/guard.js';
+import { requireRole } from '../session.js';
 
 export interface AdminContext {
   db: Db;

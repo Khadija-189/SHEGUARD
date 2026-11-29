@@ -1,8 +1,8 @@
 import type { Request, Response } from 'express';
 import { desc, eq, sql } from 'drizzle-orm';
-import { cronRuns } from '../../../db/schema.ts';
-import { CHECK_IN_JOB } from '../cron/checkIns.ts';
-import { adminRead } from './gate.ts';
+import { cronRuns } from '../../../db/schema.js';
+import { CHECK_IN_JOB } from '../cron/checkIns.js';
+import { adminRead } from './gate.js';
 
 export type BaseHealth = () => Record<string, unknown>;
 

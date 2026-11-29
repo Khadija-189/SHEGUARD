@@ -5,12 +5,12 @@ import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
 import { eq } from 'drizzle-orm';
-import { attachments, users } from '../db/schema.ts';
-import { getApiDb } from '../api/_lib/db.ts';
-import { signAttachmentToken, verifyAttachmentToken } from '../api/_lib/incidents/attachmentToken.ts';
-import { detectImageType, stripImageMetadata } from '../api/_lib/incidents/imageMeta.ts';
-import { LocalDiskStorage, NullStorage, VercelBlobStorage, createStorage } from '../api/_lib/providers/storage.ts';
-import { createApp } from './index.ts';
+import { attachments, users } from '../db/schema.js';
+import { getApiDb } from '../api/_lib/db.js';
+import { signAttachmentToken, verifyAttachmentToken } from '../api/_lib/incidents/attachmentToken.js';
+import { detectImageType, stripImageMetadata } from '../api/_lib/incidents/imageMeta.js';
+import { LocalDiskStorage, NullStorage, VercelBlobStorage, createStorage } from '../api/_lib/providers/storage.js';
+import { createApp } from './index.js';
 
 const ORIGIN = 'http://localhost:5173';
 const PASSWORD = 'correct horse battery';

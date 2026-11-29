@@ -1,4 +1,4 @@
-import { DatabaseNotConfiguredError, getDbAsync, type Db } from '../../db/index.ts';
+import { DatabaseNotConfiguredError, getDbAsync, type Db } from '../../db/index.js';
 
 export { DatabaseNotConfiguredError };
 export type { Db };

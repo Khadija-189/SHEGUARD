@@ -1,10 +1,10 @@
 import type { Request, Response } from 'express';
 import { and, asc, eq } from 'drizzle-orm';
-import { checkIns } from '../../../db/schema.ts';
-import { writeAuditLog } from '../audit.ts';
-import { authorize, idParam, invalid, notFound } from '../ownedRoute.ts';
-import { checkInCreateSchema, parseBody } from '../validation/index.ts';
-import { checkInView, findOwnedJourney, type CheckInRow } from './journeys.ts';
+import { checkIns } from '../../../db/schema.js';
+import { writeAuditLog } from '../audit.js';
+import { authorize, idParam, invalid, notFound } from '../ownedRoute.js';
+import { checkInCreateSchema, parseBody } from '../validation/index.js';
+import { checkInView, findOwnedJourney, type CheckInRow } from './journeys.js';
 
 /** GET /api/journeys/:id/checkins */
 export async function listCheckInsHandler(req: Request, res: Response): Promise<void> {

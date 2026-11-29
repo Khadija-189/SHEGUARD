@@ -56,3 +56,7 @@ Deploy the branch as a preview and test against it: `/api/health`, sign-up/sign-
 
 ## Native dependencies
 `@node-rs/argon2` ships prebuilt Linux binaries that work on Vercel's Node runtime. `@electric-sql/pglite` is a devDependency.
+
+## ESM import specifiers (Vercel runtime)
+
+`package.json` is `"type": "module"`, and `@vercel/node` compiles `.ts` to `.js` without rewriting import specifiers. All relative imports in backend code (`api/`, `server/`, `db/`, `src/shared/`) therefore use the `.js` extension (for example `import { createApp } from '../server/index.js'`). TypeScript, tsx, Vite and Vitest resolve these to the `.ts` sources. Do not write `.ts` or extensionless relative imports there; `server/esmSpecifiers.test.ts` fails if you do. `@electric-sql/pglite` is a devDependency and is only loaded through dynamic `import()` for `pglite://` URLs.

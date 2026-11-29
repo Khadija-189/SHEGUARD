@@ -1,12 +1,12 @@
 import type { Request, Response } from 'express';
 import { and, asc, desc, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
-import { conversations, messages } from '../../../db/schema.ts';
-import { writeAuditLog } from '../audit.ts';
-import { decryptField } from '../crypto.ts';
-import { authorize, idParam, invalid, notFound } from '../ownedRoute.ts';
-import { fieldAad } from '../users/fieldAad.ts';
-import { parseBody } from '../validation/index.ts';
+import { conversations, messages } from '../../../db/schema.js';
+import { writeAuditLog } from '../audit.js';
+import { decryptField } from '../crypto.js';
+import { authorize, idParam, invalid, notFound } from '../ownedRoute.js';
+import { fieldAad } from '../users/fieldAad.js';
+import { parseBody } from '../validation/index.js';
 
 export const TITLE_MAX = 120;
 export const DEFAULT_TITLE = 'New conversation';

@@ -1,6 +1,6 @@
 import { and, eq, sql } from 'drizzle-orm';
-import { plans, subscriptions, usageCounters } from '../../../db/schema.ts';
-import type { Db } from '../db.ts';
+import { plans, subscriptions, usageCounters } from '../../../db/schema.js';
+import type { Db } from '../db.js';
 
 export const GIRL_AI_COUNTER = 'girl_ai_messages';
 

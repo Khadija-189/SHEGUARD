@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { beforeAll, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { auditLogs, sessions, users } from '../../db/schema.ts';
-import { getApiDb, type Db } from './db.ts';
+import { auditLogs, sessions, users } from '../../db/schema.js';
+import { getApiDb, type Db } from './db.js';
 import {
   ABSOLUTE_TTL_MS,
   IDLE_TTL_MS,
@@ -13,8 +13,8 @@ import {
   revokeSession,
   rotateSession,
   serializeSessionCookie,
-} from './session.ts';
-import { sanitizeAuditMetadata, writeAuditLog } from './audit.ts';
+} from './session.js';
+import { sanitizeAuditMetadata, writeAuditLog } from './audit.js';
 
 let db: Db;
 let userId: string;

@@ -1,7 +1,7 @@
 import { and, eq } from 'drizzle-orm';
-import { resources } from '../../../db/schema.ts';
-import { PAKISTAN_SERVICES } from '../../../src/data/pakistanServices.ts';
-import type { Db } from '../db.ts';
+import { resources } from '../../../db/schema.js';
+import { PAKISTAN_SERVICES } from '../../../src/data/pakistanServices.js';
+import type { Db } from '../db.js';
 
 /**
  * Loads the client seed directory into `resources`. Idempotent: an entry that already exists

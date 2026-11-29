@@ -1,5 +1,5 @@
 import { Router, type NextFunction, type Request, type Response } from 'express';
-import { isDatabaseConfigured } from '../db.ts';
+import { isDatabaseConfigured } from '../db.js';
 import {
   createContactHandler,
   deleteContactHandler,
@@ -9,7 +9,7 @@ import {
   updateContactHandler,
   verifyConfirmHandler,
   verifyRequestHandler,
-} from './handlers.ts';
+} from './handlers.js';
 
 /** Trusted-contact routes, mounted at /api/contacts. Answers 503 database_not_configured without DATABASE_URL. */
 export function contactsRouter(): Router {

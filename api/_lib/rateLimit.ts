@@ -1,6 +1,6 @@
 import { sql } from 'drizzle-orm';
-import { getApiDb, type Db } from './db.ts';
-import { sha256Hex } from './crypto.ts';
+import { getApiDb, type Db } from './db.js';
+import { sha256Hex } from './crypto.js';
 
 /** Minimal request shape (Node IncomingMessage, Express and Vercel requests all satisfy it). */
 export interface RateLimitRequest {

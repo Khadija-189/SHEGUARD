@@ -1,8 +1,8 @@
-import { randomToken } from '../crypto.ts';
-import { isProduction, hashToken } from '../session.ts';
-import { getEmailProvider, type EmailSendResult } from '../providers/email.ts';
-import type { Db } from '../db.ts';
-import { emailVerificationTokens, passwordResetTokens } from '../../../db/schema.ts';
+import { randomToken } from '../crypto.js';
+import { isProduction, hashToken } from '../session.js';
+import { getEmailProvider, type EmailSendResult } from '../providers/email.js';
+import type { Db } from '../db.js';
+import { emailVerificationTokens, passwordResetTokens } from '../../../db/schema.js';
 export const RESET_TTL_MS = 60 * 60 * 1000;
 export const VERIFY_TTL_MS = 24 * 60 * 60 * 1000;
 /** Public site origin used to build links in emails. */

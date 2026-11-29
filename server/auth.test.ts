@@ -3,10 +3,10 @@ import { beforeAll, afterAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
 import { eq } from 'drizzle-orm';
 import { readFileSync } from 'node:fs';
-import { auditLogs, sessions, users } from '../db/schema.ts';
-import { getApiDb } from '../api/_lib/db.ts';
-import { createApp } from './index.ts';
-import { CONTENT_SECURITY_POLICY, securityHeaderValues } from './securityHeaders.ts';
+import { auditLogs, sessions, users } from '../db/schema.js';
+import { getApiDb } from '../api/_lib/db.js';
+import { createApp } from './index.js';
+import { CONTENT_SECURITY_POLICY, securityHeaderValues } from './securityHeaders.js';
 
 const ORIGIN = 'http://localhost:5173';
 const PASSWORD = 'correct horse battery';

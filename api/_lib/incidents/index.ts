@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { requireDatabase } from '../ownedRoute.ts';
+import { requireDatabase } from '../ownedRoute.js';
 import {
   attachmentUrlHandler,
   deleteAttachmentHandler,
@@ -7,14 +7,14 @@ import {
   listAttachmentsHandler,
   signedFileHandler,
   uploadAttachmentHandler,
-} from './attachments.ts';
+} from './attachments.js';
 import {
   createIncidentHandler,
   deleteIncidentHandler,
   getIncidentHandler,
   listIncidentsHandler,
   updateIncidentHandler,
-} from './incidents.ts';
+} from './incidents.js';
 
 /** Incident_Record and attachment routes, mounted at /api/incidents. */
 export function incidentsRouter(): Router {

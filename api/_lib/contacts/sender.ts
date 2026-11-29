@@ -1,5 +1,5 @@
-import { getEmailProvider } from '../providers/email.ts';
-import { getNotificationProvider } from '../providers/notification.ts';
+import { getEmailProvider } from '../providers/email.js';
+import { getNotificationProvider } from '../providers/notification.js';
 
 export type VerificationChannel = 'sms' | 'email';
 

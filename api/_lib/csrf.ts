@@ -1,5 +1,5 @@
 import { timingSafeEqual } from 'node:crypto';
-import { randomToken, sha256Hex } from './crypto.ts';
+import { randomToken, sha256Hex } from './crypto.js';
 
 export const CSRF_COOKIE = 'sg_csrf';
 export const CSRF_HEADER = 'x-csrf-token';

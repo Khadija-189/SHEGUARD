@@ -1,18 +1,18 @@
 import type { Request, Response } from 'express';
 import { and, asc, desc, eq } from 'drizzle-orm';
-import { cycleRecords } from '../../../db/schema.ts';
+import { cycleRecords } from '../../../db/schema.js';
 import {
   consultationSuggestion,
   estimateNextPeriod,
   validateCycleDates,
   type CycleEntry,
-} from '../../../src/shared/cycle.ts';
-import { writeAuditLog } from '../audit.ts';
-import { DecryptionError, EncryptionNotConfiguredError, decryptField, encryptField } from '../crypto.ts';
-import type { Db } from '../db.ts';
-import { authorize, idParam, invalid, notFound } from '../ownedRoute.ts';
-import { fieldAad } from '../users/fieldAad.ts';
-import { cycleCreateSchema, cycleUpdateSchema, parseBody } from '../validation/index.ts';
+} from '../../../src/shared/cycle.js';
+import { writeAuditLog } from '../audit.js';
+import { DecryptionError, EncryptionNotConfiguredError, decryptField, encryptField } from '../crypto.js';
+import type { Db } from '../db.js';
+import { authorize, idParam, invalid, notFound } from '../ownedRoute.js';
+import { fieldAad } from '../users/fieldAad.js';
+import { cycleCreateSchema, cycleUpdateSchema, parseBody } from '../validation/index.js';
 
 type CycleRow = typeof cycleRecords.$inferSelect;
 

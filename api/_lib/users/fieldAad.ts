@@ -1,4 +1,4 @@
-import { decryptField } from '../crypto.ts';
+import { decryptField } from '../crypto.js';
 
 /**
  * AES-GCM additional authenticated data per encrypted column: `<table>.<column>:<userId>`.

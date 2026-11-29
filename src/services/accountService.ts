@@ -1,6 +1,6 @@
 import { apiRequest, type ApiResult } from './authService';
 
-import { CONSENT_PURPOSES, type ConsentPurpose } from '../shared/consentPurposes.ts';
+import { CONSENT_PURPOSES, type ConsentPurpose } from '../shared/consentPurposes.js';
 export { CONSENT_PURPOSES, type ConsentPurpose };
 export type ConsentState = 'granted' | 'revoked' | 'not_set';
 

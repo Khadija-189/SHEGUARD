@@ -1,5 +1,5 @@
-import { auditLogs } from '../../db/schema.ts';
-import { getApiDb, type Db } from './db.ts';
+import { auditLogs } from '../../db/schema.js';
+import { getApiDb, type Db } from './db.js';
 
 /**
  * Allowlist of metadata keys that may be persisted. Anything else (emails, phones, passwords, tokens,

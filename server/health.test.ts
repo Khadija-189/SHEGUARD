@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import request from 'supertest';
 import express from 'express';
-import { healthRouter } from './routes/health.ts';
+import { healthRouter } from './routes/health.js';
 
 const KEYS = ['DATABASE_URL','VISION_API_KEY','TWILIO_ACCOUNT_SID','TWILIO_AUTH_TOKEN','TWILIO_FROM_NUMBER','RESEND_API_KEY','EMAIL_FROM','BLOB_READ_WRITE_TOKEN','ROUTING_BASE_URL'];
 const saved = Object.fromEntries(KEYS.map((k) => [k, process.env[k]]));

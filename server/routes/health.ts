@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import type { LlmClient } from '../llmClient.ts';
+import type { LlmClient } from '../llmClient.js';
 
 export type ServiceState = 'configured' | 'not_configured';
 

@@ -1,13 +1,13 @@
 import type { Request, Response } from 'express';
 import { and, eq, inArray, sql } from 'drizzle-orm';
-import { attachments, incidents } from '../../../db/schema.ts';
-import { writeAuditLog } from '../audit.ts';
-import { getApiDb, type Db } from '../db.ts';
-import { authorize, idParam, notFound } from '../ownedRoute.ts';
-import { rateLimit } from '../rateLimit.ts';
-import { createStorage, type BlobStorage } from '../providers/storage.ts';
-import { signAttachmentToken, signingKey, verifyAttachmentToken, ATTACHMENT_URL_TTL_SECONDS } from './attachmentToken.ts';
-import { detectImageType, IMAGE_EXT, stripImageMetadata } from './imageMeta.ts';
+import { attachments, incidents } from '../../../db/schema.js';
+import { writeAuditLog } from '../audit.js';
+import { getApiDb, type Db } from '../db.js';
+import { authorize, idParam, notFound } from '../ownedRoute.js';
+import { rateLimit } from '../rateLimit.js';
+import { createStorage, type BlobStorage } from '../providers/storage.js';
+import { signAttachmentToken, signingKey, verifyAttachmentToken, ATTACHMENT_URL_TTL_SECONDS } from './attachmentToken.js';
+import { detectImageType, IMAGE_EXT, stripImageMetadata } from './imageMeta.js';
 
 export const MAX_ATTACHMENT_BYTES = 5 * 1024 * 1024;
 export const MAX_ATTACHMENTS_PER_INCIDENT = 10;

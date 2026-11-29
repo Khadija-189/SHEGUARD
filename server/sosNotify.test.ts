@@ -2,16 +2,16 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import request from 'supertest';
 import { eq } from 'drizzle-orm';
-import { emergencyEvents, notificationDeliveries, trustedContacts, users } from '../db/schema.ts';
-import { getApiDb } from '../api/_lib/db.ts';
+import { emergencyEvents, notificationDeliveries, trustedContacts, users } from '../db/schema.js';
+import { getApiDb } from '../api/_lib/db.js';
 import {
   NullNotificationProvider,
   TwilioProvider,
   setNotificationProvider,
   type NotificationMessage,
   type NotificationProvider,
-} from '../api/_lib/providers/notification.ts';
-import { createApp } from './index.ts';
+} from '../api/_lib/providers/notification.js';
+import { createApp } from './index.js';
 const ORIGIN = 'http://localhost:5173';
 const PASSWORD = 'correct horse battery';
 const originalEnv = { ...process.env };

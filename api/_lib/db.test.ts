@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it } from 'vitest';
-import { DatabaseNotConfiguredError, getApiDb, isDatabaseConfigured } from './db.ts';
+import { DatabaseNotConfiguredError, getApiDb, isDatabaseConfigured } from './db.js';
 
 const original = process.env.DATABASE_URL;
 afterEach(() => {

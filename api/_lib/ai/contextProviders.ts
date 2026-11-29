@@ -1,6 +1,6 @@
-import { getApprovedMemoryForPrompt } from '../memory/memory.ts';
-import { getCycleSummaryForPrompt } from '../cycle/summary.ts';
-import type { Db } from '../db.ts';
+import { getApprovedMemoryForPrompt } from '../memory/memory.js';
+import { getCycleSummaryForPrompt } from '../cycle/summary.js';
+import type { Db } from '../db.js';
 
 interface Input {
   user: { id: string };

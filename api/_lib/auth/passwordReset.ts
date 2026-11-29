@@ -1,14 +1,14 @@
 import type { Request, Response } from 'express';
 import { and, eq, gt, isNull } from 'drizzle-orm';
-import { emailVerificationTokens, passwordResetTokens, users } from '../../../db/schema.ts';
-import { writeAuditLog } from '../audit.ts';
-import { hashPassword } from '../crypto.ts';
-import { getApiDb } from '../db.ts';
-import { getEmailProvider } from '../providers/email.ts';
-import { hashToken, requireSession, revokeAllUserSessions } from '../session.ts';
-import { parseBody, passwordResetConfirmSchema, passwordResetRequestSchema, verifyEmailSchema } from '../validation/index.ts';
-import { guardStateChanging } from './guard.ts';
-import { deliverLink, issueToken } from './tokens.ts';
+import { emailVerificationTokens, passwordResetTokens, users } from '../../../db/schema.js';
+import { writeAuditLog } from '../audit.js';
+import { hashPassword } from '../crypto.js';
+import { getApiDb } from '../db.js';
+import { getEmailProvider } from '../providers/email.js';
+import { hashToken, requireSession, revokeAllUserSessions } from '../session.js';
+import { parseBody, passwordResetConfirmSchema, passwordResetRequestSchema, verifyEmailSchema } from '../validation/index.js';
+import { guardStateChanging } from './guard.js';
+import { deliverLink, issueToken } from './tokens.js';
 const GENERIC_MESSAGE = 'If an account exists for this email and email delivery is available, a reset link will arrive shortly.';
 /** POST /api/auth/request-reset. Same 200 response for every valid request, whatever the account state. */
 export async function requestResetHandler(req: Request, res: Response): Promise<void> {

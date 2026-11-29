@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { isoDateTime, textField, SHORT_TEXT_MAX, TEXT_MAX } from './common';
+import { isoDateTime, textField, SHORT_TEXT_MAX, TEXT_MAX } from './common.js';
 
 export const INCIDENT_CATEGORIES = [
   'harassment',

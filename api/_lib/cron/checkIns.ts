@@ -1,9 +1,9 @@
 import type { Request, Response } from 'express';
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { and, eq, inArray, sql } from 'drizzle-orm';
-import { checkIns, cronRuns, journeyContacts, journeys, notificationDeliveries, trustedContacts } from '../../../db/schema.ts';
-import { getApiDb, type Db } from '../db.ts';
-import { getNotificationProvider, type NotificationProvider } from '../providers/notification.ts';
+import { checkIns, cronRuns, journeyContacts, journeys, notificationDeliveries, trustedContacts } from '../../../db/schema.js';
+import { getApiDb, type Db } from '../db.js';
+import { getNotificationProvider, type NotificationProvider } from '../providers/notification.js';
 
 export const CHECK_IN_JOB = 'check-ins';
 

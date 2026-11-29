@@ -1,13 +1,13 @@
 import type { Request, Response } from 'express';
 import { randomUUID } from 'node:crypto';
 import { and, desc, eq, inArray } from 'drizzle-orm';
-import { emergencyEvents, notificationDeliveries, trustedContacts } from '../../../db/schema.ts';
-import { writeAuditLog } from '../audit.ts';
-import { decryptField, encryptField } from '../crypto.ts';
-import type { Db } from '../db.ts';
-import { authorize, idParam, invalid, notFound, resolveOwnContactIds } from '../ownedRoute.ts';
-import { getNotificationProvider } from '../providers/notification.ts';
-import { parseBody, sosCreateSchema, sosUpdateSchema } from '../validation/index.ts';
+import { emergencyEvents, notificationDeliveries, trustedContacts } from '../../../db/schema.js';
+import { writeAuditLog } from '../audit.js';
+import { decryptField, encryptField } from '../crypto.js';
+import type { Db } from '../db.js';
+import { authorize, idParam, invalid, notFound, resolveOwnContactIds } from '../ownedRoute.js';
+import { getNotificationProvider } from '../providers/notification.js';
+import { parseBody, sosCreateSchema, sosUpdateSchema } from '../validation/index.js';
 
 type EventRow = typeof emergencyEvents.$inferSelect;
 type DeliveryRow = typeof notificationDeliveries.$inferSelect;

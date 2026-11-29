@@ -1,12 +1,12 @@
 import { Router } from 'express';
-import { requireDatabase } from '../ownedRoute.ts';
-import { analyticsHandler } from './analytics.ts';
-import { deleteFlagHandler, listFlagsHandler, putFlagHandler } from './flags.ts';
-import { adminHealthHandler, type BaseHealth } from './health.ts';
-import { assignPlanHandler, getAssignmentHandler, listPlansHandler, updatePlanHandler } from './plans.ts';
-import { adminResourcesHandler } from './resources.ts';
-import { listTicketsHandler, updateTicketHandler } from './tickets.ts';
-import { changeRoleHandler, listUsersHandler, reactivateHandler, suspendHandler } from './users.ts';
+import { requireDatabase } from '../ownedRoute.js';
+import { analyticsHandler } from './analytics.js';
+import { deleteFlagHandler, listFlagsHandler, putFlagHandler } from './flags.js';
+import { adminHealthHandler, type BaseHealth } from './health.js';
+import { assignPlanHandler, getAssignmentHandler, listPlansHandler, updatePlanHandler } from './plans.js';
+import { adminResourcesHandler } from './resources.js';
+import { listTicketsHandler, updateTicketHandler } from './tickets.js';
+import { changeRoleHandler, listUsersHandler, reactivateHandler, suspendHandler } from './users.js';
 
 export interface AdminRouterOptions {
   /** Returns the same body as GET /api/health (injected so api/ does not import from server/). */

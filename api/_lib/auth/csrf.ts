@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
-import { issueCsrfToken } from '../csrf.ts';
-import { isProduction } from '../session.ts';
-import { appendCookie } from './guard.ts';
+import { issueCsrfToken } from '../csrf.js';
+import { isProduction } from '../session.js';
+import { appendCookie } from './guard.js';
 
 /** GET /api/auth/csrf: issues the double-submit CSRF cookie and returns the token for the header. */
 export function csrfHandler(_req: Request, res: Response): void {

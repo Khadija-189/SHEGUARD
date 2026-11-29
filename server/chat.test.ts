@@ -2,10 +2,10 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
 import { eq } from 'drizzle-orm';
-import { plans, subscriptions, users } from '../db/schema.ts';
-import { getApiDb } from '../api/_lib/db.ts';
-import { createLlmClient } from './llmClient.ts';
-import { createApp } from './index.ts';
+import { plans, subscriptions, users } from '../db/schema.js';
+import { getApiDb } from '../api/_lib/db.js';
+import { createLlmClient } from './llmClient.js';
+import { createApp } from './index.js';
 
 const ORIGIN = 'http://localhost:5173';
 const KEY = 'sk-route-secret';

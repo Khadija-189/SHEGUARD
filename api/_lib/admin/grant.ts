@@ -1,8 +1,8 @@
 import { eq } from 'drizzle-orm';
-import { users } from '../../../db/schema.ts';
-import { writeAuditLog } from '../audit.ts';
-import { revokeAllUserSessions } from '../session.ts';
-import type { Db } from '../db.ts';
+import { users } from '../../../db/schema.js';
+import { writeAuditLog } from '../audit.js';
+import { revokeAllUserSessions } from '../session.js';
+import type { Db } from '../db.js';
 
 export type GrantResult = 'granted' | 'already_admin' | 'not_found' | 'invalid_email';
 

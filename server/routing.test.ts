@@ -2,8 +2,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import request from 'supertest';
 import express from 'express';
-import { NullRoutingProvider, OsrmProvider, createRoutingProvider } from '../api/_lib/providers/routing.ts';
-import { resetRoutingRateLimit, routingRouter, validateRouteBody } from '../api/_lib/routing/index.ts';
+import { NullRoutingProvider, OsrmProvider, createRoutingProvider } from '../api/_lib/providers/routing.js';
+import { resetRoutingRateLimit, routingRouter, validateRouteBody } from '../api/_lib/routing/index.js';
 
 const req = { from: { lat: 51.5, lng: -0.12 }, to: { lat: 51.6, lng: -0.1 }, profile: 'foot' as const };
 const stub = (res: unknown) => vi.fn(async () => res) as unknown as typeof fetch;

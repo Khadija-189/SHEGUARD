@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { requireDatabase } from '../ownedRoute.ts';
+import { requireDatabase } from '../ownedRoute.js';
 import {
   createCycleHandler,
   deleteAllCycleHandler,
@@ -8,9 +8,9 @@ import {
   getCycleHandler,
   listCycleHandler,
   updateCycleHandler,
-} from './records.ts';
+} from './records.js';
 
-export { getCycleSummaryForPrompt, isCycleSharingGranted } from './summary.ts';
+export { getCycleSummaryForPrompt, isCycleSharingGranted } from './summary.js';
 
 /** Cycle tracker routes, mounted at /api/cycle. */
 export function cycleRouter(): Router {

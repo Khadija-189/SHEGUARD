@@ -1,12 +1,12 @@
 import type { Request, Response } from 'express';
 import { and, count, desc, eq, isNull, sql } from 'drizzle-orm';
 import { z } from 'zod';
-import { users } from '../../../db/schema.ts';
-import { writeAuditLog } from '../audit.ts';
-import { revokeAllUserSessions } from '../session.ts';
-import { parseBody, uuid } from '../validation/index.ts';
-import { adminRead, adminWrite, invalidRequest } from './gate.ts';
-import type { Db } from '../db.ts';
+import { users } from '../../../db/schema.js';
+import { writeAuditLog } from '../audit.js';
+import { revokeAllUserSessions } from '../session.js';
+import { parseBody, uuid } from '../validation/index.js';
+import { adminRead, adminWrite, invalidRequest } from './gate.js';
+import type { Db } from '../db.js';
 
 const ROLES = ['admin', 'support', 'user'] as const;
 

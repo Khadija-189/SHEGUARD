@@ -1,11 +1,11 @@
 import { Router, type NextFunction, type Request, type Response } from 'express';
-import { isDatabaseConfigured } from '../db.ts';
-import { csrfHandler } from './csrf.ts';
-import { loginHandler } from './login.ts';
-import { logoutHandler } from './logout.ts';
-import { meHandler } from './me.ts';
-import { requestResetHandler, requestVerificationHandler, resetHandler, verifyEmailHandler } from './passwordReset.ts';
-import { signupHandler } from './signup.ts';
+import { isDatabaseConfigured } from '../db.js';
+import { csrfHandler } from './csrf.js';
+import { loginHandler } from './login.js';
+import { logoutHandler } from './logout.js';
+import { meHandler } from './me.js';
+import { requestResetHandler, requestVerificationHandler, resetHandler, verifyEmailHandler } from './passwordReset.js';
+import { signupHandler } from './signup.js';
 
 /**
  * Auth routes, mounted at /api/auth by the shared Express app. The same app runs under

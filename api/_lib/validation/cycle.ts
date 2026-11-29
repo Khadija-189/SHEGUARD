@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { CYCLE_FLOWS, CYCLE_NOTES_MAX, CYCLE_SYMPTOMS, MAX_SYMPTOMS } from '../../../src/shared/cycle';
-import { isoDate } from './common';
+import { CYCLE_FLOWS, CYCLE_NOTES_MAX, CYCLE_SYMPTOMS, MAX_SYMPTOMS } from '../../../src/shared/cycle.js';
+import { isoDate } from './common.js';
 
 const symptoms = z
   .array(z.enum(CYCLE_SYMPTOMS, 'invalid_value'), 'invalid_type')

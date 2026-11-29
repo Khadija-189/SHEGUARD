@@ -1,11 +1,11 @@
 import { Router, type Request, type Response } from 'express';
 import { and, desc, eq } from 'drizzle-orm';
 import { z } from 'zod';
-import { consentRecords, usageEvents } from '../../../db/schema.ts';
-import { ANALYTICS_EVENT_NAMES, ANALYTICS_ROUTES } from '../../../src/shared/analyticsEvents.ts';
-import { guardStateChanging } from '../auth/guard.ts';
-import { getApiDb, isDatabaseConfigured } from '../db.ts';
-import { requireSession } from '../session.ts';
+import { consentRecords, usageEvents } from '../../../db/schema.js';
+import { ANALYTICS_EVENT_NAMES, ANALYTICS_ROUTES } from '../../../src/shared/analyticsEvents.js';
+import { guardStateChanging } from '../auth/guard.js';
+import { getApiDb, isDatabaseConfigured } from '../db.js';
+import { requireSession } from '../session.js';
 
 export const MAX_BATCH = 20;
 

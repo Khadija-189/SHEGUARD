@@ -5,8 +5,8 @@ import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
 import { sql } from 'drizzle-orm';
-import { getApiDb } from '../api/_lib/db.ts';
-import { MAX_VISION_BYTES } from '../api/_lib/vision/analyze.ts';
+import { getApiDb } from '../api/_lib/db.js';
+import { MAX_VISION_BYTES } from '../api/_lib/vision/analyze.js';
 import {
   NullVisionProvider,
   OpenAiCompatibleVisionProvider,
@@ -14,8 +14,8 @@ import {
   type VisionProvider,
   type VisionRequest,
   type VisionResult,
-} from '../api/_lib/providers/vision.ts';
-import { createApp } from './index.ts';
+} from '../api/_lib/providers/vision.js';
+import { createApp } from './index.js';
 
 const ORIGIN = 'http://localhost:5173';
 const PASSWORD = 'correct horse battery';

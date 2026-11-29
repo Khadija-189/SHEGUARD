@@ -8,7 +8,7 @@ import {
   daysBetween,
   estimateNextPeriod,
   validateCycleDates,
-} from './cycle';
+} from './cycle.js';
 
 const TODAY = '2025-06-15';
 const dayOffset = fc.integer({ min: -400, max: 400 });

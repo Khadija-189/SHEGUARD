@@ -1,12 +1,12 @@
 import type { Request, Response } from 'express';
 import { desc, eq } from 'drizzle-orm';
-import { consentRecords } from '../../../db/schema.ts';
-import { writeAuditLog } from '../audit.ts';
-import { getApiDb } from '../db.ts';
-import { guardStateChanging } from '../auth/guard.ts';
-import { onConsentRevoked } from '../memory/memory.ts';
-import { requireSession } from '../session.ts';
-import { CONSENT_PURPOSES, consentChangeSchema, parseBody } from '../validation/index.ts';
+import { consentRecords } from '../../../db/schema.js';
+import { writeAuditLog } from '../audit.js';
+import { getApiDb } from '../db.js';
+import { guardStateChanging } from '../auth/guard.js';
+import { onConsentRevoked } from '../memory/memory.js';
+import { requireSession } from '../session.js';
+import { CONSENT_PURPOSES, consentChangeSchema, parseBody } from '../validation/index.js';
 
 interface ConsentView {
   purpose: (typeof CONSENT_PURPOSES)[number];

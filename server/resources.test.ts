@@ -2,11 +2,11 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
 import { eq } from 'drizzle-orm';
-import { auditLogs, resources, users } from '../db/schema.ts';
-import { getApiDb } from '../api/_lib/db.ts';
-import { seedResources } from '../api/_lib/resources/seed.ts';
-import { PAKISTAN_SERVICES } from '../src/data/pakistanServices.ts';
-import { createApp } from './index.ts';
+import { auditLogs, resources, users } from '../db/schema.js';
+import { getApiDb } from '../api/_lib/db.js';
+import { seedResources } from '../api/_lib/resources/seed.js';
+import { PAKISTAN_SERVICES } from '../src/data/pakistanServices.js';
+import { createApp } from './index.js';
 
 const ORIGIN = 'http://localhost:5173';
 const PASSWORD = 'correct horse battery';

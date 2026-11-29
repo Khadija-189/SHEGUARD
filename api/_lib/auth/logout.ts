@@ -1,9 +1,9 @@
 import type { Request, Response } from 'express';
-import { writeAuditLog } from '../audit.ts';
-import { CSRF_COOKIE } from '../csrf.ts';
-import { getApiDb } from '../db.ts';
-import { isProduction, requireSession, revokeSession } from '../session.ts';
-import { appendCookie, guardStateChanging } from './guard.ts';
+import { writeAuditLog } from '../audit.js';
+import { CSRF_COOKIE } from '../csrf.js';
+import { getApiDb } from '../db.js';
+import { isProduction, requireSession, revokeSession } from '../session.js';
+import { appendCookie, guardStateChanging } from './guard.js';
 
 /** POST /api/auth/logout. Revokes the current session and clears both cookies. Idempotent. */
 export async function logoutHandler(req: Request, res: Response): Promise<void> {

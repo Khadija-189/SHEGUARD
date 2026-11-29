@@ -1,13 +1,13 @@
 import type { Request, Response } from 'express';
 import { eq } from 'drizzle-orm';
-import { users } from '../../../db/schema.ts';
-import { writeAuditLog } from '../audit.ts';
-import { hashPassword, verifyPassword } from '../crypto.ts';
-import { issueCsrfToken } from '../csrf.ts';
-import { getApiDb } from '../db.ts';
-import { createSession, isProduction } from '../session.ts';
-import { loginSchema, parseBody } from '../validation/index.ts';
-import { appendCookie, guardStateChanging } from './guard.ts';
+import { users } from '../../../db/schema.js';
+import { writeAuditLog } from '../audit.js';
+import { hashPassword, verifyPassword } from '../crypto.js';
+import { issueCsrfToken } from '../csrf.js';
+import { getApiDb } from '../db.js';
+import { createSession, isProduction } from '../session.js';
+import { loginSchema, parseBody } from '../validation/index.js';
+import { appendCookie, guardStateChanging } from './guard.js';
 
 let dummyHash: Promise<string> | undefined;
 /** Verified against when the user does not exist so both failure paths cost one Argon2 verify. */

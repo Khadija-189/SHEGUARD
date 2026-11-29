@@ -2,11 +2,11 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
 import { eq } from 'drizzle-orm';
-import { aiMemory, auditLogs, consentRecords, sessions, trustedContacts, users } from '../db/schema.ts';
-import { getApiDb } from '../api/_lib/db.ts';
-import { CONSENT_PURPOSES } from '../api/_lib/validation/index.ts';
-import { encryptField } from '../api/_lib/crypto.ts';
-import { createApp } from './index.ts';
+import { aiMemory, auditLogs, consentRecords, sessions, trustedContacts, users } from '../db/schema.js';
+import { getApiDb } from '../api/_lib/db.js';
+import { CONSENT_PURPOSES } from '../api/_lib/validation/index.js';
+import { encryptField } from '../api/_lib/crypto.js';
+import { createApp } from './index.js';
 
 const ORIGIN = 'http://localhost:5173';
 const PASSWORD = 'correct horse battery';

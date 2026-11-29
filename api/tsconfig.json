@@ -5,7 +5,6 @@
     "lib": ["ES2023"],
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "isolatedModules": true,
     "moduleDetection": "force",

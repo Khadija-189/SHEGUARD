@@ -1,8 +1,8 @@
 import { and, desc, eq } from 'drizzle-orm';
-import { consentRecords } from '../../../db/schema.ts';
-import { estimateNextPeriod } from '../../../src/shared/cycle.ts';
-import type { Db } from '../db.ts';
-import { loadStartDates } from './records.ts';
+import { consentRecords } from '../../../db/schema.js';
+import { estimateNextPeriod } from '../../../src/shared/cycle.js';
+import type { Db } from '../db.js';
+import { loadStartDates } from './records.js';
 
 export const CYCLE_SHARING_PURPOSE = 'cycle_sharing_with_ai';
 

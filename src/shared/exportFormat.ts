@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CONSENT_PURPOSES } from './consentPurposes.ts';
+import { CONSENT_PURPOSES } from './consentPurposes.js';
 
 /**
  * SHEGUARD data export file, format `sheguard-export`, version 1.

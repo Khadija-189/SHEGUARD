@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { requireDatabase } from '../ownedRoute.ts';
-import { createSosHandler, notifySosHandler, getSosHandler, listSosHandler, updateSosHandler } from './events.ts';
+import { requireDatabase } from '../ownedRoute.js';
+import { createSosHandler, notifySosHandler, getSosHandler, listSosHandler, updateSosHandler } from './events.js';
 
 /** Emergency_Event routes, mounted at /api/sos. */
 export function sosRouter(): Router {

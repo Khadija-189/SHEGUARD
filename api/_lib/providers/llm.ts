@@ -5,7 +5,7 @@
  * Failures surface as `LlmError` with a stable code and no provider body, headers or key.
  * Message content, provider bodies and credentials are never logged.
  */
-import { withSafetyRules, type ChatMessage } from '../../../server/safetyRules.ts';
+import { withSafetyRules, type ChatMessage } from '../../../server/safetyRules.js';
 
 export const LLM_TIMEOUT_MS = 30_000;
 /** Backoff before the single retry; capped so the retry always fits inside the overall timeout. */

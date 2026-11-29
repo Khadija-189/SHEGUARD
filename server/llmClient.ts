@@ -1,13 +1,13 @@
-import type { ChatMessage } from './safetyRules.ts';
+import type { ChatMessage } from './safetyRules.js';
 import {
   configFromEnv,
   createLlmProvider,
   type CompleteOptions,
   type LlmConfig,
-} from '../api/_lib/providers/llm.ts';
+} from '../api/_lib/providers/llm.js';
 
 /** The implementation lives in api/_lib/providers/llm.ts; this module keeps the server-side API stable. */
-export { configFromEnv, LLM_TIMEOUT_MS, LlmError, type CompleteOptions, type LlmConfig } from '../api/_lib/providers/llm.ts';
+export { configFromEnv, LLM_TIMEOUT_MS, LlmError, type CompleteOptions, type LlmConfig } from '../api/_lib/providers/llm.js';
 
 export interface LlmClient {
   isConfigured(): boolean;

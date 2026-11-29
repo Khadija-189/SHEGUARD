@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { existsSync } from 'node:fs';
-import { getApiDb } from '../api/_lib/db.ts';
-import { grantAdmin } from '../api/_lib/admin/grant.ts';
+import { getApiDb } from '../api/_lib/db.js';
+import { grantAdmin } from '../api/_lib/admin/grant.js';
 
 const envFile = fileURLToPath(new URL('../server/.env', import.meta.url));
 if (existsSync(envFile) && !process.env.DATABASE_URL) process.loadEnvFile(envFile);

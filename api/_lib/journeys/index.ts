@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { requireDatabase } from '../ownedRoute.ts';
-import { listCheckInsHandler, createCheckInHandler } from './checkins.ts';
+import { requireDatabase } from '../ownedRoute.js';
+import { listCheckInsHandler, createCheckInHandler } from './checkins.js';
 import {
   arriveJourneyHandler,
   createJourneyHandler,
@@ -8,7 +8,7 @@ import {
   getJourneyHandler,
   listJourneysHandler,
   updateJourneyHandler,
-} from './journeys.ts';
+} from './journeys.js';
 
 /** Journey routes, mounted at /api/journeys. */
 export function journeysRouter(): Router {

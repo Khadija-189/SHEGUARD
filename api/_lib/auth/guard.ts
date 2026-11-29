@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
-import { checkCsrf } from '../csrf.ts';
-import { rateLimit, type RateLimitRoute } from '../rateLimit.ts';
+import { checkCsrf } from '../csrf.js';
+import { rateLimit, type RateLimitRoute } from '../rateLimit.js';
 
 /**
  * Shared pre-checks for state-changing auth routes: CSRF first (cheap, no DB), then rate limit.

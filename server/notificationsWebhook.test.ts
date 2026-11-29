@@ -3,10 +3,10 @@ import { createHmac } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
 import { eq } from 'drizzle-orm';
-import { emergencyEvents, notificationDeliveries, trustedContacts, users } from '../db/schema.ts';
-import { getApiDb } from '../api/_lib/db.ts';
-import { TwilioProvider } from '../api/_lib/providers/notification.ts';
-import { createApp } from './index.ts';
+import { emergencyEvents, notificationDeliveries, trustedContacts, users } from '../db/schema.js';
+import { getApiDb } from '../api/_lib/db.js';
+import { TwilioProvider } from '../api/_lib/providers/notification.js';
+import { createApp } from './index.js';
 
 const PATH = '/api/notifications/webhooks/twilio';
 const TOKEN = '12345';
@@ -67,7 +67,7 @@ afterAll(() => {
 
 describe('Twilio signature algorithm', () => {
   it('matches an independently computed signature (Twilio algorithm)', async () => {
-    const { computeTwilioSignature } = await import('../api/_lib/notifications/twilioWebhook.ts');
+    const { computeTwilioSignature } = await import('../api/_lib/notifications/twilioWebhook.js');
     const params = { CallSid: 'CA1234567890ABCDE', Caller: '+12349013030', Digits: '1234', From: '+12349013030', To: '+18005551212' };
     const expected = sign(URL_, params);
     expect(computeTwilioSignature(TOKEN, URL_, params)).toBe(expected);

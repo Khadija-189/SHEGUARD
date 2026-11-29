@@ -1,4 +1,4 @@
-import { createApp } from '../server/index.ts';
+import { createApp } from '../server/index.js';
 
 /**
  * Single Vercel serverless function (stays within the Hobby plan's 12-function limit). It runs the

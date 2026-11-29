@@ -1,9 +1,9 @@
 // @vitest-environment node
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
-import { cronRuns } from '../db/schema.ts';
-import { getApiDb } from '../api/_lib/db.ts';
-import { createApp } from './index.ts';
+import { cronRuns } from '../db/schema.js';
+import { getApiDb } from '../api/_lib/db.js';
+import { createApp } from './index.js';
 
 const originalEnv = { ...process.env };
 let app: ReturnType<typeof createApp>;

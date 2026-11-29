@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
-import { getApiDb } from '../db.ts';
-import { getAiUsageToday, getPlanLimits, nextUtcReset } from '../plans/usage.ts';
-import { requireSession } from '../session.ts';
+import { getApiDb } from '../db.js';
+import { getAiUsageToday, getPlanLimits, nextUtcReset } from '../plans/usage.js';
+import { requireSession } from '../session.js';
 
 /** GET /api/users/plan: the signed-in user's plan, limits and today's Girl AI usage. Billing is not implemented. */
 export async function getPlanHandler(req: Request, res: Response): Promise<void> {

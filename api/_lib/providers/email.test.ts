@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEmailProvider, NullEmailProvider, ResendEmailProvider } from './email.ts';
+import { createEmailProvider, NullEmailProvider, ResendEmailProvider } from './email.js';
 const msg = { to: 'a@b.co', subject: 's', text: 't', html: '<p>t</p>' };
 describe('email providers', () => {
   it('null provider never claims to send', async () => {

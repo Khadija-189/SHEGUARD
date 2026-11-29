@@ -2,11 +2,11 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
 import { eq } from 'drizzle-orm';
-import { contactVerificationCodes, trustedContacts, users } from '../db/schema.ts';
-import { getApiDb } from '../api/_lib/db.ts';
-import { setVerificationSender } from '../api/_lib/contacts/sender.ts';
-import { RESEND_COOLDOWN_MS, MAX_CODE_ATTEMPTS } from '../api/_lib/contacts/handlers.ts';
-import { createApp } from './index.ts';
+import { contactVerificationCodes, trustedContacts, users } from '../db/schema.js';
+import { getApiDb } from '../api/_lib/db.js';
+import { setVerificationSender } from '../api/_lib/contacts/sender.js';
+import { RESEND_COOLDOWN_MS, MAX_CODE_ATTEMPTS } from '../api/_lib/contacts/handlers.js';
+import { createApp } from './index.js';
 
 const ORIGIN = 'http://localhost:5173';
 const PASSWORD = 'correct horse battery';

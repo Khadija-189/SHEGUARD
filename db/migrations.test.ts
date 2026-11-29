@@ -4,8 +4,8 @@ import { citext } from '@electric-sql/pglite/contrib/citext';
 import { getTableConfig, type PgTable } from 'drizzle-orm/pg-core';
 import { is, Table } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { applyMigrations, pgliteExecutor } from './migrate.ts';
-import * as schema from './schema.ts';
+import { applyMigrations, pgliteExecutor } from './migrate.js';
+import * as schema from './schema.js';
 
 const tables = Object.values(schema).filter((v) => is(v, Table)) as PgTable[];
 let db: PGlite;

@@ -1,6 +1,6 @@
 import { Router, type Request, type Response } from 'express';
-import { createRoutingProvider, type RoutingProfile, type RoutingProvider } from '../providers/routing.ts';
-import { getClientIp } from '../rateLimit.ts';
+import { createRoutingProvider, type RoutingProfile, type RoutingProvider } from '../providers/routing.js';
+import { getClientIp } from '../rateLimit.js';
 
 const LIMIT = 30;
 const WINDOW_MS = 60_000;

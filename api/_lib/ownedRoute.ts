@@ -1,11 +1,11 @@
 import type { NextFunction, Request, Response } from 'express';
 import { and, eq, inArray } from 'drizzle-orm';
-import { trustedContacts } from '../../db/schema.ts';
-import { isDatabaseConfigured, getApiDb, type Db } from './db.ts';
-import { guardStateChanging } from './auth/guard.ts';
-import { rateLimit, type RateLimitRoute } from './rateLimit.ts';
-import { requireSession, type SessionUser } from './session.ts';
-import { uuid } from './validation/index.ts';
+import { trustedContacts } from '../../db/schema.js';
+import { isDatabaseConfigured, getApiDb, type Db } from './db.js';
+import { guardStateChanging } from './auth/guard.js';
+import { rateLimit, type RateLimitRoute } from './rateLimit.js';
+import { requireSession, type SessionUser } from './session.js';
+import { uuid } from './validation/index.js';
 
 /** Router middleware: answers 503 database_not_configured when DATABASE_URL is unset. */
 export function requireDatabase(_req: Request, res: Response, next: NextFunction): void {

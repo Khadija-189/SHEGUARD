@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { latitude, longitude, textField, uuid, TEXT_MAX } from './common';
+import { latitude, longitude, textField, uuid, TEXT_MAX } from './common.js';
 
 export const SOS_MODES = ['real', 'test'] as const;
 /** Delivery_Status values a client may report when creating an event. Provider-reported states are never accepted. */

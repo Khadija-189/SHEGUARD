@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { isoDateTime, nameField, textField, SHORT_TEXT_MAX } from './common';
+import { isoDateTime, nameField, textField, SHORT_TEXT_MAX } from './common.js';
 
 export const resourceCreateSchema = z
   .object({

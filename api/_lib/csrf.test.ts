@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { checkCsrf, getAllowedOrigins, issueCsrfToken } from './csrf.ts';
+import { checkCsrf, getAllowedOrigins, issueCsrfToken } from './csrf.js';
 
 const allowedOrigins = ['https://app.example.com'];
 const good = (token: string) => ({

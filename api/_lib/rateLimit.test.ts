@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { sql } from 'drizzle-orm';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { getApiDb, type Db } from './db.ts';
-import { consume, getClientIp, rateLimit, rateLimitKey, RATE_LIMIT_PRESETS } from './rateLimit.ts';
+import { getApiDb, type Db } from './db.js';
+import { consume, getClientIp, rateLimit, rateLimitKey, RATE_LIMIT_PRESETS } from './rateLimit.js';
 
 let db: Db;
 beforeAll(async () => {

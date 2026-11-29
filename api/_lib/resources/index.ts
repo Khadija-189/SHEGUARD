@@ -1,16 +1,16 @@
 import { Router, type NextFunction, type Request, type Response } from 'express';
 import { and, asc, eq } from 'drizzle-orm';
-import { resources } from '../../../db/schema.ts';
-import { writeAuditLog } from '../audit.ts';
-import { getApiDb, isDatabaseConfigured } from '../db.ts';
-import { guardStateChanging } from '../auth/guard.ts';
-import { requireRole } from '../session.ts';
+import { resources } from '../../../db/schema.js';
+import { writeAuditLog } from '../audit.js';
+import { getApiDb, isDatabaseConfigured } from '../db.js';
+import { guardStateChanging } from '../auth/guard.js';
+import { requireRole } from '../session.js';
 import {
   parseBody,
   resourceCreateSchema,
   resourceVerifySchema,
   uuid,
-} from '../validation/index.ts';
+} from '../validation/index.js';
 import { z } from 'zod';
 
 type ResourceRow = typeof resources.$inferSelect;

@@ -1,11 +1,11 @@
 import type { Request, Response } from 'express';
 import { asc, eq } from 'drizzle-orm';
 import { z } from 'zod';
-import { plans, subscriptions, users } from '../../../db/schema.ts';
-import { writeAuditLog } from '../audit.ts';
-import type { Db } from '../db.ts';
-import { parseBody, uuid } from '../validation/index.ts';
-import { adminRead, adminWrite, invalidRequest } from './gate.ts';
+import { plans, subscriptions, users } from '../../../db/schema.js';
+import { writeAuditLog } from '../audit.js';
+import type { Db } from '../db.js';
+import { parseBody, uuid } from '../validation/index.js';
+import { adminRead, adminWrite, invalidRequest } from './gate.js';
 
 export const PLAN_NAMES = ['Free', 'Premium', 'Organization'] as const;
 type PlanName = (typeof PLAN_NAMES)[number];

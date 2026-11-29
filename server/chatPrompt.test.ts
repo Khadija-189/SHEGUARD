@@ -13,10 +13,10 @@ import {
   SAFETY_RULE_LIST,
   buildSystemPrompt,
   withSafetyRules,
-} from './safetyRules.ts';
-import { CONSENT_PURPOSES as SHARED } from '../src/shared/consentPurposes.ts';
-import { CONSENT_PURPOSES as API, consentChangeSchema } from '../api/_lib/validation/consent.ts';
-import { CONSENT_PURPOSES as EXPORT, parseExportFile } from '../src/shared/exportFormat.ts';
+} from './safetyRules.js';
+import { CONSENT_PURPOSES as SHARED } from '../src/shared/consentPurposes.js';
+import { CONSENT_PURPOSES as API, consentChangeSchema } from '../api/_lib/validation/consent.js';
+import { CONSENT_PURPOSES as EXPORT, parseExportFile } from '../src/shared/exportFormat.js';
 
 describe('system prompt', () => {
   it('has Safety_Rules, then persona, then language policy, then context, in that order', () => {

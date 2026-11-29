@@ -2,7 +2,7 @@ import { neon } from '@neondatabase/serverless';
 import { drizzle as drizzleNeon } from 'drizzle-orm/neon-http';
 import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres';
 import pg from 'pg';
-import * as schema from './schema.ts';
+import * as schema from './schema.js';
 
 export class DatabaseNotConfiguredError extends Error {
   constructor() {
@@ -59,7 +59,7 @@ export async function getDbAsync(url: string | undefined = process.env.DATABASE_
   const { PGlite } = await import('@electric-sql/pglite');
   const { citext } = await import('@electric-sql/pglite/contrib/citext');
   const { drizzle } = await import('drizzle-orm/pglite');
-  const { applyMigrations, pgliteExecutor } = await import('./migrate.ts');
+  const { applyMigrations, pgliteExecutor } = await import('./migrate.js');
   const dir = url.slice('pglite://'.length);
   const persistent = dir && dir !== 'memory' ? dir : undefined;
   // PGlite only creates the last path segment, so create parent directories (fresh checkouts have no .data/).

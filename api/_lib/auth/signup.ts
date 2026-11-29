@@ -1,12 +1,12 @@
 import type { Request, Response } from 'express';
-import { users } from '../../../db/schema.ts';
-import { writeAuditLog } from '../audit.ts';
-import { hashPassword } from '../crypto.ts';
-import { issueCsrfToken } from '../csrf.ts';
-import { getApiDb } from '../db.ts';
-import { createSession, isProduction } from '../session.ts';
-import { parseBody, signupSchema } from '../validation/index.ts';
-import { appendCookie, guardStateChanging } from './guard.ts';
+import { users } from '../../../db/schema.js';
+import { writeAuditLog } from '../audit.js';
+import { hashPassword } from '../crypto.js';
+import { issueCsrfToken } from '../csrf.js';
+import { getApiDb } from '../db.js';
+import { createSession, isProduction } from '../session.js';
+import { parseBody, signupSchema } from '../validation/index.js';
+import { appendCookie, guardStateChanging } from './guard.js';
 
 function isUniqueViolation(err: unknown): boolean {
   for (let e: unknown = err; e && typeof e === 'object'; e = (e as { cause?: unknown }).cause) {

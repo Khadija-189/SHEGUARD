@@ -2,10 +2,10 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
 import { eq } from 'drizzle-orm';
-import { auditLogs, emergencyEvents, sessions, supportTickets, users } from '../db/schema.ts';
-import { getApiDb } from '../api/_lib/db.ts';
-import { grantAdmin } from '../api/_lib/admin/grant.ts';
-import { createApp } from './index.ts';
+import { auditLogs, emergencyEvents, sessions, supportTickets, users } from '../db/schema.js';
+import { getApiDb } from '../api/_lib/db.js';
+import { grantAdmin } from '../api/_lib/admin/grant.js';
+import { createApp } from './index.js';
 
 const ORIGIN = 'http://localhost:5173';
 const PASSWORD = 'correct horse battery';

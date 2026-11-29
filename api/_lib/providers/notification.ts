@@ -1,4 +1,4 @@
-import { twilioWebhookUrl } from '../notifications/twilioWebhook.ts';
+import { twilioWebhookUrl } from '../notifications/twilioWebhook.js';
 /** Outcome of an SMS send attempt. Only `accepted` means the provider took the message; it is NOT proof of delivery. */
 export interface NotificationSendResult {
   status: 'accepted' | 'not_configured' | 'failed';

@@ -1,14 +1,14 @@
 import type { Request, Response } from 'express';
 import { eq } from 'drizzle-orm';
 import { z } from 'zod';
-import { users } from '../../../db/schema.ts';
-import { writeAuditLog } from '../audit.ts';
-import { verifyPassword } from '../crypto.ts';
-import { getApiDb } from '../db.ts';
-import { guardStateChanging } from '../auth/guard.ts';
-import { blobKeysForUser, deleteBlobs } from '../incidents/attachments.ts';
-import { requireSession, serializeSessionCookie } from '../session.ts';
-import { parseBody } from '../validation/index.ts';
+import { users } from '../../../db/schema.js';
+import { writeAuditLog } from '../audit.js';
+import { verifyPassword } from '../crypto.js';
+import { getApiDb } from '../db.js';
+import { guardStateChanging } from '../auth/guard.js';
+import { blobKeysForUser, deleteBlobs } from '../incidents/attachments.js';
+import { requireSession, serializeSessionCookie } from '../session.js';
+import { parseBody } from '../validation/index.js';
 
 const deleteSchema = z.object({ password: z.string('invalid_type').min(1, 'required').max(128, 'too_long') }).strict();
 

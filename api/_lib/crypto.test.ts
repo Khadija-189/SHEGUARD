@@ -11,7 +11,7 @@ import {
   randomToken,
   sha256Hex,
   verifyPassword,
-} from './crypto.ts';
+} from './crypto.js';
 
 const KEY_A = randomBytes(32).toString('base64');
 const KEY_B = randomBytes(32).toString('base64');

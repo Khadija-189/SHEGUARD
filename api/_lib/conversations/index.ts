@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { requireDatabase } from '../ownedRoute.ts';
+import { requireDatabase } from '../ownedRoute.js';
 import {
   createConversationHandler,
   deleteAllConversationsHandler,
@@ -8,7 +8,7 @@ import {
   listConversationsHandler,
   listMessagesHandler,
   renameConversationHandler,
-} from './conversations.ts';
+} from './conversations.js';
 
 /** Saved Girl AI conversations, mounted at /api/conversations. */
 export function conversationsRouter(): Router {

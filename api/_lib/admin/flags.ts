@@ -1,10 +1,10 @@
 import type { Request, Response } from 'express';
 import { asc, eq } from 'drizzle-orm';
 import { z } from 'zod';
-import { featureFlags } from '../../../db/schema.ts';
-import { writeAuditLog } from '../audit.ts';
-import { parseBody } from '../validation/index.ts';
-import { adminRead, adminWrite, invalidRequest } from './gate.ts';
+import { featureFlags } from '../../../db/schema.js';
+import { writeAuditLog } from '../audit.js';
+import { parseBody } from '../validation/index.js';
+import { adminRead, adminWrite, invalidRequest } from './gate.js';
 
 const keySchema = z.string().regex(/^[a-z0-9][a-z0-9_.-]{0,63}$/, 'invalid_format');
 const putBody = z

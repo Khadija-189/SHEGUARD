@@ -2,12 +2,12 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
 import { eq } from 'drizzle-orm';
-import { users } from '../db/schema.ts';
-import { getApiDb } from '../api/_lib/db.ts';
-import { CONSENT_PURPOSES } from '../src/shared/consentPurposes.ts';
-import { createLlmClient } from './llmClient.ts';
-import { CONTEXT_BEGIN, CONTEXT_END, SAFETY_RULES } from './safetyRules.ts';
-import { createApp } from './index.ts';
+import { users } from '../db/schema.js';
+import { getApiDb } from '../api/_lib/db.js';
+import { CONSENT_PURPOSES } from '../src/shared/consentPurposes.js';
+import { createLlmClient } from './llmClient.js';
+import { CONTEXT_BEGIN, CONTEXT_END, SAFETY_RULES } from './safetyRules.js';
+import { createApp } from './index.js';
 
 const ORIGIN = 'http://localhost:5173';
 const PASSWORD = 'correct horse battery';

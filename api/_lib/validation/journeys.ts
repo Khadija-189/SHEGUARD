@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { isoDateTime, textField, uuid, SHORT_TEXT_MAX } from './common';
+import { isoDateTime, textField, uuid, SHORT_TEXT_MAX } from './common.js';
 
 export const journeyCreateSchema = z
   .object({

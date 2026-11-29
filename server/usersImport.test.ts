@@ -16,12 +16,12 @@ import {
   messages,
   trustedContacts,
   users,
-} from '../db/schema.ts';
-import { getApiDb } from '../api/_lib/db.ts';
-import { encryptField } from '../api/_lib/crypto.ts';
-import { fieldAad } from '../api/_lib/users/fieldAad.ts';
-import { parseExportFile } from '../src/shared/exportFormat.ts';
-import { createApp } from './index.ts';
+} from '../db/schema.js';
+import { getApiDb } from '../api/_lib/db.js';
+import { encryptField } from '../api/_lib/crypto.js';
+import { fieldAad } from '../api/_lib/users/fieldAad.js';
+import { parseExportFile } from '../src/shared/exportFormat.js';
+import { createApp } from './index.js';
 
 const ORIGIN = 'http://localhost:5173';
 const PASSWORD = 'correct horse battery';

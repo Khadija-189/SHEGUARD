@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { requireDatabase } from '../ownedRoute.ts';
+import { requireDatabase } from '../ownedRoute.js';
 import {
   approveMemoryHandler,
   deleteAllMemoryHandler,
@@ -8,9 +8,9 @@ import {
   listMemoryHandler,
   proposeMemoryHandler,
   rejectMemoryHandler,
-} from './memory.ts';
+} from './memory.js';
 
-export { getApprovedMemoryForPrompt, onConsentRevoked } from './memory.ts';
+export { getApprovedMemoryForPrompt, onConsentRevoked } from './memory.js';
 
 /** AI memory routes, mounted at /api/memory. */
 export function memoryRouter(): Router {

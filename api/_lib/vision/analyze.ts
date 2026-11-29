@@ -1,10 +1,10 @@
 import type { Request, Response } from 'express';
 import { and, desc, eq } from 'drizzle-orm';
-import { consentRecords } from '../../../db/schema.ts';
-import type { Db } from '../db.ts';
-import { authorize } from '../ownedRoute.ts';
-import { detectImageType, IMAGE_EXT, stripImageMetadata } from '../incidents/imageMeta.ts';
-import { createVisionProvider, type VisionProvider } from '../providers/vision.ts';
+import { consentRecords } from '../../../db/schema.js';
+import type { Db } from '../db.js';
+import { authorize } from '../ownedRoute.js';
+import { detectImageType, IMAGE_EXT, stripImageMetadata } from '../incidents/imageMeta.js';
+import { createVisionProvider, type VisionProvider } from '../providers/vision.js';
 /** 4 MB: stays under Vercel's ~4.5 MB request body limit for serverless functions. */
 export const MAX_VISION_BYTES = 4 * 1024 * 1024;
 export const MAX_QUESTION_CHARS = 500;

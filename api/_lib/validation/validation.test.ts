@@ -13,7 +13,7 @@ import {
   consentChangeSchema,
   phoneField,
   passwordField,
-} from './index';
+} from './index.js';
 
 const digits = (min: number, max: number) =>
   fc.array(fc.constantFrom(...'0123456789'.split('')), { minLength: min, maxLength: max }).map((a) => a.join(''));

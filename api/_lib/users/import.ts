@@ -14,12 +14,12 @@ import {
   messages,
   trustedContacts,
   users,
-} from '../../../db/schema.ts';
-import { parseExportFile, type ExportFile } from '../../../src/shared/exportFormat.ts';
-import { writeAuditLog } from '../audit.ts';
-import { EncryptionNotConfiguredError, encryptField } from '../crypto.ts';
-import { authorize } from '../ownedRoute.ts';
-import { fieldAad } from './fieldAad.ts';
+} from '../../../db/schema.js';
+import { parseExportFile, type ExportFile } from '../../../src/shared/exportFormat.js';
+import { writeAuditLog } from '../audit.js';
+import { EncryptionNotConfiguredError, encryptField } from '../crypto.js';
+import { authorize } from '../ownedRoute.js';
+import { fieldAad } from './fieldAad.js';
 
 /** Largest accepted request body for POST /api/users/import (the global JSON limit is smaller). */
 export const IMPORT_BODY_LIMIT = '2mb';

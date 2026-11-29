@@ -1,11 +1,11 @@
 import type { Request, Response } from 'express';
 import { and, desc, eq } from 'drizzle-orm';
-import { incidents } from '../../../db/schema.ts';
-import { writeAuditLog } from '../audit.ts';
-import { decryptField, encryptField } from '../crypto.ts';
-import { authorize, idParam, invalid, notFound } from '../ownedRoute.ts';
-import { blobKeysForIncidents, deleteBlobs } from './attachments.ts';
-import { incidentCreateSchema, incidentUpdateSchema, parseBody } from '../validation/index.ts';
+import { incidents } from '../../../db/schema.js';
+import { writeAuditLog } from '../audit.js';
+import { decryptField, encryptField } from '../crypto.js';
+import { authorize, idParam, invalid, notFound } from '../ownedRoute.js';
+import { blobKeysForIncidents, deleteBlobs } from './attachments.js';
+import { incidentCreateSchema, incidentUpdateSchema, parseBody } from '../validation/index.js';
 
 type IncidentRow = typeof incidents.$inferSelect;
 

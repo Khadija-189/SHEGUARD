@@ -1,12 +1,12 @@
 import { Router, type NextFunction, type Request, type Response } from 'express';
 import { and, desc, eq, isNotNull } from 'drizzle-orm';
 import { z } from 'zod';
-import { supportTickets } from '../../../db/schema.ts';
-import { guardStateChanging } from '../auth/guard.ts';
-import { getApiDb, isDatabaseConfigured } from '../db.ts';
-import { rateLimit } from '../rateLimit.ts';
-import { requireSession } from '../session.ts';
-import { emailField, parseBody, uuid } from '../validation/index.ts';
+import { supportTickets } from '../../../db/schema.js';
+import { guardStateChanging } from '../auth/guard.js';
+import { getApiDb, isDatabaseConfigured } from '../db.js';
+import { rateLimit } from '../rateLimit.js';
+import { requireSession } from '../session.js';
+import { emailField, parseBody, uuid } from '../validation/index.js';
 
 export const SUBJECT_MAX = 150;
 export const MESSAGE_MAX = 2000;
