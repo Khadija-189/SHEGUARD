@@ -271,3 +271,14 @@ Tool: `npm run verify:deploy -- <url>` (`scripts/verify-deployment.mjs`, 9 check
 | Live https://sheguard-phi.vercel.app (old v1 main build) | 3/9. PASS: home, `/dashboard`, `/sw.js`. FAIL: `/features` not prerendered, `/api/health` returns HTML (no API), `/sitemap.xml` 404, `/robots.txt` 404, manifest has no shortcuts, CSP/X-Content-Type-Options/Referrer-Policy/Permissions-Policy missing. Expected: v2 is not on main. |
 | Vercel preview for branch `phase-d-girl-ai-wip`, commit 41ce013 (first build) | Build succeeded but every `/api` request failed with `ERR_MODULE_NOT_FOUND ... /var/task/server/index.ts` (FUNCTION_INVOCATION_FAILED). Cause: Node ESM does not resolve `.ts` import specifiers that `@vercel/node` leaves in the compiled output. Reproduced locally with `tsc` emit (no rewrite) + `node --no-experimental-strip-types` (ERR_MODULE_NOT_FOUND), fixed by switching all backend relative imports to `.js` (prints `function`). Guarded by `server/esmSpecifiers.test.ts`. |
 | Same preview, commit 63e8abb (fix), https://sheguard-git-phase-d-girl-ai-wip-khadija-189.vercel.app | Deployment protection off. 9/9 PASS (home, `/dashboard`, prerendered `/features`, `/api/health`, sitemap, robots, manifest, sw.js, security headers). `/api/health`: configured=false, database/llm/vision/notification/email/storage/routing all `not_configured`, scheduler `not_configured` (environment variables not yet set in Vercel). |
+
+## v2 Preview verification with Neon (2026-11-29)
+
+Preview: https://sheguard-git-phase-d-girl-ai-wip-khadija-189.vercel.app (branch `phase-d-girl-ai-wip`, redeployed after adding Preview environment variables via the Vercel CLI).
+
+- Neon migrations applied from the laptop: 0000–0006 (7 migrations). `db:seed`: 5 resource entries, all unverified.
+- `npm run verify:deploy -- <preview>`: 9/9 PASS (home, /dashboard SPA fallback, prerendered /features, /api/health, sitemap, robots, manifest, sw.js, security headers).
+- `/api/health`: database=configured, scheduler=configured; llm, vision, notification, email, storage, routing = not_configured.
+- Real auth flow against Neon via curl: signup 201, /api/auth/me 200, logout 200, /me after logout 401, login 200, wrong password 401 `invalid_credentials`.
+- Not tested on the preview: browser UI flows, Girl AI with a real LLM, SMS, email, attachments (no providers configured), cron execution.
+- Production (`main`, https://sheguard-phi.vercel.app) was not changed.
