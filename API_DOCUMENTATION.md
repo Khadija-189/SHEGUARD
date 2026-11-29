@@ -139,7 +139,7 @@ The browser only sends to this endpoint if `VITE_SYNC_ENDPOINT` is set (for exam
 `PORT` (default 8787), `ALLOWED_ORIGINS`, `LLM_PROVIDER` (default `openai`; adapter is OpenAI-compatible), `LLM_MODEL`, `LLM_API_KEY`, `LLM_BASE_URL` (default `https://api.openai.com/v1`). See [.env.example](.env.example).
 
 ## Authentication (`/api/auth`)
-Source: `api/_lib/auth/*.ts`, mounted by `server/index.ts`. On Vercel the whole Express app runs as one catch-all function (`api/[...path].ts`) to stay within the Hobby plan's 12-function limit. New routes are added to the Express app, not as new files in `api/`.
+Source: `api/_lib/auth/*.ts`, mounted by `server/index.ts`. On Vercel the whole Express app runs as one function (`api/index.ts`, reached through the `/api/(.*)` rewrite in vercel.json) to stay within the Hobby plan's 12-function limit. New routes are added to the Express app, not as new files in `api/`.
 
 - **Database required.** When `DATABASE_URL` is unset every `/api/auth/*` route returns `503 {"error":"database_not_configured"}`. For local use without Postgres run `npm run server:pglite` (embedded PGlite in `./.data/pglite`).
 - **CSRF.** All `POST` routes need an allowed `Origin` (`ALLOWED_ORIGINS` plus `SITE_URL`) and an `x-csrf-token` header equal to the `sg_csrf` cookie. Failure: `403 {"error":"csrf_failed"}`. Call `GET /api/auth/csrf` first to get the cookie and token.

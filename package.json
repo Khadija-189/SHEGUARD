@@ -21,6 +21,7 @@
     "lint": "eslint .",
     "typecheck": "tsc -b",
     "verify:seo": "node scripts/verify-seo.mjs",
+    "verify:deploy": "node scripts/verify-deployment.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

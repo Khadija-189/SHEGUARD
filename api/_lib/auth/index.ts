@@ -9,7 +9,7 @@ import { signupHandler } from './signup.ts';
 
 /**
  * Auth routes, mounted at /api/auth by the shared Express app. The same app runs under
- * `npm run server` locally and as the single Vercel catch-all function (api/[...path].ts), which
+ * `npm run server` locally and as the single Vercel function (api/index.ts), which
  * keeps the deployment inside the Hobby plan's 12-function limit.
  * Without DATABASE_URL every route answers 503 database_not_configured (never a fake success).
  */

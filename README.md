@@ -21,7 +21,7 @@ Women in Pakistan often face harassment, unsafe travel and domestic pressure. At
 
 ## Features
 
-Short list. Full table with status and requirements: [FEATURES.md](FEATURES.md).
+Short list. Full table with status and requirements: [FEATURES.md](FEATURES.md). Honesty status of every v2 capability and known limitations: [docs/STATUS.md](docs/STATUS.md).
 
 - Trusted Contacts (add, edit, delete, primary, share toggle)
 - SOS with countdown, cancel, **Test Mode**, location, SMS link
@@ -110,7 +110,7 @@ The frontend is a static SPA. Build with `npm run build` and deploy `dist/`. Rou
 
 ## Future work
 
-Native Android/iOS apps, Android overlay, background check-ins, multi-user Journey Buddy, satellite SOS, university admin dashboard, advanced AI personalization, institutional integrations. These are **planned only**. See [FUTURE_SCOPE.md](FUTURE_SCOPE.md).
+Native Android/iOS apps, Android overlay, background check-ins, multi-user Journey Buddy, satellite SOS, university admin dashboard, advanced AI personalization, institutional integrations. These are **planned only**. See [FUTURE_SCOPE.md](FUTURE_SCOPE.md) and [docs/NATIVE_ASSESSMENT.md](docs/NATIVE_ASSESSMENT.md).
 
 ## More documents
 
