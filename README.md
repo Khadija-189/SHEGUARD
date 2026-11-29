@@ -4,6 +4,8 @@
 
 SHEGUARD is a women's safety web app (PWA) built for Pakistan. It works in the browser, keeps data on the device, and still opens offline after the first visit.
 
+> **v2 status:** the v2 completion report is [FINAL_REPORT.md](FINAL_REPORT.md) and the honesty status of every capability is [docs/STATUS.md](docs/STATUS.md). v2 lives on branch `phase-d-girl-ai-wip`; its Vercel preview is not verified and production still runs v1.
+
 > **Important / Ahem baat:** SHEGUARD is a prototype. It does **not** replace police, medical, legal or emergency services. It cannot send an SMS by itself, cannot call anyone, and cannot run in the background. In real danger, call your local emergency number first.
 
 ## Problem statement

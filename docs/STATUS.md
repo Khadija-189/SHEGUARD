@@ -10,7 +10,7 @@ This file assigns one honesty status to every v2 capability in `.kiro/specs/sheg
 | **Implemented but awaiting configuration** | The code exists and has tests, but it needs a provider or production setting that is not set (LLM, vision, Twilio, Resend, Vercel Blob, Neon in production, routing, Vercel Cron). Tests use fakes or an embedded database, not the real service. |
 | **Not implemented or requires platform support** | Not built, or not possible in a web app. |
 
-Test runs recorded in `TESTING_REPORT.md` (latest, Phase G checkpoint): `npx tsc -b` and `npm run lint` pass; `npm run build` passes; `npm run verify:seo` passes; `npx vitest run --maxWorkers=2` 76 files, 556 tests passed; `npm run test:e2e` (Playwright) 30 passed, 0 failed; `e2e/a11y.spec.ts` is part of that run. Phase B to F browser and database results used embedded PGlite, not Neon.
+Final-report run (see `FINAL_REPORT.md` section 9): tsc, lint, build and verify:seo pass; full vitest 557 of 558 passed (1 timing-sensitive failure in `server/chat.test.ts`, passes alone); Playwright 30 passed. Earlier runs recorded in `TESTING_REPORT.md` (Phase G checkpoint): `npx tsc -b` and `npm run lint` pass; `npm run build` passes; `npm run verify:seo` passes; `npx vitest run --maxWorkers=2` 76 files, 556 tests passed; `npm run test:e2e` (Playwright) 30 passed, 0 failed; `e2e/a11y.spec.ts` is part of that run. Phase B to F browser and database results used embedded PGlite, not Neon.
 
 Abbreviations: "vitest" = unit, component or server integration tests in the full suite above. "e2e" = Playwright specs in `e2e/` (`auth`, `sos`, `girlAi`, `offline`, `responsive`, `a11y`).
 
@@ -79,7 +79,7 @@ Abbreviations: "vitest" = unit, component or server integration tests in the ful
 | Server persistence of journeys and consent | Implemented but awaiting configuration | Server and unit tests only. Journey creation and consent sync were NOT tested in a browser | `DATABASE_URL` |
 | Export and import round trip | Implemented but awaiting configuration | Property test in `src/services/accountTransfer.test.ts` and `server/usersImport.test.ts`; the browser import was NOT tested. Imported consents are stored as revoked | `DATABASE_URL` |
 | Offline write queue | Completed and tested | Phase C browser run (new contact stays pending offline, syncs on reconnect) and `syncService.test.ts`. The end-to-end sync needs a configured API, see rows above | None for the queue itself |
-| Backup and restore guidance for the database | Not implemented or requires platform support | No backup or restore document was found in `docs/` or README when this file was written (Requirement 8.5 is open). No restore was ever run | Neon project backups |
+| Backup and restore guidance for the database | Implemented but awaiting configuration | `docs/BACKUP_RESTORE.md` (Neon point-in-time restore and branching, `pg_dump`/`pg_restore`, manual Blob export, user JSON export). Documentation only: no backup or restore was ever run or tested | Neon project with history, manual steps by the owner |
 
 ## Requirement 10 to 13: Girl AI
 
@@ -126,7 +126,7 @@ Abbreviations: "vitest" = unit, component or server integration tests in the ful
 |---|---|---|---|
 | PWA manifest, icons, service worker | Completed and tested | Build precaches 50 entries (1426.14 KiB); `dist/sw.js` generated; offline browser checks 1 to 12 passed before v2, offline e2e passes after | None |
 | Install button, install instructions, manifest shortcuts | Completed and tested | vitest for the install code. Installability ("Add to Home Screen") and the shortcuts were not tested on a device or in Lighthouse | None |
-| Native Android widget, lock-screen shortcuts, `SYSTEM_ALERT_WINDOW`, foreground service, iOS equivalents | Not implemented or requires platform support | Requires native development. A web app cannot draw over other apps, show on the lock screen or run background location. The Native_Assessment document (Requirement 17.7) is not in the repository at the time of writing | Native development |
+| Native Android widget, lock-screen shortcuts, `SYSTEM_ALERT_WINDOW`, foreground service, iOS equivalents | Not implemented or requires platform support | Requires native development. A web app cannot draw over other apps, show on the lock screen or run background location. The Native_Assessment document (Requirement 17.7) is `docs/NATIVE_ASSESSMENT.md` | Native development |
 
 ## Requirement 18: Journey and missed check-in
 

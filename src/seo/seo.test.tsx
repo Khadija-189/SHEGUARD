@@ -41,7 +41,9 @@ describe('seo route table', () => {
     expect(ld.mainEntity).toHaveLength(FAQ.length);
   });
   it('vercel rewrite does not capture sitemap.xml or robots.txt', () => {
-    const re = new RegExp(`^${vercelJson.rewrites[0]!.source}$`);
+    const re = new RegExp(
+      `^${vercelJson.rewrites.find((r: { destination: string }) => r.destination === '/index.html')!.source}$`,
+    );
     expect(re.test('/sitemap.xml')).toBe(false);
     expect(re.test('/robots.txt')).toBe(false);
     expect(re.test('/faq')).toBe(true);
