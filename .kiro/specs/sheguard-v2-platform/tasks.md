@@ -236,18 +236,18 @@ Convert the design into incremental coding tasks across Phases A–G. Each phase
   - Run `npm run build`, `npm test`, `npm run lint`, and the Phase G e2e/accessibility/SEO scripts; ensure all tests pass, ask the user if questions arise
   - Commit as one logical change: "Phase G: hardening and verification"
 
-- [ ] 25. Phase G: deployment verification and documentation
+- [x] 25. Phase G: deployment verification and documentation
   - [x] 25.1 Update `vercel.json` so the SPA rewrite explicitly excludes `^/api/` and add the Vercel Cron entry for `api/cron/check-ins.ts`; document required Vercel dashboard environment variables in `docs/DEPLOYMENT.md`
     - _Requirements: 26.4, 26.9_
-  - [-] 25.2 Write a script that, given a base URL, issues HTTP requests to the home page, `/api/health`, `/sitemap.xml`, `/robots.txt` and `/manifest.webmanifest`, and fails loudly (non-zero exit, printed reason) if any check fails, for use before reporting deployment success
+  - [x] 25.2 Write a script that, given a base URL, issues HTTP requests to the home page, `/api/health`, `/sitemap.xml`, `/robots.txt` and `/manifest.webmanifest`, and fails loudly (non-zero exit, printed reason) if any check fails, for use before reporting deployment success
     - _Requirements: 26.7, 26.10_
   - [x] 25.3 Write `docs/NATIVE_ASSESSMENT.md` from the design's Native Android/iOS Feasibility table, marking every capability "Not implemented or requires platform support – requires native development"
     - _Requirements: 17.7, 17.8_
   - [x] 25.4 Write/maintain `docs/STATUS.md` assigning one of the three honesty statuses to every v2 capability listed in the requirements document
     - _Requirements: 1.7_
 
-- [ ] 26. Phase G: final completion report
-  - [ ] 26.1 Assemble the Final_Report containing the fourteen required items (architecture, pages redesigned, CSS/UI improvements, features implemented, features needing credentials, database changes, security improvements, SEO improvements, tests and results, build status, Vercel status, limitations, environment variables, native-only features), stating as passed only checks actually run with their outputs, and assigning one of the three honesty statuses to every listed feature
+- [x] 26. Phase G: final completion report
+  - [x] 26.1 Assemble the Final_Report containing the fourteen required items (architecture, pages redesigned, CSS/UI improvements, features implemented, features needing credentials, database changes, security improvements, SEO improvements, tests and results, build status, Vercel status, limitations, environment variables, native-only features), stating as passed only checks actually run with their outputs, and assigning one of the three honesty statuses to every listed feature
     - _Requirements: 25.8, 25.9, 25.10, 27.9, 27.10_
 
 ## Notes
