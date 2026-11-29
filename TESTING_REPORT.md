@@ -291,3 +291,10 @@ Preview: https://sheguard-git-phase-d-girl-ai-wip-khadija-189.vercel.app (branch
 - Headless system Chrome at 390px against production: home page and tagline, logo loads, no horizontal overflow on `/`, signup through the UI creates a session on Neon, Girl AI shows "Local demo mode (not a real AI model)", offline reload of `/safety-center` works, no page errors, no third-party requests: all PASS.
 - SOS: Test Mode is off by default; after enabling it in Settings the TEST MODE banner shows, a test run completes, and there was no `sms:`/`tel:` navigation and no `/notify` request: PASS.
 - Not tested in production: real LLM, vision, SMS/Twilio, email/Resend, Vercel Blob attachments, routing (no credentials configured), cron execution, other browsers and real phones.
+
+## Credential rotation (2026-11-29)
+
+- The Neon database password had been exposed in chat. It was rotated with `ALTER ROLE ... WITH PASSWORD` over SQL; the new password was verified to connect and the old password was verified to be rejected.
+- `DATABASE_URL` was updated in Vercel (Production and Preview, stored as Sensitive) and both environments were redeployed.
+- After rotation: `npm run verify:deploy -- https://sheguard-phi.vercel.app` 9/9 PASS; signup 201 and `/api/auth/me` 200 on production; signup 201 on the preview.
+- The local file holding the generated secrets was deleted. No secret is committed to git.
