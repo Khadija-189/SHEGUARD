@@ -282,3 +282,12 @@ Preview: https://sheguard-git-phase-d-girl-ai-wip-khadija-189.vercel.app (branch
 - Real auth flow against Neon via curl: signup 201, /api/auth/me 200, logout 200, /me after logout 401, login 200, wrong password 401 `invalid_credentials`.
 - Not tested on the preview: browser UI flows, Girl AI with a real LLM, SMS, email, attachments (no providers configured), cron execution.
 - Production (`main`, https://sheguard-phi.vercel.app) was not changed.
+
+## v2 Production verification (2026-11-29)
+
+`main` was fast-forwarded to `phase-d-girl-ai-wip` (5f9dc9e → 173c0a0). Production: https://sheguard-phi.vercel.app
+
+- `npm run verify:deploy -- https://sheguard-phi.vercel.app`: 9/9 PASS. `/api/health` reports version 2.0.0, database=configured, scheduler=configured, all other providers not_configured.
+- Headless system Chrome at 390px against production: home page and tagline, logo loads, no horizontal overflow on `/`, signup through the UI creates a session on Neon, Girl AI shows "Local demo mode (not a real AI model)", offline reload of `/safety-center` works, no page errors, no third-party requests: all PASS.
+- SOS: Test Mode is off by default; after enabling it in Settings the TEST MODE banner shows, a test run completes, and there was no `sms:`/`tel:` navigation and no `/notify` request: PASS.
+- Not tested in production: real LLM, vision, SMS/Twilio, email/Resend, Vercel Blob attachments, routing (no credentials configured), cron execution, other browsers and real phones.
