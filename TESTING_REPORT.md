@@ -260,3 +260,13 @@ Changes made in this checkpoint:
 - Tests touching lazy routes now await the page (`findBy*`, or waiting for the fallback to disappear): `src/App.test.tsx`, `src/seo/seo.test.tsx`, `src/pages/PricingPage.test.tsx`, `src/components/common/NoGuaranteedDeliveryNotice.test.tsx`. The first full vitest run after splitting had 26 failures, all from synchronous queries on lazy pages.
 - E2E: the first `npm run test:e2e` run had 1 failure (`e2e/sos.spec.ts`, "Too many attempts" on sign-up). The suite signs up 4 times against the 3/hour per-IP sign-up limit. `e2e/helpers.ts` `signUp` now sends a random `x-forwarded-for` per sign-up; the rate limiter itself is unchanged. Re-run: 30/30 passed.
 - `/dashboard` color-contrast: already fixed by the `--color-gold-600` token change; Lighthouse confirms a11y 100.
+
+## v2 Deployment verification
+
+Tool: `npm run verify:deploy -- <url>` (`scripts/verify-deployment.mjs`, 9 checks, non-zero exit on any failure; HSTS is only required for https URLs).
+
+| Target | Result |
+|---|---|
+| Local production-like server (`e2e/testServer.ts`, dist + Express API), http://localhost:4391 | 9/9 PASS. `/api/health` services: database=configured, all others not_configured. |
+| Live https://sheguard-phi.vercel.app (old v1 main build) | 3/9. PASS: home, `/dashboard`, `/sw.js`. FAIL: `/features` not prerendered, `/api/health` returns HTML (no API), `/sitemap.xml` 404, `/robots.txt` 404, manifest has no shortcuts, CSP/X-Content-Type-Options/Referrer-Policy/Permissions-Policy missing. Expected: v2 is not on main. |
+| Vercel preview for branch `phase-d-girl-ai-wip` (commit 41ce013), https://sheguard-git-phase-d-girl-ai-wip-khadija-189.vercel.app | Build succeeded (GitHub status "Deployment has completed"), but the preview sits behind Vercel Deployment Protection (302 to vercel.com/sso-api). Script got the login page: 2/9, meaning NOT verified. Whether `/api/*` reaches the function on the preview is unknown. Re-run with deployment protection disabled or a bypass-enabled URL. |
