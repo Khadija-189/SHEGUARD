@@ -1,8 +1,8 @@
 import 'fake-indexeddb/auto';
 import fc from 'fast-check';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { PAKISTAN_SERVICES } from '../data/pakistanServices';
-import { clearStore } from '../store/db';
+import { LEGACY_SEED_ENTRIES, PAKISTAN_SERVICES, SEED_VERSION } from '../data/pakistanServices';
+import { clearStore, getDb } from '../store/db';
 import {
   addServiceEntry,
   deleteServiceEntry,
@@ -23,12 +23,48 @@ describe('resourceAdminService read path', () => {
     await clearStore('serviceEntries');
   });
 
-  it('seed entries are all unverified with no verification date', () => {
-    expect(PAKISTAN_SERVICES.length).toBeGreaterThan(0);
-    for (const e of PAKISTAN_SERVICES) {
-      expect(e.verificationStatus).toBe('unverified');
-      expect(e.lastVerifiedAt).toBeNull();
+  it('seed: four entries verified with source and date; Fire 16 stays unverified', () => {
+    const verified = PAKISTAN_SERVICES.filter((e) => e.verificationStatus === 'verified');
+    expect(verified.map((e) => e.number).sort()).toEqual(['1043', '1122', '115', '15']);
+    for (const e of verified) {
+      expect(e.lastVerifiedAt).toBe('2026-11-29');
+      expect(e.source).toMatch(/^https:\/\//);
     }
+    const fire = PAKISTAN_SERVICES.find((e) => e.number === '16')!;
+    expect(fire.verificationStatus).toBe('unverified');
+    expect(fire.lastVerifiedAt).toBeNull();
+    expect(PAKISTAN_SERVICES.find((e) => e.number === '1043')!.region).toBe('Punjab');
+  });
+
+  it('refreshes unedited legacy seed rows for existing users, never edited or user-added rows', async () => {
+    const legacy = (id: string) => LEGACY_SEED_ENTRIES.find((e) => e.id === id)!;
+    const db = await getDb();
+    for (const l of LEGACY_SEED_ENTRIES) await db.put('serviceEntries', { ...l });
+    // user edited Edhi (name changed) and added their own entry
+    await db.put('serviceEntries', { ...legacy('seed-pk-ambulance-115'), name: 'My Ambulance' });
+    await db.put('serviceEntries', {
+      id: 'mine', category: 'police', name: 'Mine', number: '1', description: '', region: 'X',
+      verificationStatus: 'unverified', lastVerifiedAt: null,
+    });
+    window.localStorage.setItem('sheguard.servicesSeeded', 'true');
+
+    const all = await listServiceEntries();
+    const byId = new Map(all.map((e) => [e.id, e]));
+    expect(byId.get('seed-pk-police-15')!.verificationStatus).toBe('verified');
+    expect(byId.get('seed-pk-police-15')!.source).toBeTruthy();
+    expect(byId.get('seed-pk-fire-16')!.verificationStatus).toBe('unverified');
+    expect(byId.get('seed-pk-ambulance-115')!.name).toBe('My Ambulance');
+    expect(byId.get('seed-pk-ambulance-115')!.verificationStatus).toBe('unverified');
+    expect(byId.get('mine')!.name).toBe('Mine');
+    expect(window.localStorage.getItem('sheguard.servicesSeedVersion')).toBe(String(SEED_VERSION));
+  });
+
+  it('does not resurrect a deleted seed entry when refreshing', async () => {
+    const db = await getDb();
+    await db.put('serviceEntries', { ...LEGACY_SEED_ENTRIES.find((e) => e.id === 'seed-pk-police-15')! });
+    window.localStorage.setItem('sheguard.servicesSeeded', 'true');
+    const all = await listServiceEntries();
+    expect(all.map((e) => e.id)).toEqual(['seed-pk-police-15']);
   });
 
   it('lists seeded entries and filters by region', async () => {

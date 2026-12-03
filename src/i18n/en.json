@@ -198,6 +198,7 @@
   "services.call": "Call",
   "services.mapLink": "Open map",
   "services.website": "Website",
+  "services.source": "Source",
   "services.dialerNotice": "Opening the dialer is not proof that a call was placed or connected. Confirm that your call connected, and try another number if it did not.",
   "services.loadError": "The services directory could not be loaded.",
   "notice.noGuaranteedDelivery": "Without internet and without cellular service, calls, SMS and alerts cannot be delivered. GPS may work without internet but is not guaranteed.",

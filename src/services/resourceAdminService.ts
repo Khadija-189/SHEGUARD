@@ -1,4 +1,4 @@
-import { PAKISTAN_SERVICES } from '../data/pakistanServices';
+import { LEGACY_SEED_ENTRIES, PAKISTAN_SERVICES, SEED_VERSION } from '../data/pakistanServices';
 import { enqueue } from './syncService';
 import { deleteRecord, getAllRecords, getDb, getRecord, putRecord } from '../store/db';
 import { getItem, setItem } from '../store/localStorage';
@@ -10,6 +10,7 @@ export const MAX_DESCRIPTION_LENGTH = 500;
 export const MAX_REGION_LENGTH = 100;
 export const MAX_NUMBER_LENGTH = 30;
 const SEEDED_KEY = 'sheguard.servicesSeeded';
+const SEED_VERSION_KEY = 'sheguard.servicesSeedVersion';
 
 /** Display order of the category cards (Req 10.1). */
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
@@ -21,20 +22,48 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
   'womenSupport',
 ];
 
+/** True when a stored seed entry still has the content of a shipped (older) seed, i.e. the user never edited or verified it. */
+function isUneditedSeed(stored: ServiceEntry): boolean {
+  const legacy = LEGACY_SEED_ENTRIES.find((l) => l.id === stored.id);
+  if (!legacy) return false;
+  return (
+    stored.category === legacy.category &&
+    stored.name === legacy.name &&
+    stored.number === legacy.number &&
+    stored.description === legacy.description &&
+    stored.region === legacy.region &&
+    stored.verificationStatus === 'unverified' &&
+    stored.lastVerifiedAt === null &&
+    !stored.source &&
+    !stored.mapLink &&
+    !stored.website
+  );
+}
+
 /**
  * Copy the bundled seed into the Local_Store once. A flag prevents re-seeding
- * after a user deletes entries.
+ * after a user deletes entries. When the seed version is newer than the one
+ * applied, seed entries the user has not edited are refreshed to the new seed
+ * data; edited, user-verified and user-added entries are never overwritten.
  */
 export async function ensureSeeded(): Promise<void> {
-  if (getItem<boolean>(SEEDED_KEY, false)) return;
+  const seeded = getItem<boolean>(SEEDED_KEY, false);
+  if (seeded && getItem<number>(SEED_VERSION_KEY, 0) >= SEED_VERSION) return;
   const db = await getDb();
   const tx = db.transaction('serviceEntries', 'readwrite');
-  const existing = new Set((await tx.store.getAllKeys()) as string[]);
+  const existing = new Map<string, ServiceEntry>();
+  for (const e of (await tx.store.getAll()) as ServiceEntry[]) existing.set(e.id, e);
   for (const entry of PAKISTAN_SERVICES) {
-    if (!existing.has(entry.id)) await tx.store.put({ ...entry });
+    const current = existing.get(entry.id);
+    if (!current) {
+      if (!seeded) await tx.store.put({ ...entry });
+    } else if (isUneditedSeed(current)) {
+      await tx.store.put({ ...entry });
+    }
   }
   await tx.done;
   setItem(SEEDED_KEY, true);
+  setItem(SEED_VERSION_KEY, SEED_VERSION);
 }
 
 /** List entries, optionally filtered to one region (Req 10.6). */
@@ -127,6 +156,7 @@ export async function updateServiceEntry(id: string, changes: ServiceEntryEdit):
     verificationStatus: 'unverified',
     lastVerifiedAt: null,
   };
+  if (!('source' in changes)) delete updated.source; // an edit invalidates the verification source
   assertValid(updated);
   await putRecord('serviceEntries', updated);
   await enqueue('resource', id, 'update');
@@ -200,7 +230,7 @@ function parseEntry(raw: unknown, index: number): ServiceEntry {
   if (r.lastVerifiedAt !== null && !isStr(r.lastVerifiedAt)) {
     throw new Error(`${where}.lastVerifiedAt must be a string or null.`);
   }
-  for (const k of ['mapLink', 'website'] as const) {
+  for (const k of ['mapLink', 'website', 'source'] as const) {
     if (r[k] !== undefined && !isStr(r[k])) throw new Error(`${where}.${k} must be a string when present.`);
   }
   const entry: ServiceEntry = {
@@ -215,6 +245,7 @@ function parseEntry(raw: unknown, index: number): ServiceEntry {
   };
   if (r.mapLink !== undefined) entry.mapLink = r.mapLink as string;
   if (r.website !== undefined) entry.website = r.website as string;
+  if (r.source !== undefined) entry.source = r.source as string;
   return entry;
 }
 

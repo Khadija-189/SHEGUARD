@@ -28,7 +28,7 @@ Short list. Full table with status and requirements: [FEATURES.md](FEATURES.md).
 - Trusted Contacts (add, edit, delete, primary, share toggle)
 - SOS with countdown, cancel, **Test Mode**, location, SMS link
 - Floating SOS button (inside the app only)
-- Emergency Services directory (Pakistan seed numbers, all unverified)
+- Emergency Services directory (Pakistan seed numbers; 15, 1122, 115 and 1043 verified with sources on 2026-11-29, Fire 16 unverified)
 - Offline Safety Center and installable PWA
 - Girl AI (local demo by default; optional proxy)
 - Journey Planner, Safe Places, Incident Documentation, Safety History
@@ -99,7 +99,7 @@ The frontend is a static SPA. Build with `npm run build` and deploy `dist/`. Rou
 
 ## Limitations (please read)
 
-- **Pakistan numbers are unverified.** 15, 1122, 115, 16 and **1043 Punjab Women Helpline** ship as `unverified` and the UI says so. Confirm before relying on them.
+- **Pakistan numbers:** 15, 1122, 115 and **1043 (Punjab Women Helpline, Punjab only)** were verified on 2026-11-29 and link to their sources. **Fire Brigade 16 is unverified** and the UI says so. Coverage differs by city and district; confirm before relying on any number.
 - **Urdu and Roman Urdu are partial** and not reviewed by a native speaker. Missing keys fall back to English.
 - **SMS needs cellular service** and a device that handles `sms:` links. The app only opens the SMS app; **the user presses send**. Delivery is never claimed.
 - **No over-app overlay.** The floating SOS button works only inside SHEGUARD.

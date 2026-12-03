@@ -154,7 +154,7 @@ Abbreviations: "vitest" = unit, component or server integration tests in the ful
 | Emergency Services directory, search, filter, unverified labels, offline cache | Completed and tested | `EmergencyServicesPage.test.tsx`; offline e2e covers the safety center, not this page offline | None |
 | Server resources and admin verification workflow with audit | Implemented but awaiting configuration | Server tests on PGlite | `DATABASE_URL`, an admin user |
 
-Pakistan emergency numbers remain unverified. No number was verified against a source.
+Verified on 2026-11-29 against public sources: Police 15 and Edhi Ambulance 115 ([UN Women Asia-Pacific](https://asiapacific.unwomen.org/en/countries/pakistan/evaw-pakistan/emergency-contacts)), Rescue 1122 ([rescue.gov.pk](https://www.rescue.gov.pk/) and the UN Women page), Punjab Women Helpline 1043, Punjab only ([Punjab WDD Annual Report 2023](https://wdd.punjab.gov.pk/system/files/annual%20report%202023%20dated%2006-06-2024(1)%20-%20Copy.pdf)). Fire Brigade 16 stays unverified (no authoritative source found). Edhi is an NGO. Coverage differs by city and district.
 
 ## Requirement 21: Incidents and attachments
 
@@ -202,7 +202,7 @@ Pakistan emergency numbers remain unverified. No number was verified against a s
 - **Request body limit.** Vercel serverless functions cap request bodies at about 4.5 MB. Attachments allow up to 5 MB by requirement, and image analysis is limited to 4 MB, so large photos must be resized on the client.
 - **Hobby cron runs once a day.** Missed check-in alerts are swept at most daily on the Vercel Hobby plan. Real-time alerts need the Pro plan or an external scheduler calling `GET /api/cron/check-ins` with `Authorization: Bearer $CRON_SECRET`.
 - **Urdu and Roman Urdu are partial.** Missing keys fall back to English. No native speaker has reviewed the translations. The Urdu-script UI and Urdu-script Girl AI replies were not run end to end in a browser.
-- **Pakistan emergency numbers are unverified.** They stay marked unverified until an admin verifies each with a source.
+- **Only four Pakistan emergency numbers are verified.** 15, 1122, 115 and 1043 (Punjab) were checked on 2026-11-29 against the sources listed in the Emergency Services section; they show `tel:` links. Fire Brigade 16 is unverified and shows the unverified label. Existing browsers refresh unedited seed rows via `sheguard.servicesSeedVersion`; the server seed (`npm run seed`) upgrades never-verified rows idempotently (verifier note `seed verification by maintainer`). The production seed has not been re-run from this environment.
 - **Voice depends on the browser.** Recognition and synthesis need browser support and microphone permission, and voice input may be processed by the browser vendor's speech service. A female voice is used only when the device offers one. Phase D browser e2e was not run.
 - **Avatar lip-sync is an approximation.** It is state-based or text-derived, not true phoneme-level sync.
 - **Phase D and E have no browser e2e.** Girl AI client panels, notifications, webhooks and the cron sweep were tested with vitest and fakes.

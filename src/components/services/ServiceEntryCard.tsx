@@ -24,6 +24,7 @@ export default function ServiceEntryCard({ entry }: { entry: ServiceEntry }) {
   const tel = verified ? buildTelHref(entry.number) : null;
   const map = safeHref(entry.mapLink);
   const site = safeHref(entry.website);
+  const source = safeHref(entry.source);
 
   async function copy() {
     try {
@@ -80,7 +81,7 @@ export default function ServiceEntryCard({ entry }: { entry: ServiceEntry }) {
         {t('services.lastVerified')}: {entry.lastVerifiedAt ?? t('services.neverVerified')}
       </p>
 
-      {(map || site) && (
+      {(map || site || source) && (
         <p className="mt-2 flex flex-wrap gap-4 text-sm">
           {map && (
             <a href={map} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1 underline ${focusRing}`}>
@@ -92,6 +93,12 @@ export default function ServiceEntryCard({ entry }: { entry: ServiceEntry }) {
             <a href={site} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1 underline ${focusRing}`}>
               <ExternalLink aria-hidden="true" className="h-4 w-4" />
               {t('services.website')}
+            </a>
+          )}
+          {source && (
+            <a href={source} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1 underline ${focusRing}`}>
+              <ExternalLink aria-hidden="true" className="h-4 w-4" />
+              {t('services.source')}
             </a>
           )}
         </p>

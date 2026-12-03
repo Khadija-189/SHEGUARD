@@ -38,6 +38,14 @@ describe('ServiceEntryCard', () => {
     expect(screen.getByRole('link', { name: /open map/i })).toBeTruthy();
     expect(screen.queryByRole('link', { name: /website/i })).toBeNull();
   });
+
+  it('shows a Source link only for http(s) sources', () => {
+    const { unmount } = render(<ServiceEntryCard entry={{ ...base, source: 'https://src.example' }} />);
+    expect(screen.getByRole('link', { name: /source/i }).getAttribute('href')).toBe('https://src.example');
+    unmount();
+    render(<ServiceEntryCard entry={{ ...base, source: 'javascript:x' }} />);
+    expect(screen.queryByRole('link', { name: /source/i })).toBeNull();
+  });
 });
 
 describe('EmergencyServicesPage', () => {
@@ -46,7 +54,7 @@ describe('EmergencyServicesPage', () => {
     await clearStore('serviceEntries');
   });
 
-  it('renders seeded entries with no tel links and shows the dialer notice', async () => {
+  it('renders seeded entries (tel links only for verified) and shows the dialer notice', async () => {
     render(
       <MemoryRouter>
         <EmergencyServicesPage />
@@ -54,7 +62,9 @@ describe('EmergencyServicesPage', () => {
     );
     const entries = await screen.findAllByTestId('service-entry', undefined, { timeout: 5000 });
     expect(entries.length).toBeGreaterThan(0);
-    expect(document.querySelector('a[href^="tel:"]')).toBeNull();
+    const tels = [...document.querySelectorAll('a[href^="tel:"]')].map((a) => a.getAttribute('href')).sort();
+    expect(tels).toEqual(['tel:1043', 'tel:1122', 'tel:115', 'tel:15']);
+    expect(screen.getAllByText(/^Unverified/)).toHaveLength(1);
     expect(await screen.findByText(/not proof that a call was placed/i)).toBeTruthy();
     expect(await screen.findByLabelText('Region')).toBeTruthy();
   });

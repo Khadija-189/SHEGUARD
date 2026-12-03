@@ -17,4 +17,6 @@ export interface ServiceEntry {
   lastVerifiedAt: string | null;
   mapLink?: string;
   website?: string;
+  /** URL of the public source used to verify this entry. */
+  source?: string;
 }

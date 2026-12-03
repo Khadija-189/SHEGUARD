@@ -142,15 +142,34 @@ describe('resources API', () => {
     expect(edited.body.resource).toMatchObject({ verificationStatus: 'unverified', lastVerifiedAt: null, verifiedBy: null });
   });
 
-  it('seeds idempotently and never verifies anything', async () => {
+  it('seeds idempotently, applying source-backed verification only to the four verified seed entries', async () => {
     const db = await getApiDb();
     await db.delete(resources);
     expect(await seedResources(db)).toBe(PAKISTAN_SERVICES.length);
     expect(await seedResources(db)).toBe(0);
     const rows = await db.select().from(resources);
     expect(rows).toHaveLength(PAKISTAN_SERVICES.length);
-    expect(rows.every((r) => r.source === null && r.lastVerifiedAt === null && r.verifiedBy === null)).toBe(true);
-    const list = await request(app).get('/api/resources');
-    expect(list.body.resources.every((r: { verificationStatus: string }) => r.verificationStatus === 'unverified')).toBe(true);
+    const verified = rows.filter((r) => r.lastVerifiedAt !== null);
+    expect(verified.map((r) => r.contact).sort()).toEqual(['1043', '1122', '115', '15']);
+    expect(verified.every((r) => r.source?.startsWith('https://') && r.verifiedBy === 'seed verification by maintainer')).toBe(true);
+    const fire = rows.find((r) => r.contact === '16')!;
+    expect(fire.source === null && fire.lastVerifiedAt === null && fire.verifiedBy === null).toBe(true);
+  });
+  it('re-seed upgrades never-verified rows but keeps admin verification', async () => {
+    const db = await getApiDb();
+    await db.delete(resources);
+    await seedResources(db);
+    const when = new Date('2030-01-01T00:00:00Z');
+    // simulate old unverified rows for 15 and 1122, and an admin-verified 115
+    await db.update(resources).set({ source: null, lastVerifiedAt: null, verifiedBy: null }).where(eq(resources.contact, '15'));
+    await db.update(resources).set({ source: null, lastVerifiedAt: null, verifiedBy: null }).where(eq(resources.contact, '1122'));
+    await db.update(resources).set({ source: 'https://admin.example', lastVerifiedAt: when, verifiedBy: 'admin-1' }).where(eq(resources.contact, '115'));
+    expect(await seedResources(db)).toBe(0);
+    const rows = await db.select().from(resources);
+    const by = (c: string) => rows.find((r) => r.contact === c)!;
+    expect(by('15').verifiedBy).toBe('seed verification by maintainer');
+    expect(by('1122').lastVerifiedAt).not.toBeNull();
+    expect(by('115')).toMatchObject({ source: 'https://admin.example', verifiedBy: 'admin-1' });
+    expect(by('115').lastVerifiedAt?.getTime()).toBe(when.getTime());
   });
 });

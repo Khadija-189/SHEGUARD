@@ -45,7 +45,7 @@ Status of each feature group. Per-capability rows are in [docs/STATUS.md](docs/S
 | PWA manifest, icons, service worker, install code | Completed and tested |
 | Girl AI local demo mode (labeled, prewritten replies) | Completed and tested |
 | Cycle tracker in local mode ("Estimate only") | Completed and tested |
-| Local journey planner, local contacts, Emergency Services directory (numbers unverified) | Completed and tested |
+| Local journey planner, local contacts, Emergency Services directory (15, 1122, 115, 1043 verified with sources on 2026-11-29; 16 unverified) | Completed and tested |
 | Embedded PGlite local development | Completed and tested |
 | Route-level code splitting | Completed and tested |
 | Sign-up, login, logout, sessions, data export, account deletion | Implemented but awaiting configuration |
@@ -135,7 +135,7 @@ Not covered: Phase D and E client panels, notifications, webhooks and the cron s
 - Vercel function request bodies are capped at about 4.5 MB; attachments allow 5 MB and image analysis 4 MB, so large photos must be resized on the client.
 - Vercel Hobby cron runs once a day, so missed check-in alerts are swept at most daily.
 - Urdu and Roman Urdu are partial and not reviewed by a native speaker. Missing keys fall back to English.
-- Pakistan emergency numbers are unverified.
+- Pakistan emergency numbers: 15, 1122, 115 and 1043 (Punjab only) were verified on 2026-11-29 against UN Women Asia-Pacific, rescue.gov.pk and the Punjab WDD Annual Report 2023 (sources shown on each entry). Fire Brigade 16 is unverified. The production database seed has not been re-run.
 - Voice depends on the browser and microphone permission. Avatar lip-sync is an approximation.
 - Payments do not exist. Plans are assigned by admins.
 - Lighthouse mobile performance is 74 on `/` and 82 on `/dashboard`, both below 90. Desktop was not re-measured after code splitting.
