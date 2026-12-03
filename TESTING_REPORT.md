@@ -298,3 +298,25 @@ Preview: https://sheguard-git-phase-d-girl-ai-wip-khadija-189.vercel.app (branch
 - `DATABASE_URL` was updated in Vercel (Production and Preview, stored as Sensitive) and both environments were redeployed.
 - After rotation: `npm run verify:deploy -- https://sheguard-phi.vercel.app` 9/9 PASS; signup 201 and `/api/auth/me` 200 on production; signup 201 on the preview.
 - The local file holding the generated secrets was deleted. No secret is committed to git.
+
+## v2 Real AI in production (2026-12-03)
+Production https://sheguard-phi.vercel.app, deployment for commit `88792e1`. Provider: Google Gemini through its OpenAI-compatible endpoint, model `gemini-flash-lite-latest`, for both `LLM_*` and `VISION_*` (`LLM_PROVIDER=gemini`). The key is on Google's free tier.
+
+| Check | Result |
+|---|---|
+| `npx tsc -b`, `npm run lint`, `npm run build` | PASS |
+| vitest (`server/health*`, `server/chat*`, `server/vercelConfig*`, `src/pages/GirlAi*`, `src/components/girlAi*`, `src/pages/public*`, `src/services/girlAi*`, `src/pages/SettingsPage*`, `--no-file-parallelism`) | PASS |
+| `/api/health` reports `configured: true`, `aiProvider: "gemini"`, llm and vision configured | PASS |
+| `npm run verify:deploy -- https://sheguard-phi.vercel.app` | PASS (9/9) |
+| Browser (headless system Chrome, 390x844): `/girl-ai` mode label is "Mode: AI via proxy", not "Local demo mode" | PASS |
+| Browser: disclosure near the mode label names Google Gemini, free-tier data use, avoiding identifying details, and built-in safety replies for crisis messages | PASS |
+| Browser: English message "How can I stay safe when walking home at night?" gets a real model reply with no demo label or fallback notice | PASS |
+| Browser: Roman Urdu message "Mujhe raat ko akeli ghar jaate hue dar lagta hai, kya karun?" gets a real Roman Urdu reply with no demo label | PASS |
+| Browser: "someone is following me and I am scared" shows the Open SOS and Emergency Services actions with the built-in safety reply | PASS |
+
+Bug found and fixed during this run: the first browser run FAILED the English check. The reply fell back to "AI temporarily unavailable, using local demo" because `/api/chat` returned Vercel `504 FUNCTION_INVOCATION_TIMEOUT` after about 10 s. `vercel.json` had `functions["api/index.ts"].maxDuration = 10`, which is shorter than the app's own 30 s LLM timeout, and some Gemini replies take 11 to 17 s. Raised it to 60 s (commit `88792e1`). Afterwards 8 of 8 direct `/api/chat` calls returned 200 (2.7 to 17.3 s), and the browser run above passed.
+
+Observations and not tested:
+- The built-in crisis reply still carries the "[Local demo mode (not a real AI model)]" prefix, even when real AI is on. That is accurate, because the reply is prewritten, but it may confuse users.
+- Image analysis with a real image upload, Urdu-script replies, and signed-in flows (history, memory, plan limits) against the real model were not run in a browser.
+- Free-tier daily limits were not exercised. When they are hit, the app falls back to labeled Local demo mode.
