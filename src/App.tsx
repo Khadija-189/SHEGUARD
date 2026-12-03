@@ -1,4 +1,6 @@
-import { Outlet, Route, Routes } from 'react-router-dom';
+import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import { PageSkeleton } from './components/ui';
+import { isStandalone } from './pwa/install';
 import { AppShell } from './components/layout';
 import { PublicLayout } from './components/public';
 import { NoIndexSeo } from './seo';
@@ -46,6 +48,10 @@ const lazyPublic = {
 };
 export type PublicPages = Record<keyof typeof lazyPublic, Page>;
 
+/** Installed app (display-mode: standalone) skips the marketing landing page and opens the dashboard. */
+function HomeRoute() {
+  return isStandalone() ? <Navigate to="/dashboard" replace /> : <LandingPage />;
+}
 function AppShellLayout() {
   return (
     <AppShell>
@@ -60,11 +66,11 @@ export default function App({ publicPages = lazyPublic }: { publicPages?: Public
     publicPages;
   const { LoginPage, SignupPage, ForgotPasswordPage, ResetPasswordPage, VerifyEmailPage } = lazyAuth;
   return (
-    <Suspense fallback={<div role="status" aria-live="polite" className="p-6">Loading…</div>}>
+    <Suspense fallback={<PageSkeleton />}>
     <Routes>
       {/* Public_Site: marketing layout, no in-app navigation or floating SOS. */}
       <Route element={<PublicLayout />}>
-        <Route path="/" element={<LandingPage />} />
+        <Route path="/" element={<HomeRoute />} />
         <Route path="/features" element={<FeaturesPage />} />
         <Route path="/how-it-works" element={<HowItWorksPage />} />
         <Route path="/safety" element={<SafetyPage />} />

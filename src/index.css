@@ -12,3 +12,61 @@
     outline-offset: 2px;
   }
 }
+/* Native-app feel */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+@layer base {
+  body {
+    overscroll-behavior-y: contain;
+  }
+  button,
+  summary,
+  [role='button'],
+  nav a {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+  }
+  button:not(:disabled),
+  nav a {
+    transition: transform var(--motion-fast) ease-out, filter var(--motion-fast) ease-out;
+  }
+  button:not(:disabled):active {
+    filter: brightness(0.92);
+  }
+}
+@media (max-width: 1023px) {
+  /* 16px+ prevents iOS Safari from zooming into focused fields; 44px keeps them easy to tap. */
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+  select,
+  textarea {
+    font-size: 16px !important;
+    min-height: 44px;
+  }
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes skeleton-pulse {
+  50% { opacity: 0.5; }
+}
+.page-enter { animation: page-in var(--motion-base) ease-out backwards; }
+.sheet-panel { animation: sheet-up var(--motion-base) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.sheet-backdrop { animation: fade-in var(--motion-fast) ease-out backwards; }
+.skeleton { animation: skeleton-pulse 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .page-enter, .sheet-panel, .sheet-backdrop, .skeleton { animation: none; }
+  button, nav a { transition: none !important; }
+}

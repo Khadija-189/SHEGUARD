@@ -11,3 +11,5 @@ export { LoadingState, EmptyState, ErrorState } from './states';
 export type { StateProps } from './states';
 export { focusRing } from './focus';
 export { default as PageHeader } from './PageHeader';
+export { default as BottomSheet } from './BottomSheet';
+export { default as PageSkeleton, SkeletonBlock } from './Skeleton';

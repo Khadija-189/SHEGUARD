@@ -4,6 +4,8 @@ import { useLanguage } from '../../i18n';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import NavSidebar from './NavSidebar';
 import NavBottomBar from './NavBottomBar';
+import MobileAppBar from './MobileAppBar';
+import InstallPrompt from './InstallPrompt';
 import Footer from './Footer';
 import AccountMenu from './AccountMenu';
 import LocalOnlyLabel from './LocalOnlyLabel';
@@ -27,22 +29,26 @@ export default function AppShell({ children }: { children: ReactNode }) {
     document.documentElement.lang = HTML_LANG[language];
   }, [dir, language]);
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-[100dvh]">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:p-2">
         {t('common.skipToContent')}
       </a>
       {isDesktop && <NavSidebar />}
       <div className="flex min-w-0 flex-1 flex-col">
-        {!isDesktop && <NavBottomBar />}
+        {!isDesktop && <MobileAppBar />}
         <AccountMenu />
         <LocalOnlyLabel />
         <ImportLocalDataPrompt />
-        <div id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 pb-28">
-          {children}
+        {!isDesktop && <InstallPrompt />}
+        <div id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-4 lg:py-6 lg:pb-28">
+          <div key={pathname} className="page-enter">
+            {children}
+          </div>
         </div>
         <Footer />
       </div>
-      <FloatingSosButton />
+      {/* One SOS control per layout: the centre tab on mobile, the floating button on desktop. */}
+      {isDesktop ? <FloatingSosButton /> : <NavBottomBar />}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { InstallCard } from '../components/layout/InstallPrompt';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import FloatingSosScopeNotice from '../components/layout/FloatingSosScopeNotice';
@@ -142,6 +143,7 @@ export default function SettingsPage() {
         <AiDisclosure variant="settings" className="" />
         <p data-testid="settings-storage-limits">{t('settings.storageLimits')}</p>
       </Card>
+      <InstallCard />
       <MyPlanNotice />
       <AccountPrivacyPanel />
       <DataTransferPanel />

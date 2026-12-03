@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../i18n';
+import { isStandalone } from '../../pwa/install';
 
 const LINKS = [
   { to: '/safe-places', key: 'footer.safePlaces' },
@@ -13,9 +14,11 @@ const LINKS = [
 
 export default function Footer() {
   const { t } = useLanguage();
+  const standalone = isStandalone(); // installed app: no marketing links, keep the safety disclaimer
   return (
     <footer className="bg-brand-900 text-brand-50">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 pb-24 text-sm">
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 pb-[calc(6rem+env(safe-area-inset-bottom))] text-sm lg:pb-24">
+        {!standalone && (
         <nav aria-label={t('footer.links')}>
           <ul className="flex flex-wrap gap-x-4 gap-y-2">
             {LINKS.map((l) => (
@@ -25,6 +28,7 @@ export default function Footer() {
             ))}
           </ul>
         </nav>
+        )}
         <p>{t('footer.disclaimer')}</p>
       </div>
     </footer>

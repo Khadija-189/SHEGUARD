@@ -5,6 +5,7 @@ import AnalyticsRouteTracker from './components/common/AnalyticsRouteTracker';
 import App from './App';
 import './index.css';
 import { AuthProvider } from './store/AuthContext';
+import SplashDismiss from './components/layout/SplashDismiss';
 import { startSyncService } from './services/syncService';
 
 const root = document.getElementById('root');
@@ -36,6 +37,7 @@ createRoot(root).render(
   <StrictMode>
     <BrowserRouter>
       <AuthProvider>
+        <SplashDismiss />
         <AnalyticsRouteTracker />
         <App />
       </AuthProvider>

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { AlertCircle, Inbox, Loader2 } from 'lucide-react';
 import { useLanguage } from '../../i18n';
+import { SkeletonBlock } from './Skeleton';
 
 /** Unified props contract for LoadingState, EmptyState and ErrorState. */
 export interface StateProps {
@@ -16,6 +17,10 @@ export function LoadingState({ title, description, action }: StateProps) {
       <Loader2 aria-hidden="true" className="h-5 w-5 animate-spin motion-reduce:animate-none" />
       <span>{title ?? t('common.loading')}</span>
       {description && <p className="text-sm text-brand-700">{description}</p>}
+      <div aria-hidden="true" className="mt-2 w-full max-w-md space-y-2">
+        <SkeletonBlock className="h-4 w-full" />
+        <SkeletonBlock className="h-4 w-4/5" />
+      </div>
       {action}
     </div>
   );

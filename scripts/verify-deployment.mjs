@@ -87,6 +87,8 @@ await check('/manifest.webmanifest', async () => {
   try { j = JSON.parse(r.text); } catch { throw new Error('not JSON'); }
   must(j.name === 'SHEGUARD', `name is "${j.name}"`);
   must(Array.isArray(j.shortcuts) && j.shortcuts.length > 0, 'no shortcuts');
+  must(j.display === 'standalone', `display is "${j.display}"`);
+  must(j.start_url === '/dashboard', `start_url is "${j.start_url}"`);
 });
 
 await check('/sw.js', async () => {
