@@ -12,6 +12,7 @@ import MemoryPanel from '../components/girlAi/MemoryPanel';
 import ConversationHistoryPanel from '../components/girlAi/ConversationHistoryPanel';
 import { parseRememberRequest, proposeMemory, hasMemoryConsent } from '../services/memoryService';
 import type { StoredMessage } from '../services/conversationService';
+import AiDisclosure from '../components/girlAi/AiDisclosure';
 import { Phone } from 'lucide-react';
 import { fallbackNotice, isProxyAvailable, sendMessage } from '../services/girlAiService';
 import { LOCAL_DEMO_LABEL } from '../services/localDemoReplies';
@@ -207,6 +208,7 @@ export default function GirlAiPage() {
       <p role="status" data-testid="mode-label" className="text-sm font-semibold text-brand-800">
         <Badge variant={proxy ? 'success' : 'neutral'}>Mode: {proxy ? PROXY_LABEL : LOCAL_DEMO_LABEL}</Badge>
       </p>
+      {proxy && <AiDisclosure variant="girlAi" />}
       {notice && (
         <p role="status" data-testid="mode-notice" className="text-sm text-neutral-700">
           {notice}

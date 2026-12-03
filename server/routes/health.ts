@@ -13,6 +13,11 @@ export interface HealthServices {
   routing: ServiceState;
 }
 
+/** Non-secret provider label from LLM_PROVIDER (an id like "gemini"), or null when unset or not a plain id. */
+export function readAiProvider(): string | null {
+  const raw = process.env.LLM_PROVIDER?.trim().toLowerCase() ?? '';
+  return /^[a-z0-9_-]{1,32}$/.test(raw) && raw !== 'none' ? raw : null;
+}
 export const API_VERSION = '2.0.0';
 
 const set = (...names: string[]): ServiceState =>
@@ -35,6 +40,7 @@ export function readServiceStates(llm: LlmClient): HealthServices {
 export function buildHealth(llm: LlmClient) {
   return {
     configured: llm.isConfigured(),
+    aiProvider: llm.isConfigured() ? readAiProvider() : null,
     services: readServiceStates(llm),
     scheduler: set('CRON_SECRET'),
     version: API_VERSION,

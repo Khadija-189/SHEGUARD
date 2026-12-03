@@ -10,6 +10,7 @@ import DataTransferPanel from '../components/common/DataTransferPanel';
 import PinSettingsPanel from '../components/common/PinSettingsPanel';
 import NoGuaranteedDeliveryNotice from '../components/common/NoGuaranteedDeliveryNotice';
 import { isSavingEnabled, setSavingEnabled } from '../services/conversationStore';
+import AiDisclosure from '../components/girlAi/AiDisclosure';
 import { useLanguage } from '../i18n';
 import { Alert, Button, Card, FormField, PageHeader, controlClass, focusRing } from '../components/ui';
 import { clearAllStores } from '../store/db';
@@ -138,6 +139,7 @@ export default function SettingsPage() {
       </Card>
       <Card title={t('settings.privacyTitle')} data-testid="settings-privacy" className="space-y-2">
         <p>{t('settings.privacyBody')}</p>
+        <AiDisclosure variant="settings" className="" />
         <p data-testid="settings-storage-limits">{t('settings.storageLimits')}</p>
       </Card>
       <MyPlanNotice />

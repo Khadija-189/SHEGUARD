@@ -36,4 +36,19 @@ describe('GET /api/health', () => {
     expect(res.body.services).toMatchObject({ database: 'configured', llm: 'configured', email: 'configured', routing: 'configured', vision: 'not_configured', notification: 'not_configured', storage: 'not_configured' });
     expect(res.text).not.toMatch(/SECRET|postgres:|osrm|re_/);
   });
+  it('exposes only a plain aiProvider label when the LLM is configured', async () => {
+    const prev = process.env.LLM_PROVIDER;
+    try {
+      process.env.LLM_PROVIDER = 'gemini';
+      expect((await request(app(true)).get('/api/health')).body.aiProvider).toBe('gemini');
+      expect((await request(app(false)).get('/api/health')).body.aiProvider).toBeNull();
+      process.env.LLM_PROVIDER = 'https://x.example/?k=SECRET';
+      expect((await request(app(true)).get('/api/health')).body.aiProvider).toBeNull();
+      delete process.env.LLM_PROVIDER;
+      expect((await request(app(true)).get('/api/health')).body.aiProvider).toBeNull();
+    } finally {
+      if (prev === undefined) delete process.env.LLM_PROVIDER;
+      else process.env.LLM_PROVIDER = prev;
+    }
+  });
 });

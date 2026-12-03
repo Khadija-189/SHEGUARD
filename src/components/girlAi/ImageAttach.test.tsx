@@ -61,7 +61,7 @@ describe('ImageAttach', () => {
     render(<ImageAttach onAnalysis={onAnalysis} />);
     await userEvent.upload(screen.getByTestId('image-input'), png());
     const dialog = await screen.findByRole('dialog');
-    expect(dialog).toHaveTextContent(/sent to the AI provider/i);
+    expect(dialog).toHaveTextContent(/sent to the configured AI provider/i);
     expect(dialog).toHaveTextContent(/not stored/i);
     expect(calls).not.toContain('POST /api/vision/analyze');
     await userEvent.click(screen.getByRole('button', { name: 'Allow and attach' }));

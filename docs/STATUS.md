@@ -7,6 +7,7 @@ This file assigns one honesty status to every v2 capability in `.kiro/specs/sheg
 | Status | Meaning |
 |---|---|
 | **Completed and tested** | Works without any external provider and a test run is recorded in `TESTING_REPORT.md` (the kind of run is named in the Evidence column). |
+| **Implemented and configured in production** | The code has tests and the provider is configured on the production deployment. Only the checks named in the Evidence column were run against the real provider. Quality of replies from a real model is not guaranteed. |
 | **Implemented but awaiting configuration** | The code exists and has tests, but it needs a provider or production setting that is not set (LLM, vision, Twilio, Resend, Vercel Blob, Neon in production, routing, Vercel Cron). Tests use fakes or an embedded database, not the real service. |
 | **Not implemented or requires platform support** | Not built, or not possible in a web app. |
 
@@ -86,8 +87,8 @@ Abbreviations: "vitest" = unit, component or server integration tests in the ful
 | Capability | Status | Evidence | Config needed |
 |---|---|---|---|
 | Local demo mode, labeled, English and Roman Urdu | Completed and tested | `e2e/girlAi.spec.ts` and the original browser checks 20 to 22 | None |
-| Chat through an LLM provider | Implemented but awaiting configuration | vitest with a fake provider. The `/api/chat` path was never run against a real LLM | `LLM_API_KEY`, `LLM_MODEL`, and the base URL variable in `.env.example` |
-| Safety rules prompt, emergency and self-harm handling | Implemented but awaiting configuration | vitest with a fake provider. Behavior of a real model was not observed | LLM settings |
+| Chat through an LLM provider | Implemented and configured in production | Production uses Google Gemini through its OpenAI-compatible endpoint (`LLM_PROVIDER=gemini`, model `gemini-flash-lite-latest`). `/api/health` reports llm configured. `/api/chat` returned real replies in English and Roman Urdu, and the browser check is recorded in `TESTING_REPORT.md` under "v2 Real AI in production". vitest otherwise uses a fake provider. Free-tier key: Google may use submitted content to improve its products, and daily limits apply. The UI discloses this | `LLM_API_KEY`, `LLM_MODEL`, `LLM_PROVIDER`, `LLM_BASE_URL` (see `.env.example`) |
+| Safety rules prompt, emergency and self-harm handling | Implemented and configured in production | Danger, abuse and self-harm messages are answered by built-in safety replies and are not sent to the model (vitest, plus the production browser check for a danger message). Behavior of the real model on other sensitive topics was not systematically tested | LLM settings |
 | Conversation history, per-user message limit | Implemented but awaiting configuration | Server tests on PGlite | `DATABASE_URL`, LLM settings |
 | Urdu-script replies | Implemented but awaiting configuration | Not run in a browser; real model replies not observed | LLM settings |
 | Voice input and spoken replies | Implemented but awaiting configuration | `VoiceCallScreen.test.tsx` with a mocked speech API. No real microphone or speech synthesis run in a browser | None on the server; depends on the user's browser and microphone permission. Needs an LLM for non-local replies |
@@ -106,7 +107,7 @@ Abbreviations: "vitest" = unit, component or server integration tests in the ful
 
 | Capability | Status | Evidence | Config needed |
 |---|---|---|---|
-| Image analysis by a vision provider | Implemented but awaiting configuration | vitest with a fake provider. Without a provider the API returns `503 vision_not_configured` and never describes the image. Real provider not run | `VISION_API_KEY` and related variables |
+| Image analysis by a vision provider | Implemented and configured in production | `VISION_*` points at Google Gemini (same endpoint and model). `/api/health` reports vision configured. vitest with a fake provider. A real image upload through the browser was not run. Without a provider the API returns `503 vision_not_configured` and never describes the image | `VISION_API_KEY`, `VISION_MODEL`, `VISION_BASE_URL` |
 | Validation by content signature, size limit (4 MB for this route) | Implemented but awaiting configuration | Server tests on PGlite | `DATABASE_URL`, vision settings |
 
 ## Requirement 16: SOS and provider alerts

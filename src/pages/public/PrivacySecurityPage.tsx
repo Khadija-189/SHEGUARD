@@ -1,3 +1,4 @@
+import AiDisclosure from '../../components/girlAi/AiDisclosure';
 import { Card } from '../../components/ui';
 import { PageBody, PageHero, StatusBadge } from '../../components/public';
 
@@ -26,7 +27,7 @@ export default function PrivacySecurityPage() {
               <h2 className="text-lg font-bold">Girl AI conversations</h2>
               <StatusBadge status="awaiting" />
             </div>
-            <p className="mt-2 text-sm">When a server and language-model key are configured, your messages are sent to that server to produce a reply. Do not share information you are not comfortable sending.</p>
+            <AiDisclosure variant="privacy" className="mt-2 text-sm" />
           </Card>
           <Card as="article">
             <div className="flex items-center justify-between gap-2">

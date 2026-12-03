@@ -54,7 +54,7 @@ Status of each feature group. Per-capability rows are in [docs/STATUS.md](docs/S
 | Postgres schema and migrations (7 SQL files) | Implemented but awaiting configuration |
 | Server persistence and sync of contacts, SOS events, journeys, incidents, consent | Implemented but awaiting configuration |
 | Export and import round trip | Implemented but awaiting configuration |
-| Girl AI through an LLM, history, message limit, memory with consent, Urdu replies | Implemented but awaiting configuration |
+| Girl AI through an LLM (Google Gemini in production), history, message limit, memory with consent, Urdu replies | Implemented and configured in production for chat and image analysis. Chat was checked in production in English and Roman Urdu. Image upload and Urdu-script replies were not run in a browser. History, memory and limits are Implemented but awaiting configuration of the database where noted above |
 | Voice input, voice-call screen, animated avatar | Implemented but awaiting configuration |
 | Cycle data on the server and sharing with Girl AI | Implemented but awaiting configuration |
 | Image analysis by a vision provider | Implemented but awaiting configuration |
@@ -78,8 +78,8 @@ Status of each feature group. Per-capability rows are in [docs/STATUS.md](docs/S
 | Feature | Variables | Status |
 |---|---|---|
 | Accounts, all server data | `DATABASE_URL` (Neon), `ENCRYPTION_KEY`, `SESSION_SECRET` | Implemented but awaiting configuration |
-| Girl AI with a real LLM | `LLM_API_KEY`, `LLM_MODEL` (`LLM_PROVIDER`, `LLM_BASE_URL`) | Implemented but awaiting configuration |
-| Image analysis | `VISION_API_KEY` (`VISION_MODEL`, `VISION_BASE_URL`) | Implemented but awaiting configuration |
+| Girl AI with a real LLM | `LLM_API_KEY`, `LLM_MODEL`, `LLM_PROVIDER=gemini`, `LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai` | Implemented and configured in production (Gemini free tier: Google may use submitted content to improve its products, daily limits apply; the app tells users this) |
+| Image analysis | `VISION_API_KEY`, `VISION_MODEL`, `VISION_BASE_URL` (Gemini, same endpoint) | Implemented and configured in production (no real image upload run in a browser) |
 | Password reset, verification email | `RESEND_API_KEY`, `EMAIL_FROM` | Implemented but awaiting configuration |
 | SMS alerts and delivery status | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER`, `TWILIO_WEBHOOK_URL` or `SITE_URL` | Implemented but awaiting configuration |
 | Attachments | `BLOB_READ_WRITE_TOKEN` | Implemented but awaiting configuration |

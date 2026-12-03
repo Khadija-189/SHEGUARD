@@ -1,3 +1,4 @@
+import AiDisclosure from './AiDisclosure';
 import { useEffect, useRef, useState } from 'react';
 import { ImagePlus, X } from 'lucide-react';
 import { Alert, Button, Modal } from '../ui';
@@ -162,11 +163,8 @@ export default function ImageAttach({ question, onAnalysis, onFileChange, disabl
           </>
         }
       >
-        <p className="text-sm">
-          When you analyze an image, it is sent to the AI provider configured for this app so it can describe what is visible. Location and
-          camera details embedded in the file are removed first. The image is not stored. You can withdraw this consent at any time in
-          your privacy settings.
-        </p>
+        <AiDisclosure variant="image" />
+        <p className="mt-2 text-sm">You can withdraw this consent at any time in your privacy settings.</p>
       </Modal>
     </div>
   );

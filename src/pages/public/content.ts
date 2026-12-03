@@ -99,7 +99,7 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: 'Is Girl AI available?',
-    a: 'Only where the server has a language-model key configured. Otherwise the app says it is unavailable instead of pretending.',
+    a: 'Yes, when the server has an AI provider configured. Otherwise the app labels replies as Local demo mode instead of pretending.',
   },
   {
     q: 'Can SHEGUARD trigger SOS from the power button or by shaking the phone?',

@@ -423,5 +423,11 @@
   "more.fakeCall": "Fake Call",
   "more.pricing": "Pricing",
   "more.cycle": "Cycle tracker",
-  "more.about": "About"
+  "more.about": "About",
+  "ai.disclosure.girlAi": "When real AI is on, your messages are sent to {provider} to write replies. Avoid sharing names, addresses or other identifying details. Messages about danger or self-harm get SHEGUARD's built-in safety replies instead.",
+  "ai.disclosure.image": "If you allow this, the image you choose is sent to {provider} so it can describe what is visible. Avoid images that show faces, names or addresses. Location and camera details are removed first and the image is not stored by SHEGUARD.",
+  "ai.disclosure.privacy": "When real AI is on, the messages you type in Girl AI, and any images you choose to analyse, are sent to {provider} to generate replies. Avoid sharing names, addresses or other identifying details. Messages about danger or self-harm are not sent to the AI. SHEGUARD answers them with its own built-in safety replies.",
+  "ai.disclosure.settings": "If you use Girl AI with real AI on, your messages (and images you choose to analyse) are sent to {provider} to write replies. Avoid sharing identifying details. Danger and self-harm messages get SHEGUARD's built-in safety replies instead.",
+  "ai.disclosure.faq": "Yes, when real AI is on. Your messages, and images you choose to analyse, are sent to {provider} to generate replies. Avoid sharing names, addresses or other identifying details. Danger and self-harm messages are answered by SHEGUARD's built-in safety replies instead.",
+  "ai.disclosure.freeTier": "On Google's free tier, Google may use this data to improve its products."
 }
