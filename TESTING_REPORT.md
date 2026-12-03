@@ -320,3 +320,16 @@ Observations and not tested:
 - The built-in crisis reply still carries the "[Local demo mode (not a real AI model)]" prefix, even when real AI is on. That is accurate, because the reply is prewritten, but it may confuse users.
 - Image analysis with a real image upload, Urdu-script replies, and signed-in flows (history, memory, plan limits) against the real model were not run in a browser.
 - Free-tier daily limits were not exercised. When they are hit, the app falls back to labeled Local demo mode.
+
+## Mobile app experience
+
+Checked on the change "Mobile: native app shell, bottom tabs, install prompt, splash, transitions" (< 1024px only; the desktop sidebar layout is unchanged).
+
+- **Layout (headless system Chrome, 390x844, before and after):** `/`, `/dashboard`, `/sos`, `/girl-ai`, `/contacts`, `/settings` were captured on the old production build and on the new build. After the change, a sticky app bar sits on top, a fixed bottom tab bar (Home, Girl AI, centre SOS, Safety, More) sits at the bottom, and the floating SOS button no longer shows on mobile. At 768 and 1280 px the dashboard, SOS and settings pages were viewed with no regressions. The 1280 px view keeps the sidebar and the floating SOS button.
+- **More sheet:** Opens as a bottom sheet with Contacts, Journey, Emergency Services, History, Incidents, Cycle, Safe Places, Settings, Support, the language switch and Install app (when available). Admin is listed only for the admin and support roles. Unit tests: `src/components/layout/NavBottomBar.test.tsx`.
+- **Installability:** The production manifest has `display: standalone`, `start_url: /dashboard`, `scope: /` and `id: /`. `npm run verify:deploy` now checks this and passed 9/9 against production. Apple meta tags and `viewport-fit=cover` were added. In standalone mode `/` redirects to `/dashboard` and the footer links are hidden. This was not run on a real iPhone or Android device, so the `beforeinstallprompt` prompt and the iOS instruction sheet are untested on hardware.
+- **Splash:** An inline burgundy launch screen in `index.html` is removed on the first React render, with a CSS fail-safe after 8 s. Route chunks show a skeleton instead of "Loading…" text.
+- **Motion:** Page transitions are CSS only (fade and slide); the sheet slides up. Both are disabled under `prefers-reduced-motion`.
+- **Automated results:** `tsc -b`, `npm run lint` and `npm run verify:seo` pass. The full vitest run passes (566 tests before the new test file was added, then the layout folder: 9 passed). The Playwright e2e suite passes, 30/30 (responsive, a11y, offline, SOS, auth).
+- **Bundle:** The main chunk went from about 86.9 kB gzip to 90.45 kB gzip (+3.5 kB).
+- **Screenshots:** `docs/screenshots/mobile-app-*.png` are taken from production at 390x844.
