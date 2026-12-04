@@ -15,6 +15,7 @@ import {
 import { useAuth } from '../store/AuthContext';
 import { getSettings } from '../store/localStorage';
 import { getServerId } from '../services/syncService';
+import { accountName } from '../services/profileService';
 import {
   createGuardianInvite,
   inviteMessage,
@@ -83,13 +84,13 @@ export default function TrustedContactsPage() {
   async function startInvite(contact: TrustedContact) {
     setInviteError(false);
     setCopied(false);
-    const r = await createGuardianInvite(contact.id, getSettings().sosName ?? '');
+    const r = await createGuardianInvite(contact.id, accountName() || (getSettings().sosName ?? ''));
     if (!r.ok) {
       setInvite(null);
       setInviteError(true);
       return;
     }
-    setInvite({ contact, url: r.inviteUrl, message: inviteMessage(getSettings().sosName ?? '', r.inviteUrl) });
+    setInvite({ contact, url: r.inviteUrl, message: inviteMessage(accountName() || (getSettings().sosName ?? ''), r.inviteUrl) });
     void refreshGuardians();
   }
   async function stopAlerts(contact: TrustedContact) {
