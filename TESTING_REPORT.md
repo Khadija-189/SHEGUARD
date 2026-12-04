@@ -421,3 +421,23 @@ Not tested:
 - Battery: Chrome headless reports a value, but a real device level was not checked. Firefox and Safari do not expose `getBattery`, so the alert omits the battery there.
 - Clicking the notification (opens `/alert/<token>`) was not clicked automatically. The page was opened from the URL in the notification data instead.
 - Mesh relay without any signal is native-only and not built. The plan is in `docs/NATIVE_ASSESSMENT.md`.
+
+## Phone number fix
+
+**Symptom:** "The number is not saving."
+
+**Root cause.** The app and the API had separate, different phone rules. Both only stripped spaces and dashes and then required `^\+?\d{7,15}$`.
+- Urdu/Arabic-Indic digits (۰۳۰۰…) and other common typing styles (`0092…`, `+92 0300…`) were rejected. The form message did not say what to type.
+- Numbers were stored as typed (`0300…`), never as E.164, so the same person could appear in different forms on the phone, in the account, and on the guardian page.
+- When signed in, a number the server refused stayed in the sync queue with status `error`. Nothing on the screen said so, so the contact looked saved but never reached the account.
+- Contacts saved after sign-in could re-trigger the "import local data" question, which hid the real state.
+
+**Fix.** One shared rule, `src/shared/phone.ts`, used by the forms, the local store and the API validators (`phoneField`, profile). It accepts Latin, Arabic-Indic and Persian digits with spaces, dashes and invisible marks. Pakistani numbers (`03001234567`, `0300-1234567`, `0300 1234567`, `+923001234567`, `+92 300 1234567`, `923001234567`, `0092…`) become `+92XXXXXXXXXX`. Other international numbers (7 to 15 digits) are kept as `+digits`. The forms show a hint and an inline error. A save shows a toast that says whether the number is on this device only or also in the account. Sync errors are shown with a "Try again" button. Settings shows the saved alert number.
+
+**Tests.** Client: `src/shared/phone.test.ts`, `contactsService.test.ts`, `importLocalService.test.ts`. Server: `server/contacts.test.ts`, `api/_lib/validation/validation.test.ts`, `server/sosV3.test.ts`. E2E: `e2e/contacts-phone.spec.ts`. In the commit tree, `tsc -b`, lint and build pass. The related vitest files pass (100 tests).
+
+**Production (https://sheguard-phi.vercel.app, Pixel 7, fresh @example.com account, signed in)** (`scripts/prod-probe-phone.mjs`, `scripts/prod-phone-persist.mjs`):
+- Each of `03001234567`, `0300-1234567`, `0300 1234567`, `+923001234567`, `+92 300 1234567`, `923001234567`, `0092 300 1234567`, both Urdu digit forms: local `+923001234567`, queue `synced`, server `+923001234567`. `+14155550123` was kept as is.
+- `+92 (300) 123-4567` (parentheses) is still rejected, with a clear inline error.
+- Four contacts in mixed formats persisted after reload and are in `GET /api/contacts` as `+92…`. The Settings alert phone `0311 2223334` saved as `+923112223334`, survived reload and is on the server profile.
+- The test users were deleted.
