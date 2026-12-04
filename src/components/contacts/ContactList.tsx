@@ -11,9 +11,14 @@ interface Props {
   onToggleShare: (c: TrustedContact) => void;
   /** Shown only when the SMS provider is configured and the user is signed in. */
   onVerify?: (c: TrustedContact) => void;
+  /** Shown when Web Push guardian alerts are available and the user is signed in. */
+  onInvite?: (c: TrustedContact) => void;
+  onStopAlerts?: (c: TrustedContact) => void;
+  /** Guardian status text per contact id, e.g. 'Alerts on · 1 device'. */
+  guardianStatus?: Record<string, { text: string; active: boolean }>;
 }
 
-export default function ContactList({ contacts, ...handlers }: Props) {
+export default function ContactList({ contacts, guardianStatus, ...handlers }: Props) {
   const { t } = useLanguage();
   if (contacts.length === 0) {
     return <EmptyState title={t('contacts.empty')} description={t('contacts.emptyHint')} />;
@@ -21,7 +26,7 @@ export default function ContactList({ contacts, ...handlers }: Props) {
   return (
     <ul className="space-y-3">
       {contacts.map((c) => (
-        <ContactCard key={c.id} contact={c} {...handlers} />
+        <ContactCard key={c.id} contact={c} guardianStatus={guardianStatus?.[c.id]} {...handlers} />
       ))}
     </ul>
   );

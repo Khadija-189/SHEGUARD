@@ -6,7 +6,8 @@ import { writeAuditLog } from '../audit.js';
 import { decryptField, encryptField } from '../crypto.js';
 import type { Db } from '../db.js';
 import { authorize, idParam, invalid, notFound, resolveOwnContactIds } from '../ownedRoute.js';
-import { getNotificationProvider } from '../providers/notification.js';
+import { getNotificationProvider, getPushProvider } from '../providers/notification.js';
+import { sendGuardianAlerts, type GuardianAlertResult } from '../guardians/alerts.js';
 import { parseBody, sosCreateSchema, sosUpdateSchema } from '../validation/index.js';
 
 type EventRow = typeof emergencyEvents.$inferSelect;
@@ -31,6 +32,8 @@ function view(row: EventRow, deliveries: DeliveryRow[] = []) {
     // Delivery rows are written only by the provider integration; test events never have any.
     deliveries: deliveries.map((d) => ({
       contactId: d.contactId,
+      guardianLinkId: d.guardianLinkId,
+      channel: d.channel,
       status: d.status,
       updatedAt: d.updatedAt.toISOString(),
     })),
@@ -152,21 +155,26 @@ export async function notifySosHandler(req: Request, res: Response): Promise<voi
     return;
   }
   const provider = getNotificationProvider();
-  if (!provider.configured) {
+  const push = getPushProvider();
+  if (!provider.configured && !push.configured) {
     res.status(503).json({ error: 'notification_not_configured' });
     return;
   }
   const body = row.messageEnc ? decryptField(row.messageEnc, aad(row.userId)) : null;
-  if (!body) return invalid(res, { message: 'required' });
+  if (provider.configured && !body && !push.configured) return invalid(res, { message: 'required' });
   const ids = row.contactIds as string[];
-  const contacts = ids.length
-    ? await ctx.db
-        .select()
-        .from(trustedContacts)
-        .where(and(eq(trustedContacts.userId, ctx.user.id), inArray(trustedContacts.id, ids)))
-    : [];
+  const contacts =
+    provider.configured && body && ids.length
+      ? await ctx.db
+          .select()
+          .from(trustedContacts)
+          .where(and(eq(trustedContacts.userId, ctx.user.id), inArray(trustedContacts.id, ids)))
+      : [];
   const existing = await deliveriesFor(ctx.db, id);
-  const alreadySent = new Set(existing.filter((d) => d.status !== 'failed').map((d) => d.contactId));
+  const alreadySent = new Set(existing.filter((d) => d.status !== 'failed' && d.contactId).map((d) => d.contactId as string));
+  const guardianAlreadySent = new Set(
+    existing.filter((d) => d.channel === 'push' && d.status !== 'failed' && d.guardianLinkId).map((d) => d.guardianLinkId as string),
+  );
   const skipped: NotifySkip[] = [];
   const eligible: (typeof contacts)[number][] = [];
   for (const c of contacts) {
@@ -176,13 +184,22 @@ export async function notifySosHandler(req: Request, res: Response): Promise<voi
     else if (!c.notifySos) skipped.push({ contactId: c.id, reason: 'no_consent' });
     else eligible.push(c);
   }
-  if (eligible.length === 0) {
+  // Guardian alerts (Web Push) go to every accepted, non-revoked guardian of this user.
+  const guardianResults: GuardianAlertResult[] = push.configured
+    ? await sendGuardianAlerts(
+        ctx.db,
+        push,
+        { eventId: id, userId: ctx.user.id, createdAt: row.createdAt, lat: row.locationConsent ? row.lat : null, lng: row.locationConsent ? row.lng : null },
+        guardianAlreadySent,
+      )
+    : [];
+  if (eligible.length === 0 && guardianResults.length === 0 && guardianAlreadySent.size === 0) {
     res.status(422).json({ error: 'no_eligible_contacts', skipped });
     return;
   }
   const results: NotifyResult[] = [];
   for (const c of eligible) {
-    const r = await provider.send({ to: c.phone, body });
+    const r = await provider.send({ to: c.phone, body: body! });
     const status = r.status === 'accepted' ? 'sent_to_provider' : 'failed';
     const messageId = r.providerMessageId ?? `${status === 'failed' ? 'failed' : 'unknown'}:${randomUUID()}`;
     // One row per contact: a retry replaces the earlier failed row.
@@ -200,7 +217,11 @@ export async function notifySosHandler(req: Request, res: Response): Promise<voi
       .values({ emergencyEventId: id, contactId: c.id, providerMessageId: messageId, status });
     results.push({ contactId: c.id, status });
   }
-  const anyAccepted = results.some((r) => r.status === 'sent_to_provider') || alreadySent.size > 0;
+  const anyAccepted =
+    results.some((r) => r.status === 'sent_to_provider') ||
+    guardianResults.some((r) => r.status === 'sent_to_provider') ||
+    alreadySent.size > 0 ||
+    guardianAlreadySent.size > 0;
   const aggregate = row.deliveryStatus === 'delivered' ? 'delivered' : anyAccepted ? 'sent_to_provider' : 'failed';
   const [updated] = await ctx.db
     .update(emergencyEvents)
@@ -208,5 +229,5 @@ export async function notifySosHandler(req: Request, res: Response): Promise<voi
     .where(and(eq(emergencyEvents.id, id), eq(emergencyEvents.userId, ctx.user.id)))
     .returning();
   await writeAuditLog(ctx.user.id, 'sos.notify', 'emergency_event', id, { status: aggregate }, ctx.db);
-  res.json({ event: view(updated!, await deliveriesFor(ctx.db, id)), results, skipped });
+  res.json({ event: view(updated!, await deliveriesFor(ctx.db, id)), results, skipped, guardianResults });
 }

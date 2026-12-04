@@ -234,9 +234,14 @@ export interface ContactSendResult {
   contactId: string;
   status: ContactSendStatus;
 }
+/** One Web Push alert to a guardian's device. `sent_to_provider` means the push service accepted it; there is no read receipt. */
+export interface GuardianSendResult {
+  label: string;
+  status: 'sent_to_provider' | 'failed';
+}
 /** Outcome of asking the server to hand the prepared message to the SMS provider. */
 export type ProviderSendOutcome =
-  | { ok: true; sent: number; failed: number; skipped: number; contacts: ContactSendResult[] }
+  | { ok: true; sent: number; failed: number; skipped: number; contacts: ContactSendResult[]; guardians?: GuardianSendResult[] }
   | { ok: false; code: string };
 function skipStatus(reason: string): ContactSendStatus {
   if (reason === 'unverified') return 'skipped_unverified';
@@ -267,6 +272,7 @@ export async function sendSosViaProvider(recordId: string): Promise<ProviderSend
   const res = await apiPost<{
     results?: { contactId: string; status: string }[];
     skipped?: { contactId: string; reason: string }[];
+    guardianResults?: { label: string; status: string }[];
   }>(`/api/sos/${encodeURIComponent(mapping.serverId)}/notify`);
   if (!res.ok) {
     if (res.error.code === 'no_eligible_contacts') {
@@ -296,6 +302,10 @@ export async function sendSosViaProvider(recordId: string): Promise<ProviderSend
     failed: results.filter((r) => r.status === 'failed').length,
     skipped: skipped.length,
     contacts,
+    guardians: (res.data.guardianResults ?? []).map((g) => ({
+      label: g.label,
+      status: g.status === 'sent_to_provider' ? ('sent_to_provider' as const) : ('failed' as const),
+    })),
   };
 }
 /** Fetch provider-confirmed deliveries ("delivered") for an event, keyed by local contact id. */
@@ -316,6 +326,8 @@ export interface CompleteSosOptions {
   /** Server reports the SMS provider is configured (`/api/health`). */
   providerConfigured: boolean;
   signedIn: boolean;
+  /** Guardian (Web Push) alerts may exist, so notify even when no SMS recipients are selected. */
+  guardianAlerts?: boolean;
   /** Injected for tests; defaults to the real provider call. */
   notify?: (recordId: string) => Promise<ProviderSendOutcome>;
 }
@@ -334,7 +346,7 @@ export function shouldAutoNotify(ready: Pick<SosReady, 'isTest'>, opts: Pick<Com
  */
 export async function completeSos(ready: SosReady, recipientContactIds: string[], opts: CompleteSosOptions): Promise<CompletedSos> {
   const record = await finalizeSos(ready, recipientContactIds);
-  if (!shouldAutoNotify(ready, opts) || recipientContactIds.length === 0) return { record, auto: null };
+  if (!shouldAutoNotify(ready, opts) || (recipientContactIds.length === 0 && !opts.guardianAlerts)) return { record, auto: null };
   const auto = await (opts.notify ?? sendSosViaProvider)(record.id).catch((): ProviderSendOutcome => ({ ok: false, code: 'network_error' }));
   return { record, auto };
 }

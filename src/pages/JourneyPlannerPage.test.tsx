@@ -16,7 +16,7 @@ function stubFetch(routing: string, route?: unknown, extra: Extra = {}) {
       if (!extra.status) return { ok: false, status: 401, headers: new Headers(), json: async () => ({ error: 'unauthenticated' }) };
       return { ok: true, status: 200, headers: new Headers(), json: async () => extra.status };
     }
-    const svc = { ...services(routing), notification: extra.notification ?? 'not_configured' };
+    const svc = { ...services(routing), notification: extra.notification ?? 'not_configured', sms: extra.notification ?? 'not_configured' };
     const body = url === '/api/health' ? { configured: true, services: svc, scheduler: extra.scheduler ?? 'not_configured', version: '1', time: 't' } : route;
     return { ok: true, status: 200, json: async () => body };
   }));

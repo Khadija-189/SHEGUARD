@@ -15,6 +15,7 @@ import { visionRouter } from '../api/_lib/vision/index.js';
 import type { VisionProvider } from '../api/_lib/providers/vision.js';
 import { memoryRouter } from '../api/_lib/memory/index.js';
 import { cycleRouter } from '../api/_lib/cycle/index.js';
+import { guardiansRouter, pushRouter } from '../api/_lib/guardians/index.js';
 import { routingRouter } from '../api/_lib/routing/index.js';
 import { twilioWebhookHandler } from '../api/_lib/notifications/twilioWebhook.js';
 import { DatabaseNotConfiguredError } from '../api/_lib/db.js';
@@ -73,6 +74,8 @@ export function createApp(options: AppOptions = {}): Express {
   app.use('/api/auth', authRouter());
   app.use('/api/users', usersRouter());
   app.use('/api/sos', sosRouter());
+  app.use('/api/guardians', guardiansRouter());
+  app.use('/api/push', pushRouter());
   app.use('/api/journeys', journeysRouter());
   app.use('/api/cron', cronRouter());
   app.use('/api/incidents', incidentsRouter());

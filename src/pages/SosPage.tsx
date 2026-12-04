@@ -18,6 +18,7 @@ import {
   updateSosRecipients,
   type ContactSendResult,
   type ContactSendStatus,
+  type GuardianSendResult,
   type SosDeliveryPlan,
   type SosFlowHandle,
   type SosReady,
@@ -46,12 +47,18 @@ export default function SosPage() {
   const [plan, setPlan] = useState<SosDeliveryPlan>('none');
   const [auto, setAuto] = useState<AutoState>({ phase: 'off' });
   const [copied, setCopied] = useState<'ok' | 'failed' | null>(null);
+  const [guardianResults, setGuardianResults] = useState<GuardianSendResult[]>([]);
   const { status: authStatus } = useAuth();
   const { report: health } = useHealth();
   const recordId = useRef<string | null>(null);
   const flow = useRef<SosFlowHandle | null>(null);
-  const live = useRef({ configured: false, signedIn: false });
-  live.current = { configured: health?.services.notification === 'configured', signedIn: authStatus === 'signedIn' };
+  const live = useRef({ configured: false, sms: false, signedIn: false });
+  // `configured`: any automatic channel (SMS or Web Push guardian alerts); `sms`: the SMS provider only.
+  live.current = {
+    configured: health?.services.notification === 'configured',
+    sms: health?.services.sms === 'configured',
+    signedIn: authStatus === 'signedIn',
+  };
   useEffect(() => () => flow.current?.cancel(), []);
   const awaitingDelivery = auto.phase === 'done' && auto.results.some((r) => r.status === 'sent_to_provider');
   // Provider-confirmed deliveries arrive later via webhook; poll a few times and show only what the server confirms.
@@ -91,6 +98,7 @@ export default function SosPage() {
     setSaveFailed(false);
     setReady(null);
     setAuto({ phase: 'off' });
+    setGuardianResults([]);
     setCopied(null);
     setPlan('none');
     recordId.current = null;
@@ -107,7 +115,7 @@ export default function SosPage() {
       const ids = outcome.ready.defaultRecipientIds;
       const thisPlan = planSosDelivery({
         isTest: outcome.ready.isTest,
-        providerConfigured: live.current.configured,
+        providerConfigured: live.current.sms,
         signedIn: live.current.signedIn,
         recipientCount: ids.length,
         smsCapable: isSmsCapableDevice(),
@@ -120,13 +128,15 @@ export default function SosPage() {
         const done = await completeSos(outcome.ready, ids, {
           providerConfigured: live.current.configured,
           signedIn: live.current.signedIn,
+          guardianAlerts: true,
           notify: async (id) => {
             recordId.current = id;
             setAuto({ phase: 'sending' });
             setState('prepared');
             const r = await sendSosViaProvider(id);
             setAuto(r.ok ? { phase: 'done', results: r.contacts } : { phase: 'error', code: r.code });
-            if (!r.ok && isSmsCapableDevice()) openPhoneSms(list, ids, outcome.ready.message);
+            setGuardianResults(r.ok ? (r.guardians ?? []) : []);
+            if (!r.ok && thisPlan === 'provider' && isSmsCapableDevice()) openPhoneSms(list, ids, outcome.ready.message);
             return r;
           },
         });
@@ -152,6 +162,8 @@ export default function SosPage() {
   const nameOf = (id: string) => contacts.find((c) => c.id === id)?.name ?? id;
   const statusLabel = (s: ContactSendStatus) => t(`sos.result.${s}`);
   const providerFlow = plan === 'provider';
+  const guardianFlow = showResult && ready && !ready.isTest && live.current.configured && live.current.signedIn;
+  const guardianSignInNote = showResult && ready && !ready.isTest && live.current.configured && !live.current.signedIn;
   const showBackup = showResult && ready && !ready.isTest;
   return (
     <main className="space-y-4">
@@ -196,6 +208,23 @@ export default function SosPage() {
               )}
             </Card>
           )}
+          {guardianFlow && (
+            <Card title={t('sos.guardians.heading')}>
+              {auto.phase === 'sending' && <p role="status">{t('sos.autoSending')}</p>}
+              {auto.phase === 'error' && <Alert variant="error">{t('sos.autoFailed').replace('{code}', auto.code)}</Alert>}
+              {auto.phase === 'done' && guardianResults.length === 0 && <p data-testid="sos-guardian-none">{t('sos.guardians.none')}</p>}
+              {guardianResults.length > 0 && (
+                <ul className="mt-2 space-y-1" data-testid="sos-guardian-results">
+                  {guardianResults.map((g, i) => (
+                    <li key={`${g.label}-${i}`}>
+                      {t(g.status === 'sent_to_provider' ? 'sos.guardians.sent' : 'sos.guardians.failed').replace('{name}', g.label)}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Card>
+          )}
+          {guardianSignInNote && <Alert variant="info">{t('sos.guardians.signIn')}</Alert>}
           {plan === 'phone_sms' && (
             <div className="space-y-2">
               <Alert variant="info">{t('sos.fallbackNote')}</Alert>

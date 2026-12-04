@@ -78,3 +78,110 @@ export function setNotificationProvider(provider: NotificationProvider | undefin
 export function getNotificationProvider(): NotificationProvider {
   return override ?? createNotificationProvider();
 }
+
+// ---------------------------------------------------------------------------------------------
+// Web Push (guardian alerts)
+// ---------------------------------------------------------------------------------------------
+
+export interface PushTarget {
+  endpoint: string;
+  p256dh: string;
+  auth: string;
+}
+export interface PushPayload {
+  title: string;
+  body: string;
+  data: { mapUrl: string | null; time: string; eventId: string };
+}
+/**
+ * `accepted`: the push service returned 201/202 (it took the message; browsers give no read receipt).
+ * `gone`: 404/410, the subscription no longer exists and should be removed. `failed`: anything else.
+ */
+export interface PushSendResult {
+  status: 'accepted' | 'gone' | 'failed' | 'not_configured';
+  httpStatus?: number;
+}
+export interface PushProvider {
+  readonly configured: boolean;
+  send(target: PushTarget, payload: PushPayload): Promise<PushSendResult>;
+}
+export class NullPushProvider implements PushProvider {
+  readonly configured = false;
+  async send(): Promise<PushSendResult> {
+    return { status: 'not_configured' };
+  }
+}
+/** Minimal shape of `web-push`'s sendNotification used here, so tests can inject a fake push service. */
+export type WebPushSender = (
+  subscription: { endpoint: string; keys: { p256dh: string; auth: string } },
+  payload: string,
+  options: { vapidDetails: { subject: string; publicKey: string; privateKey: string }; TTL: number; urgency: 'high'; timeout: number },
+) => Promise<{ statusCode: number }>;
+export interface WebPushOptions {
+  subject: string;
+  publicKey: string;
+  privateKey: string;
+  sender?: WebPushSender;
+}
+/** Hosts of the push services browsers use. Subscriptions elsewhere are refused (the server must not POST to arbitrary URLs). */
+const PUSH_HOST_PATTERNS = [
+  /^fcm\.googleapis\.com$/,
+  /^android\.googleapis\.com$/,
+  /(^|\.)push\.services\.mozilla\.com$/,
+  /(^|\.)notify\.windows\.com$/,
+  /(^|\.)push\.apple\.com$/,
+];
+export function isAllowedPushEndpoint(endpoint: string): boolean {
+  if (endpoint.length > 2048) return false;
+  try {
+    const u = new URL(endpoint);
+    return u.protocol === 'https:' && !u.username && !u.password && PUSH_HOST_PATTERNS.some((p) => p.test(u.hostname));
+  } catch {
+    return false;
+  }
+}
+export class WebPushProvider implements PushProvider {
+  readonly configured = true;
+  private readonly opts: WebPushOptions;
+  constructor(opts: WebPushOptions) {
+    this.opts = opts;
+  }
+  async send(target: PushTarget, payload: PushPayload): Promise<PushSendResult> {
+    try {
+      const sender: WebPushSender =
+        this.opts.sender ?? ((await import('web-push')).default.sendNotification as unknown as WebPushSender);
+      const res = await sender(
+        { endpoint: target.endpoint, keys: { p256dh: target.p256dh, auth: target.auth } },
+        JSON.stringify(payload),
+        {
+          vapidDetails: { subject: this.opts.subject, publicKey: this.opts.publicKey, privateKey: this.opts.privateKey },
+          TTL: 3600,
+          urgency: 'high',
+          timeout: 10000,
+        },
+      );
+      return res.statusCode === 201 || res.statusCode === 202
+        ? { status: 'accepted', httpStatus: res.statusCode }
+        : { status: 'failed', httpStatus: res.statusCode };
+    } catch (err) {
+      const code = (err as { statusCode?: unknown }).statusCode;
+      if (code === 404 || code === 410) return { status: 'gone', httpStatus: code };
+      return { status: 'failed', ...(typeof code === 'number' ? { httpStatus: code } : {}) };
+    }
+  }
+}
+export function createPushProvider(env: NodeJS.ProcessEnv = process.env): PushProvider {
+  const publicKey = env.VAPID_PUBLIC_KEY?.trim();
+  const privateKey = env.VAPID_PRIVATE_KEY?.trim();
+  const subject = env.VAPID_SUBJECT?.trim() || 'mailto:support@sheguard.invalid';
+  if (publicKey && privateKey) return new WebPushProvider({ publicKey, privateKey, subject });
+  return new NullPushProvider();
+}
+let pushOverride: PushProvider | undefined;
+/** Test hook: install a push provider; undefined restores env selection. */
+export function setPushProvider(provider: PushProvider | undefined): void {
+  pushOverride = provider;
+}
+export function getPushProvider(): PushProvider {
+  return pushOverride ?? createPushProvider();
+}

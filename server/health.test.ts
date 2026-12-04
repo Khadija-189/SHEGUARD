@@ -21,8 +21,8 @@ describe('GET /api/health', () => {
     const res = await request(app(false)).get('/api/health');
     expect(res.status).toBe(200);
     expect(res.body.configured).toBe(false);
-    expect(Object.values(res.body.services)).toEqual(Array(7).fill('not_configured'));
-    expect(Object.keys(res.body.services)).toEqual(['database','llm','vision','notification','email','storage','routing']);
+    expect(Object.values(res.body.services)).toEqual(Array(9).fill('not_configured'));
+    expect(Object.keys(res.body.services)).toEqual(['database','llm','vision','notification','push','sms','email','storage','routing']);
     expect(typeof res.body.version).toBe('string');
     expect(Number.isNaN(Date.parse(res.body.time))).toBe(false);
   });

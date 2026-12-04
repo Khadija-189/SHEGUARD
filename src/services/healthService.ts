@@ -6,6 +6,8 @@ export type ServiceName =
   | 'llm'
   | 'vision'
   | 'notification'
+  | 'push'
+  | 'sms'
   | 'email'
   | 'storage'
   | 'routing';
@@ -20,7 +22,7 @@ export interface HealthReport {
 }
 
 const SERVICE_NAMES: ServiceName[] = [
-  'database', 'llm', 'vision', 'notification', 'email', 'storage', 'routing',
+  'database', 'llm', 'vision', 'notification', 'push', 'sms', 'email', 'storage', 'routing',
 ];
 
 /** Returns null when the API is unreachable or the response is malformed. */

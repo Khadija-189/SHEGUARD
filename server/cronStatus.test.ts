@@ -31,7 +31,7 @@ describe('GET /api/cron/status', () => {
     const res = await request(app).get('/api/health');
     expect(res.body.scheduler).toBe('configured');
     expect(res.text).not.toContain('shh-secret');
-    expect(Object.keys(res.body.services)).toHaveLength(7);
+    expect(Object.keys(res.body.services)).toHaveLength(9);
   });
 
   it('returns only the last run time and outcome to a signed-in user', async () => {

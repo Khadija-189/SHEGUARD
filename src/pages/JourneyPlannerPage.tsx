@@ -119,7 +119,7 @@ function MissedCheckInStatus() {
   }, []);
   // null: signed out or server journeys unavailable, so there is nothing server-side to describe.
   if (!status || !report) return null;
-  const ready = report.scheduler === 'configured' && report.services.notification === 'configured';
+  const ready = report.scheduler === 'configured' && report.services.sms === 'configured';
   return (
     <Card className="space-y-1" data-testid="missed-checkin-status">
       {!ready ? (

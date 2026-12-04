@@ -8,6 +8,9 @@ export interface HealthServices {
   llm: ServiceState;
   vision: ServiceState;
   notification: ServiceState;
+  push: ServiceState;
+  /** Twilio SMS only (contact verification, missed check-in alerts). */
+  sms: ServiceState;
   email: ServiceState;
   storage: ServiceState;
   routing: ServiceState;
@@ -29,7 +32,14 @@ export function readServiceStates(llm: LlmClient): HealthServices {
     database: set('DATABASE_URL'),
     llm: llm.isConfigured() ? 'configured' : 'not_configured',
     vision: set('VISION_API_KEY'),
-    notification: set('TWILIO_ACCOUNT_SID', 'TWILIO_AUTH_TOKEN', 'TWILIO_FROM_NUMBER'),
+    // Either channel is enough for automatic alerts: Twilio SMS or Web Push guardian alerts.
+    notification:
+      set('TWILIO_ACCOUNT_SID', 'TWILIO_AUTH_TOKEN', 'TWILIO_FROM_NUMBER') === 'configured' ||
+      set('VAPID_PUBLIC_KEY', 'VAPID_PRIVATE_KEY') === 'configured'
+        ? 'configured'
+        : 'not_configured',
+    push: set('VAPID_PUBLIC_KEY', 'VAPID_PRIVATE_KEY'),
+    sms: set('TWILIO_ACCOUNT_SID', 'TWILIO_AUTH_TOKEN', 'TWILIO_FROM_NUMBER'),
     email: set('RESEND_API_KEY', 'EMAIL_FROM'),
     storage: set('BLOB_READ_WRITE_TOKEN'),
     routing: set('ROUTING_BASE_URL'),

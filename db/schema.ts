@@ -271,13 +271,64 @@ export const checkIns = pgTable(
   ],
 );
 
+/** A trusted person who opted in to receive Web Push SOS alerts through a single-use invite link. */
+export const guardianLinks = pgTable(
+  'guardian_links',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+    trustedContactId: uuid('trusted_contact_id').references(() => trustedContacts.id, { onDelete: 'cascade' }),
+    /** SHA-256 of the invite token; the token itself is never stored. */
+    inviteTokenHash: text('invite_token_hash').notNull(),
+    inviteExpiresAt: tz('invite_expires_at').notNull(),
+    acceptedAt: tz('accepted_at'),
+    guardianLabel: text('guardian_label'),
+    /** First name shown on the invite page and in alerts. */
+    ownerName: text('owner_name'),
+    revokedAt: tz('revoked_at'),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex('guardian_links_invite_token_hash_unique').on(t.inviteTokenHash),
+    index('guardian_links_user_id_idx').on(t.userId),
+  ],
+);
+
+/** One browser/device of a guardian. Endpoint and keys are encrypted at rest; the endpoint hash enforces uniqueness. */
+export const pushSubscriptions = pgTable(
+  'push_subscriptions',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    guardianLinkId: uuid('guardian_link_id').notNull().references(() => guardianLinks.id, { onDelete: 'cascade' }),
+    endpointHash: text('endpoint_hash').notNull(),
+    endpointEnc: bytea('endpoint_enc').notNull(),
+    p256dhEnc: bytea('p256dh_enc').notNull(),
+    authEnc: bytea('auth_enc').notNull(),
+    /** SHA-256 of the per-subscription secret returned to the guardian at accept time. */
+    secretHash: text('secret_hash').notNull(),
+    userAgent: text('user_agent'),
+    createdAt: createdAt(),
+    lastSuccessAt: tz('last_success_at'),
+    lastFailureAt: tz('last_failure_at'),
+    failureCount: integer('failure_count').notNull().default(0),
+  },
+  (t) => [
+    uniqueIndex('push_subscriptions_endpoint_hash_unique').on(t.endpointHash),
+    index('push_subscriptions_guardian_link_idx').on(t.guardianLinkId),
+  ],
+);
+
 export const notificationDeliveries = pgTable(
   'notification_deliveries',
   {
     id: uuid('id').primaryKey().defaultRandom(),
     emergencyEventId: uuid('emergency_event_id'),
     checkinId: uuid('checkin_id').references(() => checkIns.id, { onDelete: 'cascade' }),
-    contactId: uuid('contact_id').notNull().references(() => trustedContacts.id, { onDelete: 'cascade' }),
+    // Null for guardian (Web Push) deliveries, which are keyed by guardian_link_id instead.
+    contactId: uuid('contact_id').references(() => trustedContacts.id, { onDelete: 'cascade' }),
+    guardianLinkId: uuid('guardian_link_id').references(() => guardianLinks.id, { onDelete: 'cascade' }),
+    /** 'sms' (Twilio) or 'push' (Web Push guardian alert). */
+    channel: text('channel').notNull().default('sms'),
     providerMessageId: text('provider_message_id').notNull(),
     status: text('status').notNull(),
     updatedAt: tz('updated_at').notNull().defaultNow(),

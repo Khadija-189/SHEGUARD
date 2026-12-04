@@ -11,9 +11,12 @@ interface Props {
   onMakePrimary: (c: TrustedContact) => void;
   onToggleShare: (c: TrustedContact) => void;
   onVerify?: (c: TrustedContact) => void;
+  onInvite?: (c: TrustedContact) => void;
+  onStopAlerts?: (c: TrustedContact) => void;
+  guardianStatus?: { text: string; active: boolean };
 }
 
-export default function ContactCard({ contact, onEdit, onDelete, onMakePrimary, onToggleShare, onVerify }: Props) {
+export default function ContactCard({ contact, onEdit, onDelete, onMakePrimary, onToggleShare, onVerify, onInvite, onStopAlerts, guardianStatus }: Props) {
   const { t } = useLanguage();
   const shareId = useId();
   return (
@@ -39,7 +42,20 @@ export default function ContactCard({ contact, onEdit, onDelete, onMakePrimary, 
         />
         <label htmlFor={shareId} className="text-sm">{t('contacts.shareWith')}</label>
       </div>
+      {guardianStatus && (
+        <p className="mt-2 text-sm font-semibold text-brand-700" data-testid="guardian-status">{guardianStatus.text}</p>
+      )}
       <div className="mt-3 flex flex-wrap gap-2">
+        {onInvite && (
+          <Button variant="secondary" onClick={() => onInvite(contact)} aria-label={`${t('contacts.inviteButton')}: ${contact.name}`}>
+            {t('contacts.inviteButton')}
+          </Button>
+        )}
+        {onStopAlerts && guardianStatus?.active && (
+          <Button variant="ghost" onClick={() => onStopAlerts(contact)} aria-label={`${t('contacts.stopAlerts')}: ${contact.name}`}>
+            {t('contacts.stopAlerts')}
+          </Button>
+        )}
         {onVerify && (
           <Button variant="secondary" onClick={() => onVerify(contact)} aria-label={`${t('contacts.verifyButton')}: ${contact.name}`}>
             {t('contacts.verifyButton')}

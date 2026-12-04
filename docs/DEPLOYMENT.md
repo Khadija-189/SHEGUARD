@@ -36,6 +36,7 @@ Also set `SITE_URL` (your public origin, no trailing slash) and `ALLOWED_ORIGINS
 | `VISION_API_KEY` (`VISION_MODEL`, `VISION_BASE_URL`) | Image analysis answers 503 `vision_not_configured`. |
 | `RESEND_API_KEY`, `EMAIL_FROM` | No email sent; reset/verification shown as unavailable. |
 | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER` | SMS sending: awaiting configuration. |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` (sensitive), `VAPID_SUBJECT` | Free guardian alerts (Web Push) are off: `/api/push/public-key` answers 503 and `services.push` is `not_configured`. Generate keys with `npx web-push generate-vapid-keys --json`; `VAPID_SUBJECT` is a `mailto:` contact. |
 | `TWILIO_WEBHOOK_URL` | Derived from `SITE_URL`; webhook rejected if neither is set. |
 | `BLOB_READ_WRITE_TOKEN` | Attachment uploads answer 503 `storage_not_configured`. |
 | `ROUTING_BASE_URL` | "Route preview not configured". |

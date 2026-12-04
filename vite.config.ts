@@ -41,7 +41,9 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,svg,webp,woff2,json,webmanifest}'],
         // The 8 MB source logo is only used to derive icons; never precache it.
-        globIgnores: ['brand/sheguard-logo.png', 'sitemap.xml', 'robots.txt'],
+        globIgnores: ['brand/sheguard-logo.png', 'sitemap.xml', 'robots.txt', 'push-sw.js'],
+        // Guardian alert handlers (push + notificationclick) live in public/push-sw.js.
+        importScripts: ['/push-sw.js'],
         navigateFallback: '/index.html',
         // API calls must never be served from the SW fallback.
         navigateFallbackDenylist: [/^\/api\//],
