@@ -15,6 +15,8 @@ The whole API is one Express app served by a single Vercel function (`api/index.
 ```
 DATABASE_URL='postgres://...neon.tech/...?sslmode=require' npm run db:migrate
 ```
+If the production `DATABASE_URL` is a sensitive variable you cannot read locally, set a one-off `MIGRATION_SECRET` (32+ random chars) in Vercel, redeploy, call `curl -X POST -H "Authorization: Bearer $MIGRATION_SECRET" https://<domain>/api/admin/migrate`, then remove the variable and redeploy. Without it the route answers 404.
+
 Migrations are not run during the Vercel build. The function does not read `db/migrations` at runtime, so no `includeFiles` is needed.
 
 ## 4. Secrets

@@ -25,6 +25,7 @@ import { chatRouter } from './routes/chat.js';
 import { buildHealth, healthRouter } from './routes/health.js';
 import { contactHandler, supportTicketsRouter } from '../api/_lib/support/index.js';
 import { adminRouter } from '../api/_lib/admin/index.js';
+import { migrateHandler } from '../api/_lib/admin/migrate.js';
 import { analyticsRouter } from '../api/_lib/analytics/index.js';
 import { syncRouter } from './routes/sync.js';
 
@@ -88,6 +89,7 @@ export function createApp(options: AppOptions = {}): Express {
   app.post('/api/contact', contactHandler);
   app.use('/api/support-tickets', supportTicketsRouter());
   app.use('/api/analytics', analyticsRouter());
+  app.post('/api/admin/migrate', migrateHandler);
   app.use('/api/admin', adminRouter({ health: () => buildHealth(llm) }));
   app.use('/api/vision', visionRouter(options.vision ? () => options.vision! : undefined));
 

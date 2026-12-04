@@ -91,7 +91,8 @@
   ],
   "functions": {
     "api/index.ts": {
-      "maxDuration": 60
+      "maxDuration": 60,
+      "includeFiles": "db/migrations/**"
     }
   }
 }

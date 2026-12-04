@@ -323,3 +323,13 @@ describe('POST /api/sos/:id/notify with guardians', () => {
     expect((await u.c.post(`/api/sos/${id}/notify`)).status).toBe(422);
   });
 });
+
+describe('POST /api/admin/migrate', () => {
+  it('is 404 without MIGRATION_SECRET and 401 with a wrong bearer', async () => {
+    delete process.env.MIGRATION_SECRET;
+    expect((await request(app).post('/api/admin/migrate')).status).toBe(404);
+    process.env.MIGRATION_SECRET = 'm'.repeat(40);
+    expect((await request(app).post('/api/admin/migrate').set('Authorization', 'Bearer nope')).status).toBe(401);
+    delete process.env.MIGRATION_SECRET;
+  });
+});
