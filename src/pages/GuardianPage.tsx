@@ -29,7 +29,7 @@ const ERRORS: Record<Exclude<EnableResult, { ok: true }>['code'], string> = {
   unsupported: 'This browser cannot receive alerts.',
   not_configured: 'Alerts are not switched on for SHEGUARD yet. Please try again later.',
   invite_invalid: 'This invite could not be used. Ask her to send a new one.',
-  subscribe_failed: 'Your browser could not turn on alerts. Try another browser such as Chrome.',
+  subscribe_failed: 'Your browser could not turn on alerts. Private or incognito windows cannot receive alerts: open this link in a normal Chrome, Edge or Firefox window.',
   network: 'We could not reach SHEGUARD. Check your connection and try again.',
 };
 

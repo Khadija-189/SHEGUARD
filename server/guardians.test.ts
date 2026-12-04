@@ -333,3 +333,19 @@ describe('POST /api/admin/migrate', () => {
     delete process.env.MIGRATION_SECRET;
   });
 });
+
+describe('account deletion', () => {
+  it('cascades guardian links, devices and push deliveries with the user', async () => {
+    const u = await signedUp('gd-delete@example.com');
+    const db = await getApiDb();
+    const [c] = await db.insert(trustedContacts).values({ userId: u.id, name: 'Mum', phone: '+4915112345671' }).returning();
+    const g = await linked(u, c!.id);
+    setPushProvider(new FakePush());
+    const id = await event(u, 'real');
+    expect((await u.c.post(`/api/sos/${id}/notify`)).status).toBe(200);
+    const res = await u.c.post('/api/users/delete', { password: PASSWORD });
+    expect(res.status).toBe(200);
+    expect(await db.select().from(guardianLinks).where(eq(guardianLinks.id, g.id))).toHaveLength(0);
+    expect(await db.select().from(pushSubscriptions).where(eq(pushSubscriptions.guardianLinkId, g.id))).toHaveLength(0);
+  });
+});

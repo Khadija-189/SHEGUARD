@@ -1,5 +1,3 @@
-import { neon } from '@neondatabase/serverless';
-import { drizzle as drizzleNeon } from 'drizzle-orm/neon-http';
 import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres';
 import pg from 'pg';
 import * as schema from './schema.js';
@@ -20,7 +18,7 @@ export function isPgliteUrl(url: string): boolean {
 
 let cached: { url: string; db: Db } | undefined;
 
-/** True for hosted Neon URLs, which use the serverless HTTP driver. */
+/** True for hosted Neon URLs (they use node-postgres too; kept for callers that need to know). */
 export function isNeonUrl(url: string): boolean {
   try {
     return new URL(url).hostname.endsWith('.neon.tech');
@@ -30,19 +28,21 @@ export function isNeonUrl(url: string): boolean {
 }
 
 /**
- * Returns a Drizzle client for DATABASE_URL: Neon serverless driver for
- * *.neon.tech hosts (production), node-postgres otherwise (local Docker/Postgres).
+ * Returns a Drizzle client for DATABASE_URL over node-postgres, for Neon (production) and local Postgres.
+ * The Neon HTTP driver is not used: it has no interactive transactions, and several routes
+ * (account delete, contacts, chat persistence, import, attachments) depend on `db.transaction`.
  * Throws DatabaseNotConfiguredError when DATABASE_URL is missing.
  */
 export function getDb(url: string | undefined = process.env.DATABASE_URL): Db {
   if (!url) throw new DatabaseNotConfiguredError();
   if (cached && cached.url === url) return cached.db;
   if (isPgliteUrl(url)) throw new Error('pglite:// URLs must be opened with getDbAsync()');
-  const db = (
-    isNeonUrl(url)
-      ? drizzleNeon(neon(url), { schema })
-      : drizzlePg(new pg.Pool({ connectionString: url }), { schema })
-  ) as unknown as Db;
+  // Small pool per serverless instance; idle connections are released quickly.
+  const pool = new pg.Pool(
+    isNeonUrl(url) ? { connectionString: url, max: 5, idleTimeoutMillis: 10_000, connectionTimeoutMillis: 10_000 } : { connectionString: url },
+  );
+  pool.on('error', () => undefined);
+  const db = drizzlePg(pool, { schema }) as unknown as Db;
   cached = { url, db };
   return db;
 }
