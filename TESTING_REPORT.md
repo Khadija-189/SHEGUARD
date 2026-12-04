@@ -344,3 +344,40 @@ Premium visual system and product copy (see `docs/DESIGN_REVIEW.md`).
 - Bundle: main JS chunk is 96.59 kB gzip, up from 90.45 kB at the previous commit (+6.1 kB). Self-hosted fonts are 84.6 kB woff2 (Fraunces 600/700 and Inter variable, latin subset).
 - Production (commit c49113b, https://sheguard-phi.vercel.app): `npm run verify:deploy` passes 9/9 (home, SPA deep link, prerendered /features, /api/health, sitemap, robots, manifest, service worker, security headers). Production screenshots are in `docs/screenshots/launch-*.png`.
 - Screenshots at 390x844 and 1440x900 of /, /pricing, /login, /dashboard, /sos and /girl-ai, in light and dark mode, were reviewed. Fixes are listed in `docs/DESIGN_REVIEW.md`.
+
+## Free guardian alerts (Web Push, 2026-12-04)
+
+Automatic SOS alerts without SMS costs. A trusted person opens a single-use invite link (valid 7 days), taps "Turn on SOS alerts", and their browser subscribes to standard Web Push (VAPID). When the user presses SOS in real mode while signed in, the server pushes "SOS from <first name>" with the map link to every accepted, non-revoked guardian device. Test Mode never sends (409).
+
+Local checks:
+
+| Check | Result |
+| --- | --- |
+| `npx drizzle-kit generate` | Generated `0007_guardian_alerts.sql` (guardian_links, push_subscriptions, notification_deliveries.channel/guardian_link_id); a rerun reports no changes |
+| `npx tsc -b`, `npm run lint`, `npm run build` | PASS (the built `sw.js` contains `importScripts("/push-sw.js")`) |
+| `npx vitest run --maxWorkers=2` | 83 files, 599 tests PASS |
+| `npm run test:e2e` | 30/30 PASS, including the offline safety-center test. In the first run, one `/faq` axe test timed out while setting up the page; it passed on its own and in the second full run. |
+| `server/guardians.test.ts` (19 tests) | Provider maps 201/202 to sent_to_provider, 404/410 to gone (subscription removed), and never to delivered. Invite token is stored only as a hash, single use, and expired invites are refused. Unknown push hosts are refused. User B cannot list or revoke A's guardians. Unsubscribe requires the per-device secret. Notify reaches every accepted guardian, skips unaccepted and revoked ones, and does not re-alert. Test Mode sends nothing. Health shows push/sms. Account delete cascades. The migrate route answers 404 or 401. |
+| `src/pages/GuardianPage.test.tsx` (6 tests) | Valid invite and turn on; used invite; denied permission; iOS Add to Home Screen; unsupported browser; the self-test only shows a local notification |
+
+Production (https://sheguard-phi.vercel.app):
+
+- `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` (sensitive) and `VAPID_SUBJECT` are set for Production and Preview with the Vercel CLI. The key file was generated with umask 077 and deleted afterwards.
+- Migration `0007_guardian_alerts` was applied in production through a one-off `POST /api/admin/migrate` (bearer `MIGRATION_SECRET`). The production `DATABASE_URL` is a sensitive variable and cannot be read locally. The secret was removed afterwards, and the route now answers 404.
+- `npm run verify:deploy`: 9/9 PASS. `/api/health` shows notification=configured, push=configured, sms=not_configured.
+- Real end-to-end run in headless system Chrome (Playwright `channel: 'chrome'`):
+  - Context A signed up a fresh `@example.com` user, set the SOS name, added the contact "Sister" and created an invite.
+  - Context B, a persistent Chrome profile with notifications granted, opened the invite, tapped "Turn on SOS alerts", and subscribed for real with `fcm.googleapis.com`.
+  - Contacts page in A: "Alerts on · 1 device".
+  - A pressed SOS in real mode with mocked geolocation. The SOS page showed "Alert sent to Sister's phone – we can't confirm they saw it".
+  - `GET /api/sos/:id`: deliveryStatus `sent_to_provider`, one delivery `{channel: push, status: sent_to_provider}`.
+  - B's service worker received the push. `registration.getNotifications()` returned "SOS from Aisha" / "I need help. Tap to see my location." with mapUrl `https://www.google.com/maps?q=33.6844,73.0479`.
+  - The test user was then deleted through `POST /api/users/delete` (200).
+- Bugs found and fixed during the production run:
+  1. `web-push` has no default export under Node ESM, so every push failed. The provider now uses the named import, and a test guards this.
+  2. The Neon HTTP driver has no interactive transactions, so every `db.transaction` route returned 500 in production. This included account delete, contact create, set primary, verify, chat persistence, import and attachments. The app now uses node-postgres for Neon too.
+- Limits:
+  - Chrome refuses push subscriptions in incognito or private windows; the guardian page says so.
+  - iOS receives Web Push only on iOS 16.4+ after Add to Home Screen; the guardian page explains the steps. iOS was not tested on a device.
+  - Push services give no read receipt, so the app never shows "delivered" for push.
+  - Clicking the notification (`notificationclick` opens the map link) was not exercised automatically.
