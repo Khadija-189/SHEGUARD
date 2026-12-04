@@ -130,6 +130,18 @@ describe('contacts CRUD and validation', () => {
     expect((await a.c.get(`/api/contacts/${c.id}`)).status).toBe(404);
   });
 
+  it('accepts every Pakistani phone format and Urdu digits and stores +92XXXXXXXXXX', async () => {
+    const a = await signedUp('phones@example.com');
+    const formats = ['03001234567', '0300-1234567', '0300 1234567', '+923001234567', '+92 300 1234567', '۰۳۰۰۱۲۳۴۵۶۷'];
+    for (const [i, phone] of formats.entries()) {
+      const res = await a.c.post('/api/contacts', { name: `Friend ${i}`, phone });
+      expect(res.status).toBe(201);
+      expect(res.body.contact.phone).toBe('+923001234567');
+      if (i === 4) break; // the free plan holds five contacts
+    }
+    const patched = await a.c.patch(`/api/contacts/${(await a.c.get('/api/contacts')).body.contacts[0].id}`, { phone: '٠٣٢١١٢٣٤٥٦٧' });
+    expect(patched.body.contact.phone).toBe('+923211234567');
+  });
   it('returns field-specific validation errors', async () => {
     const a = await signedUp('valid@example.com');
     const bad = await a.c.post('/api/contacts', { name: '  ', phone: '12345' });

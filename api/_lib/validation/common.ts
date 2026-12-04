@@ -1,8 +1,8 @@
 import { z } from 'zod';
+import { normalizePhone } from '../../../src/shared/phone.js';
 
 /** Shared field rules. Error messages are machine codes, never human text or input echoes. */
 
-export const PHONE_PATTERN = /^\+?\d{7,15}$/;
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const PASSWORD_MIN = 10;
 export const PASSWORD_MAX = 128;
@@ -21,12 +21,11 @@ export const emailField = z
   .regex(EMAIL_PATTERN, 'invalid_email')
   .transform((v) => v.toLowerCase());
 
-/** Strips spaces and dashes (same as src/utils/validation.ts), then requires 7-15 digits with optional "+". */
+/** Normalises to E.164 (Pakistani formats and Urdu digits included); see src/shared/phone.ts. */
 export const phoneField = z
   .string('invalid_type')
-  .transform((v) => v.replace(/[\s-]/g, ''))
-  .pipe(z.string().regex(PHONE_PATTERN, 'invalid_phone'));
-
+  .transform((v) => normalizePhone(v) ?? '')
+  .pipe(z.string().min(1, 'invalid_phone'));
 export const passwordField = z
   .string('invalid_type')
   .min(PASSWORD_MIN, 'password_too_short')

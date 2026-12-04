@@ -93,7 +93,9 @@ describe('journeys, incidents, resources, consent', () => {
 describe('property: phone rule', () => {
   it('accepts 7-15 digits with optional +, with spaces/dashes inserted', () => {
     fc.assert(
-      fc.property(fc.boolean(), digits(7, 15), fc.constantFrom('', ' ', '-'), (plus, d, sep) => {
+      // First digit 1,4-8 keeps the number out of the Pakistani national formats, which are rewritten to +92.
+      fc.property(fc.boolean(), fc.constantFrom('1', '4', '5', '6', '7', '8'), digits(6, 14), fc.constantFrom('', ' ', '-'), (plus, first, rest, sep) => {
+        const d = first + rest;
         const canonical = (plus ? '+' : '') + d;
         const spaced = (plus ? '+' : '') + d.split('').join(sep);
         const r = phoneField.safeParse(spaced);
@@ -101,9 +103,17 @@ describe('property: phone rule', () => {
       }),
     );
   });
+  it('turns Pakistani formats and Urdu digits into +92XXXXXXXXXX', () => {
+    for (const raw of ['03001234567', '0300-1234567', '0300 1234567', '+92 300 1234567', '923001234567', '۰۳۰۰۱۲۳۴۵۶۷', '٠٣٠٠١٢٣٤٥٦٧']) {
+      const r = phoneField.safeParse(raw);
+      expect(r.success && r.data).toBe('+923001234567');
+    }
+  });
   it('rejects too few or too many digits', () => {
     fc.assert(
       fc.property(fc.boolean(), fc.oneof(digits(0, 6), digits(16, 30)), (plus, d) => {
+        // A bare "00" prefix is the international dialling prefix, so it is stripped before counting digits.
+        if (!plus && d.startsWith('00')) return true;
         return !phoneField.safeParse((plus ? '+' : '') + d).success;
       }),
     );

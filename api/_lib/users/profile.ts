@@ -4,15 +4,15 @@ import { z } from 'zod';
 import { users } from '../../../db/schema.js';
 import { writeAuditLog } from '../audit.js';
 import { authorize, invalid } from '../ownedRoute.js';
-import { PHONE_PATTERN, displayNameField, parseBody } from '../validation/index.js';
+import { normalizePhone } from '../../../src/shared/phone.js';
+import { displayNameField, parseBody } from '../validation/index.js';
 
-/** Blank clears the phone; otherwise spaces and dashes are stripped and 7-15 digits (optional "+") are required. */
+/** Blank clears the phone; otherwise it is normalised to E.164 (see src/shared/phone.ts). */
 const phoneOrBlank = z
   .string('invalid_type')
-  .transform((v) => v.replace(/[\s-]/g, ''))
-  .pipe(z.string().refine((v) => v === '' || PHONE_PATTERN.test(v), 'invalid_phone'))
+  .transform((v) => (v.trim() === '' ? '' : (normalizePhone(v) ?? 'invalid')))
+  .pipe(z.string().refine((v) => v !== 'invalid', 'invalid_phone'))
   .transform((v) => (v === '' ? null : v));
-
 export const profileSchema = z
   .object({ displayName: displayNameField.optional(), phone: phoneOrBlank.optional() })
   .strict()

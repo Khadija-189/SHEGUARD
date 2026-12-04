@@ -1,17 +1,14 @@
 /** Shared, pure validators. Phone, name, coordinates and text-length helpers. */
 
-const PHONE_PATTERN = /^\+?\d{7,15}$/;
-
-/** Remove spaces and dashes (the only separators accepted in phone input). */
+import { isValidPhone as sharedIsValidPhone, normalizePhone as sharedNormalizePhone } from '../shared/phone';
+/** Canonical phone (E.164 "+92XXXXXXXXXX" for Pakistani numbers). Returns the trimmed input unchanged when it is not valid. */
 export function normalizePhone(phone: string): string {
-  return phone.replace(/[\s-]/g, '');
+  return sharedNormalizePhone(phone) ?? phone.trim();
 }
-
-/** True when the phone, after stripping spaces/dashes, is 7-15 digits with an optional leading "+". */
+/** True for Pakistani formats (any digit script) and other international numbers of 7-15 digits. */
 export function isValidPhone(phone: string): boolean {
-  return PHONE_PATTERN.test(normalizePhone(phone));
+  return sharedIsValidPhone(phone);
 }
-
 /** True when the value contains at least one non-whitespace character. */
 export function isNonEmpty(value: string): boolean {
   return value.trim().length > 0;

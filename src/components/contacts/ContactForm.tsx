@@ -45,8 +45,17 @@ export default function ContactForm({ contact, onSubmit, onCancel }: Props) {
         <FormField label={t('contacts.name')} error={err('name')}>
           <input value={name} onChange={(e) => setName(e.target.value)} className={controlClass} />
         </FormField>
-        <FormField label={t('contacts.phone')} error={err('phone')}>
-          <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className={controlClass} />
+        <FormField label={t('contacts.phone')} hint={t('contacts.phoneHint')} error={err('phone')}>
+          <input
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            dir="ltr"
+            data-testid="contact-phone"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            className={controlClass}
+          />
         </FormField>
         <div className="flex flex-wrap gap-2">
           <Button type="submit">{t('common.save')}</Button>

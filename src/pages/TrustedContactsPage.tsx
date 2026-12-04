@@ -14,7 +14,7 @@ import {
 } from '../services/contactsService';
 import { useAuth } from '../store/AuthContext';
 import { getSettings } from '../store/localStorage';
-import { getServerId } from '../services/syncService';
+import { entitySyncState, getServerId, listQueue, processQueue, retryRecord } from '../services/syncService';
 import { accountName } from '../services/profileService';
 import {
   createGuardianInvite,
@@ -44,6 +44,7 @@ export default function TrustedContactsPage() {
   const [copied, setCopied] = useState(false);
   const [pendingDelete, setPendingDelete] = useState<TrustedContact | null>(null);
 
+  const [note, setNote] = useState<{ kind: 'success' | 'warning'; text: string; retryId?: string } | null>(null);
   const refresh = useCallback(async () => {
     try {
       setContacts(await listContacts());
@@ -107,6 +108,34 @@ export default function TrustedContactsPage() {
     }
   }
 
+  const fill = (key: string, c: TrustedContact) => t(key).replace('{name}', c.name).replace('{phone}', c.phone);
+  /** Tells her what happened to the save: on this device, and (when signed in) in her account. */
+  async function reportSave(c: TrustedContact) {
+    setNote({ kind: 'success', text: fill(authStatus === 'signedIn' ? 'contacts.saved' : 'contacts.savedLocal', c) });
+    if (authStatus !== 'signedIn') return;
+    await processQueue({ force: true }).catch(() => undefined);
+    const state = await entitySyncState('contact', c.id);
+    if (state.status === 'synced') setNote({ kind: 'success', text: fill('contacts.savedSynced', c) });
+    else if (state.status === 'error') {
+      const e = state.error ?? '';
+      const key = e.startsWith('plan_limit_reached')
+        ? 'contacts.syncError.plan_limit_reached'
+        : e.startsWith('contact_limit_reached')
+          ? 'contacts.syncError.contact_limit_reached'
+          : e.includes('phone')
+            ? 'contacts.syncError.invalid'
+            : 'contacts.syncError.other';
+      setNote({ kind: 'warning', text: t(key), retryId: c.id });
+    }
+  }
+  async function retrySync(id: string) {
+    const c = (await listContacts()).find((x) => x.id === id);
+    if (!c) return;
+    for (const r of (await listQueue()).filter((q) => q.entityType === 'contact' && q.entityId === id && q.status === 'error')) {
+      await retryRecord(r.id);
+    }
+    await reportSave(c);
+  }
   async function handleSubmit(input: ContactInput) {
     try {
       const result = editing ? await updateContact(editing.id, input) : await createContact(input);
@@ -114,6 +143,7 @@ export default function TrustedContactsPage() {
       if (!editing && canVerify) setVerifying(result.contact);
       setEditing(null);
       await refresh();
+      void reportSave(result.contact);
     } catch {
       setFailed(true);
     }
@@ -124,6 +154,21 @@ export default function TrustedContactsPage() {
     <main className="space-y-4">
       <PageHeader title={t('page.contacts')} description={t('contacts.localNote')} />
       <ContactForm contact={editing} onSubmit={handleSubmit} onCancel={editing ? () => setEditing(null) : undefined} />
+      {note && (
+        <div data-testid="contact-save-note">
+          <Alert variant={note.kind}>
+            {note.text}
+            {note.retryId && (
+              <>
+                {' '}
+                <button type="button" className="font-semibold underline" onClick={() => void retrySync(note.retryId!)}>
+                  {t('contacts.syncRetry')}
+                </button>
+              </>
+            )}
+          </Alert>
+        </div>
+      )}
       {inviteError && <Alert variant="error">{t('contacts.invite.error')}</Alert>}
       {invite && (
         <Card title={`${t('contacts.invite.heading')}: ${invite.contact.name}`}>

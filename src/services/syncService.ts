@@ -136,6 +136,16 @@ export async function listQueue(): Promise<SyncQueueRecord[]> {
   return all.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
 }
 
+/** Latest queue state of one entity: lets a screen tell "saved" from "also in the account". */
+export async function entitySyncState(
+  entityType: SyncEntityType,
+  entityId: string,
+): Promise<{ status: 'none' | 'pending' | 'synced' | 'error'; error?: string }> {
+  const all = (await listQueue()).filter((r) => r.entityType === entityType && r.entityId === entityId);
+  const last = all[all.length - 1];
+  if (!last) return { status: 'none' };
+  return { status: last.status, ...(last.lastError ? { error: last.lastError } : {}) };
+}
 /** Remove a record from the queue (explicit user action or Safety_History deletion). */
 export async function removeFromQueue(id: string): Promise<void> {
   await deleteRecord('syncQueue', id);

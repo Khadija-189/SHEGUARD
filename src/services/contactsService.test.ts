@@ -28,6 +28,12 @@ describe('contactsService', () => {
     expect(await listContacts()).toHaveLength(1);
   });
 
+  it('stores every Pakistani format, and Urdu digits, as +92XXXXXXXXXX', async () => {
+    for (const raw of ['03001234567', '0300-1234567', '0300 1234567', '+92 300 1234567', '923001234567', '۰۳۰۰۱۲۳۴۵۶۷', '٠٣٠٠١٢٣٤٥٦٧']) {
+      const c = await add('Sara', raw);
+      expect(c.phone).toBe('+923001234567');
+    }
+  });
   it('rejects invalid input with field-specific errors', async () => {
     const r = await createContact({ name: ' ', phone: '12' });
     expect(r).toEqual({ ok: false, errors: { name: 'name_required', phone: 'phone_invalid' } });

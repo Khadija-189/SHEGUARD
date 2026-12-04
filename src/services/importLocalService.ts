@@ -96,8 +96,18 @@ async function collectUnsynced(): Promise<Unsynced> {
 }
 
 /** Counts of on-device records that are not yet in the account, per category. */
-export async function detectLocalData(): Promise<LocalDataCounts> {
-  const u = await collectUnsynced();
+export async function detectLocalData(onlyKeys?: ReadonlySet<string>): Promise<LocalDataCounts> {
+  const raw = await collectUnsynced();
+  // Records created after the account was first seen on this device sync on their own; only older ones need a question.
+  const pick = (type: SyncEntityType, ids: string[]) => (onlyKeys ? ids.filter((id) => onlyKeys.has(entityKey(type, id))) : ids);
+  const u: Unsynced = {
+    contacts: pick('contact', raw.contacts),
+    sos: pick('sos', raw.sos),
+    sosTests: raw.sosTests,
+    journeys: pick('journey', raw.journeys),
+    incidents: pick('incident', raw.incidents),
+    safePlaces: raw.safePlaces,
+  };
   const total = u.contacts.length + u.sos.length + u.journeys.length + u.incidents.length;
   return {
     contacts: u.contacts.length,
@@ -160,7 +170,8 @@ export async function shouldPromptImport(userId: string): Promise<LocalDataCount
   await ready;
   const decision = getImportDecision(userId);
   if (decision !== 'undecided' && decision !== 'not_now') return null;
-  const counts = await detectLocalData();
+  const flag = readFlag(userId);
+  const counts = await detectLocalData(new Set(flag?.preexisting ?? []));
   return counts.total > 0 ? counts : null;
 }
 

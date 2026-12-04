@@ -249,7 +249,7 @@ describe('GET /api/alerts/:token (guardian live page)', () => {
     const res = await pub.get(`/api/alerts/${alertTokenFor(id)}`);
     expect(res.status).toBe(200);
     expect(res.headers['x-robots-tag']).toContain('noindex');
-    expect(res.body).toMatchObject({ name: 'Aisha Test', status: 'active', lat: 33.7, lng: 73.1, battery: 41, phone: '03001234567' });
+    expect(res.body).toMatchObject({ name: 'Aisha Test', status: 'active', lat: 33.7, lng: 73.1, battery: 41, phone: '+923001234567' });
     expect(res.body.mapUrl).toBe('https://www.google.com/maps?q=33.7,73.1');
     expect(Object.keys(res.body).sort()).toEqual(['accuracy', 'battery', 'expiresAt', 'lat', 'lng', 'mapUrl', 'name', 'phone', 'startedAt', 'status', 'updatedAt']);
     await u.c.patch(`/api/sos/${id}`, { status: 'cancelled' });

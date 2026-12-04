@@ -1,3 +1,4 @@
+import { isValidPhone } from '../utils/validation';
 import { InstallCard } from '../components/layout/InstallPrompt';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -46,6 +47,7 @@ export default function SettingsPage() {
   const { status: authStatus, user } = useAuth();
   const [displayName, setDisplayName] = useState(user?.displayName ?? getCachedProfile()?.displayName ?? '');
   const [phone, setPhone] = useState(user?.phone ?? getCachedProfile()?.phone ?? '');
+  const [phoneError, setPhoneError] = useState(false);
   const [profileStatus, setProfileStatus] = useState<'idle' | 'saved' | 'error'>('idle');
   const [interval, setIntervalText] = useState(String(initial.checkInIntervalMinutes));
   const [intervalError, setIntervalError] = useState(false);
@@ -59,6 +61,12 @@ export default function SettingsPage() {
     if ((COUNTDOWN_OPTIONS as readonly number[]).includes(n)) saveSettings({ sosCountdown: n as (typeof COUNTDOWN_OPTIONS)[number] });
   };
   const onSaveProfile = async () => {
+    if (phone.trim() !== '' && !isValidPhone(phone)) {
+      setPhoneError(true);
+      setProfileStatus('idle');
+      return;
+    }
+    setPhoneError(false);
     const res = await saveProfile({ displayName: displayName.trim(), phone: phone.trim() });
     setProfileStatus(res.ok ? 'saved' : 'error');
     if (res.ok) {
@@ -154,13 +162,16 @@ export default function SettingsPage() {
                 className={controlClass}
               />
             </FormField>
-            <FormField label={t('settings.phone')} hint={t('settings.phoneHint')}>
+            <FormField label={t('settings.phone')} hint={t('settings.phoneHint')} error={phoneError ? t('settings.phoneInvalid') : undefined}>
               <input
                 type="tel"
+                inputMode="tel"
+                dir="ltr"
                 autoComplete="tel"
                 data-testid="settings-phone"
                 value={phone}
                 onChange={(e) => {
+                  setPhoneError(false);
                   setPhone(e.target.value);
                   setProfileStatus('idle');
                 }}
@@ -170,7 +181,7 @@ export default function SettingsPage() {
             <Button data-testid="settings-profile-save" onClick={() => void onSaveProfile()}>
               {t('settings.profileSave')}
             </Button>
-            {profileStatus === 'saved' && <p role="status" data-testid="settings-profile-saved">{t('settings.profileSaved')}</p>}
+            {profileStatus === 'saved' && <p role="status" data-testid="settings-profile-saved">{phone ? t('settings.profileSavedWith').replace('{phone}', phone) : t('settings.profileSaved')}</p>}
             {profileStatus === 'error' && <Alert variant="error">{t('settings.profileError')}</Alert>}
           </div>
         ) : (

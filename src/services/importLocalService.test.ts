@@ -66,9 +66,11 @@ describe('importLocalService', () => {
   });
 
   it('prompts only for an undecided account that has data', async () => {
-    await beginAccountSession('u1');
-    expect(await shouldPromptImport('u1')).toBeNull(); // no data
     await createContact({ name: 'Ayesha', phone: '+923001234567' });
+    await beginAccountSession('u1');
+    expect((await shouldPromptImport('u1'))?.contacts).toBe(1);
+    // A contact saved after sign-in syncs on its own and must not trigger the import question again.
+    await createContact({ name: 'Sara', phone: '+923011234567' });
     expect((await shouldPromptImport('u1'))?.contacts).toBe(1);
     keepLocalOnly('u1');
     expect(await shouldPromptImport('u1')).toBeNull();
