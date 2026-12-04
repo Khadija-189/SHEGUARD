@@ -381,3 +381,43 @@ Production (https://sheguard-phi.vercel.app):
   - iOS receives Web Push only on iOS 16.4+ after Add to Home Screen; the guardian page explains the steps. iOS was not tested on a device.
   - Push services give no read receipt, so the app never shows "delivered" for push.
   - Clicking the notification (`notificationclick` opens the map link) was not exercised automatically.
+
+## SOS v3: one-tap alerts, account name, offline queue, live location (production run)
+
+What changed: one tap on SOS sends immediately (the countdown is an optional setting: Off by default, or 3, 5 or 10 s). The account display name is used in alerts ("SOS from <name>"). Free emergency call buttons (Police 15, Rescue 1122) sit at the top of the SOS screen in every state. An SOS without internet is saved in IndexedDB with its time and last known GPS position and is sent automatically once a connection returns. Guardians get a live alert page (`/alert/<token>`). "I'm safe – cancel alert" cancels the event and sends a follow-up push.
+
+Local checks:
+
+| Check | Result |
+|---|---|
+| `npx drizzle-kit generate` | `0008_sos_v3.sql` (users.display_name ≤ 60 with CHECK, users.phone, emergency_events occurred_at/accuracy/battery/location_updated_at/cancelled_at/alert_token_hash unique/alert_token_expires_at); a rerun reports no schema changes |
+| `npx tsc -b`, `npm run lint`, `npm run build` | clean |
+| Full vitest (`--maxWorkers=2`) | 618 passed, 1 failed (85 files). The failure was `server/sosNotify.test.ts`, which expected the old SMS body; the SMS now ends with the live link. After the test was updated, that file passed 7/7 |
+| `server/sosV3.test.ts` (13) | display name from signup, max 60, editable, in the push title, with fallback to the invite name; export includes it and import fills only a blank name; delayed alert title uses the original time, and a future `occurredAt` is ignored; I'm safe sends exactly one follow-up, none for test events or alerts nobody received, and notify after cancel is 409; location PATCH is owner only (404 for others), needs consent and a real active event, is rate limited (429 + Retry-After) and stops after 60 min; the alert token is stored only as a hash, returns only that event's fields, and unknown/test/expired/malformed tokens all return 404; no coordinates without consent |
+| `src/services/sosAlertService.test.ts` (8) | online: event created with device time and notified once, SMS prefill only for contacts without an accepted guardian link; Test Mode makes no request; offline: queued with time, location and battery, SMS prefill for all contacts; on reconnect two concurrent flushes create and notify exactly once with the original time; a server error keeps the alert queued without a duplicate; I'm safe after delivery PATCHes cancel; before delivery the alert is dropped and nothing is sent; an offline cancel is sent on reconnect |
+| `sosService.test.ts`, `SettingsPage.test.tsx` | countdown Off by default goes straight to locating → ready; the 3/5/10 options persist; name and battery appear in the message |
+| `npm run test:e2e` | 32 passed. The SOS spec now uses one tap; Test Mode still asserts no notify request and no sms:/tel: navigation; new specs cover one-tap real SOS + I'm safe, and offline SOS → "Saved…" → auto-send on reconnect |
+
+Production (https://sheguard-phi.vercel.app):
+- Migration `0008_sos_v3` was applied through `POST /api/admin/migrate` (response `{"applied":["0008_sos_v3"]}`). `MIGRATION_SECRET` was removed afterwards and the app redeployed; the route now answers 404. The temp secret file was deleted.
+- `npm run verify:deploy`: 9/9 passed.
+- `scripts/prod-e2e-sos-v3.mjs` (headless system Chrome, `channel: 'chrome'`, Pixel 7 profile; B uses a persistent profile because Chrome refuses push subscriptions in non-persistent contexts): **17/17 passed**:
+  1. A signed up as "Aisha Test" (@example.com), added a contact and created a guardian invite.
+  2. B granted notifications, accepted, and subscribed with FCM.
+  3. A tapped SOS once with mocked geolocation. There was no countdown or confirmation, and the sent state appeared about 8 s after the tap. Call Police 15 and Call Rescue 1122 were shown.
+  4. B's service worker showed "SOS from Aisha Test" with the `/alert/<token>` link.
+  5. The alert page showed the name, active status and 31.52040, 74.35870 (±10 m). It is served with `X-Robots-Tag: noindex, nofollow`.
+  6. A's mocked location changed, and B's page showed the new coordinates 42 s later.
+  7. A tapped "I'm safe". B got "Aisha Test is safe now. The SOS alert was cancelled." and the page status changed to safe.
+  8. A went offline and tapped SOS. "Saved. It will be sent automatically as soon as you have internet." was shown. After about 100 s A went online again: the queued alert was sent automatically, and B got "SOS from Aisha Test (sent at 21:15 – delayed, no signal)" with the original press time. Exactly 2 real events existed, so there was no duplicate.
+  9. The test user was deleted (200).
+- Bug found during the production run and fixed: the "Import data from this device?" dialog could appear over the SOS screen and block "I'm safe". The dialog is now never shown on `/sos`, and outbox-sent alerts no longer count as import candidates.
+
+Not tested:
+- Real cellular SMS. Browsers cannot send SMS; the app only opens the SMS app prefilled (`sms:` link). Whether the message sends depends on the user's balance and signal. Twilio is not configured (`sms=not_configured`).
+- Background Sync with the app closed. In the production run the reconnect send came from the page's `online` event. The service-worker `sync` handler is in place but was not exercised automatically.
+- iOS (no device). iOS has no Background Sync, so the app must be reopened to send a saved alert, and the SOS screen says so.
+- Live location in the background. Browsers pause `watchPosition` in the background; updates were tested only with the page open.
+- Battery: Chrome headless reports a value, but a real device level was not checked. Firefox and Safari do not expose `getBattery`, so the alert omits the battery there.
+- Clicking the notification (opens `/alert/<token>`) was not clicked automatically. The page was opened from the URL in the notification data instead.
+- Mesh relay without any signal is native-only and not built. The plan is in `docs/NATIVE_ASSESSMENT.md`.

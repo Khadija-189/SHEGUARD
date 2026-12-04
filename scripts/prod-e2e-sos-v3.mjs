@@ -78,7 +78,7 @@ try {
   // B grants notifications and accepts.
   await B.goto(inviteUrl.replace(/^https?:\/\/[^/]+/, ''));
   await B.getByRole('button', { name: 'Turn on SOS alerts' }).click();
-  const on = await B.getByText('SOS alerts are on for this phone').waitFor({ timeout: 30000 }).then(() => true, () => false);
+  const on = await B.getByText('SOS alerts are on for this phone').first().waitFor({ timeout: 45000 }).then(() => true, () => false);
   record('B accepts the invite and turns on alerts', on, on ? '' : (await B.locator('main').innerText().catch(() => '')).replace(/\s+/g, ' ').slice(-300));
   if (!on) throw new Error('guardian not enabled');
   // The accept call must be finished on the server before A sends.
