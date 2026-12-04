@@ -69,7 +69,7 @@ export default function SosButton({ onConfirmed }: Props) {
         onPointerLeave={clearHold}
         onPointerCancel={clearHold}
         onClick={handleClick}
-        className="h-48 w-48 rounded-full bg-red-700 text-4xl font-bold text-white shadow-card focus:outline-none focus-visible:ring-4 focus-visible:ring-gold-600 max-w-full"
+        className="sos-pulse h-56 w-56 max-w-full rounded-full bg-gradient-to-br from-[#c81e1e] to-[#8f1414] px-4 text-4xl font-bold text-white shadow-[inset_0_2px_0_rgba(255,255,255,0.25),0_20px_40px_-12px_rgba(143,20,20,0.6)] ring-8 ring-red-700/10 transition-transform active:scale-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-gold-600"
       >
         {awaitingConfirm ? t('sos.confirmPrompt') : t('sos.button')}
       </button>

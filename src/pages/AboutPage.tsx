@@ -2,7 +2,7 @@ import { useLanguage } from '../i18n';
 import FloatingSosScopeNotice from '../components/layout/FloatingSosScopeNotice';
 import NoGuaranteedDeliveryNotice from '../components/common/NoGuaranteedDeliveryNotice';
 import { Card } from '../components/ui';
-import { PageHero, StatusBadge } from '../components/public';
+import { PageHero } from '../components/public';
 
 function List({ prefix, count }: { prefix: string; count: number }) {
   const { t } = useLanguage();
@@ -28,14 +28,12 @@ export default function AboutPage() {
         <Card as="section" aria-labelledby="about-implemented">
           <div className="flex flex-wrap items-center gap-2">
             <h2 id="about-implemented" className="text-xl font-bold">{t('about.implementedTitle')}</h2>
-            <StatusBadge status="completed" />
           </div>
           <List prefix="about.implemented" count={4} />
         </Card>
         <Card as="section" aria-labelledby="about-limits">
           <div className="flex flex-wrap items-center gap-2">
             <h2 id="about-limits" className="text-xl font-bold">{t('about.limitsTitle')}</h2>
-            <StatusBadge status="native" />
           </div>
           <List prefix="about.limit" count={5} />
           <NoGuaranteedDeliveryNotice />

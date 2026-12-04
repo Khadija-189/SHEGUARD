@@ -13,3 +13,7 @@ export { focusRing } from './focus';
 export { default as PageHeader } from './PageHeader';
 export { default as BottomSheet } from './BottomSheet';
 export { default as PageSkeleton, SkeletonBlock } from './Skeleton';
+export { EmptyIllustration, FeatureArt, HeroOrbs, MiniAvatar } from './illustrations';
+export type { FeatureArtKind } from './illustrations';
+export { default as Toggle } from './Toggle';
+export { default as PasswordInput } from './PasswordInput';

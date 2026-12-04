@@ -43,12 +43,8 @@ describe('routing', () => {
       </MemoryRouter>,
     );
     expect(await screen.findByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/login');
-    expect(screen.getByRole('link', { name: 'Sign up' })).toHaveAttribute('href', '/signup');
-    expect(screen.getByText(/Accounts are optional/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Get started' })).toHaveAttribute('href', '/signup');
     expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument();
-    expect(screen.getAllByTestId('status-awaiting').length).toBeGreaterThan(0);
-    expect(screen.getAllByTestId('status-native').length).toBeGreaterThan(0);
-    expect(screen.getAllByTestId('status-completed').length).toBeGreaterThan(0);
   });
 
   it('contact page offers mailto and a real contact form', async () => {

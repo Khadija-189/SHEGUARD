@@ -39,7 +39,7 @@ export default defineConfig({
       injectRegister: null,
       devOptions: { enabled: false },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,svg,webp,json,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,png,svg,webp,woff2,json,webmanifest}'],
         // The 8 MB source logo is only used to derive icons; never precache it.
         globIgnores: ['brand/sheguard-logo.png', 'sitemap.xml', 'robots.txt'],
         navigateFallback: '/index.html',

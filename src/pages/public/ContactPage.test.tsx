@@ -48,11 +48,11 @@ describe('ContactPage form', () => {
     expect(JSON.parse(bodies[0]!)).toEqual({ email: 'a@b.co', message: 'Hello', website: '' });
   });
 
-  it('shows "awaiting configuration" and keeps the mailto when the backend has no database', async () => {
+  it('shows a calm unavailable message and keeps the mailto when the backend has no database', async () => {
     reply = { status: 503, body: { error: 'database_not_configured' } };
     fill('a@b.co', 'Hello');
     await screen.findByTestId('contact-unavailable');
-    expect(screen.getByText(/contact form awaiting configuration/i)).toBeInTheDocument();
+    expect(screen.getByText(/could not send your message/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: CONTACT_EMAIL }).getAttribute('href')).toMatch(/^mailto:/);
   });
 

@@ -9,12 +9,35 @@
   --color-gold-600: #8a4a3c;
   --color-blush-100: #f3e3e6;
   --color-ivory-50: #f8f8f0;
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --radius-card: 1rem;
-  --shadow-card: 0 2px 10px rgba(72, 8, 24, 0.12);
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: Fraunces, 'Iowan Old Style', Georgia, serif;
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgba(72, 8, 24, 0.06), 0 6px 16px -4px rgba(72, 8, 24, 0.1), 0 18px 40px -16px rgba(72, 8, 24, 0.14);
+  --shadow-lift: 0 2px 4px rgba(72, 8, 24, 0.08), 0 14px 28px -8px rgba(72, 8, 24, 0.2), 0 30px 60px -24px rgba(72, 8, 24, 0.28);
+  --surface: #ffffff;
+  --surface-2: #fbf6f3;
+  --ink: #480818;
+  --ink-soft: #682838;
+  --line: rgba(88, 8, 40, 0.12);
+  --hero-gradient: radial-gradient(120% 90% at 85% 0%, rgba(200, 136, 104, 0.32), transparent 55%),
+    linear-gradient(140deg, #480818 0%, #580828 45%, #7a2a44 100%);
   --motion-fast: 150ms;
   --motion-base: 250ms;
   --z-nav: 40;
   --z-modal: 50;
   --z-toast: 60;
+  color-scheme: light;
+}
+/* Dark theme: applied by src/design/theme.ts as data-theme="dark" on <html>. */
+:root[data-theme='dark'] {
+  --color-blush-100: #3a1d29;
+  --color-ivory-50: #170a10;
+  --surface: #25121b;
+  --surface-2: #2d1722;
+  --ink: #f8ebee;
+  --ink-soft: #e6bcc6;
+  --line: rgba(248, 235, 238, 0.14);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -8px rgba(0, 0, 0, 0.55);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.5), 0 20px 40px -12px rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
 }

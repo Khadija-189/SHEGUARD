@@ -4,10 +4,12 @@ import { BrowserRouter } from 'react-router-dom';
 import AnalyticsRouteTracker from './components/common/AnalyticsRouteTracker';
 import App from './App';
 import './index.css';
+import { initTheme } from './design/theme';
 import { AuthProvider } from './store/AuthContext';
 import SplashDismiss from './components/layout/SplashDismiss';
 import { startSyncService } from './services/syncService';
 
+initTheme();
 const root = document.getElementById('root');
 if (!root) throw new Error('Root element not found');
 

@@ -1,0 +1,22 @@
+/* Self-hosted, latin subset only (CSP is 'self'). Inter variable + Fraunces 600/700 ≈ 85 kB woff2. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2) format('woff2-variations');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(../../node_modules/@fontsource/fraunces/files/fraunces-latin-700-normal.woff2) format('woff2');
+}

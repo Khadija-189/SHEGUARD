@@ -28,7 +28,7 @@ export default function NavBottomBar() {
       <nav
         aria-label={t('common.mainNav')}
         data-testid="mobile-tab-bar"
-        className="fixed inset-x-0 bottom-0 z-40 bg-brand-800 pb-[env(safe-area-inset-bottom)] ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)] shadow-[0_-2px_10px_rgba(72,8,24,0.25)]"
+        className="fixed inset-x-0 bottom-0 z-40 bg-brand-gradient pb-[env(safe-area-inset-bottom)] ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)] shadow-[0_-2px_10px_rgba(72,8,24,0.25)]"
       >
         <ul className="flex items-end">
           <li className="flex min-w-0 flex-1">

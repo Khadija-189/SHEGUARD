@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
-import { Alert, Button, FormField, controlClass, focusRing } from '../../components/ui';
+import { Alert, Button, FormField, PasswordInput, controlClass, focusRing } from '../../components/ui';
 import * as authService from '../../services/authService';
 import type { ApiResult } from '../../services/authService';
 import { useAuth } from '../../store/AuthContext';
@@ -70,7 +70,7 @@ export function LoginPage() {
           <input type="email" autoComplete="email" className={controlClass} value={email} onChange={(e) => setEmail(e.target.value)} />
         </FormField>
         <FormField label="Password" required>
-          <input type="password" autoComplete="current-password" className={controlClass} value={password} onChange={(e) => setPassword(e.target.value)} />
+          <PasswordInput autoComplete="current-password" className={controlClass} value={password} onChange={(e) => setPassword(e.target.value)} />
         </FormField>
         <ErrorAlert result={result} />
         <Button type="submit" loading={busy} disabled={!password || !email} className="w-full">
@@ -129,7 +129,7 @@ export function SignupPage() {
             <input type="email" autoComplete="email" className={controlClass} value={email} onChange={(e) => setEmail(e.target.value)} />
           </FormField>
           <FormField label="Password" required hint={`At least ${PASSWORD_MIN} characters.`} error={errors.password}>
-            <input type="password" autoComplete="new-password" className={controlClass} value={password} onChange={(e) => setPassword(e.target.value)} />
+            <PasswordInput autoComplete="new-password" className={controlClass} value={password} onChange={(e) => setPassword(e.target.value)} />
           </FormField>
           <ErrorAlert result={result} />
           <Button type="submit" loading={busy} className="w-full">
@@ -210,7 +210,7 @@ export function ResetPasswordPage() {
       ) : (
         <form onSubmit={onSubmit} noValidate className="space-y-4">
           <FormField label="New password" required hint={`At least ${PASSWORD_MIN} characters.`} error={passwordError}>
-            <input type="password" autoComplete="new-password" className={controlClass} value={password} onChange={(e) => setPassword(e.target.value)} />
+            <PasswordInput autoComplete="new-password" className={controlClass} value={password} onChange={(e) => setPassword(e.target.value)} />
           </FormField>
           <ErrorAlert result={result} />
           <Button type="submit" loading={busy} className="w-full">

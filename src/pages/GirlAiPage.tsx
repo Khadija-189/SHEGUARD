@@ -13,7 +13,7 @@ import ConversationHistoryPanel from '../components/girlAi/ConversationHistoryPa
 import { parseRememberRequest, proposeMemory, hasMemoryConsent } from '../services/memoryService';
 import type { StoredMessage } from '../services/conversationService';
 import AiDisclosure from '../components/girlAi/AiDisclosure';
-import { Phone } from 'lucide-react';
+import { Mic, Paperclip, Phone } from 'lucide-react';
 import { fallbackNotice, isProxyAvailable, sendMessage } from '../services/girlAiService';
 import { LOCAL_DEMO_LABEL } from '../services/localDemoReplies';
 import { ensureSeeded, listServiceEntries } from '../services/resourceAdminService';
@@ -195,10 +195,10 @@ export default function GirlAiPage() {
   return (
     <main className="space-y-4">
       <PageHeader title="Girl AI — Your Personal Support Companion" description="A safe space to talk, understand and find support." />
-      <section aria-label="Girl AI companion" className="flex items-center gap-4 rounded-card bg-white p-3 shadow-card">
+      <section aria-label="Girl AI companion" className="bg-brand-gradient flex items-center gap-4 rounded-[1.5rem] p-4 text-white shadow-lift">
         <Avatar state="idle" size={96} />
         <div className="min-w-0 space-y-2">
-          <p className="text-sm">Prefer to talk? Start a voice chat. Text chat below always works.</p>
+          <p className="text-sm text-brand-50">Prefer to talk? Start a voice chat. Text chat below always works.</p>
           <Button variant="secondary" onClick={() => setCallOpen(true)} data-testid="voice-call-button">
             <Phone aria-hidden="true" className="me-2 h-4 w-4" />
             Voice call
@@ -246,17 +246,23 @@ export default function GirlAiPage() {
         </Button>
       </div>
       <ChatWindow messages={messages as (UiMessage & ChatMessage)[]} typing={typing} />
-      <form onSubmit={onSubmit} className="flex items-end gap-2">
+      <form onSubmit={onSubmit} className="flex items-end gap-2 rounded-[1.5rem] border border-brand-900/5 bg-white p-3 shadow-card">
+        <a href="#image-section" aria-label="Attach a picture" className={`mb-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-brand-700 hover:bg-blush-100 ${focusRing}`}>
+          <Paperclip aria-hidden="true" className="h-5 w-5" />
+        </a>
         <div className="min-w-0 flex-1">
           <FormField label="Your message">
             <input id="girl-ai-input" value={input} maxLength={2000} onChange={(e) => setInput(e.target.value)} className={controlClass} />
           </FormField>
         </div>
-        <Button type="submit" disabled={typing}>
+        <button type="button" onClick={() => setCallOpen(true)} aria-label="Start voice chat" className={`mb-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-brand-700 hover:bg-blush-100 ${focusRing}`}>
+          <Mic aria-hidden="true" className="h-5 w-5" />
+        </button>
+        <Button type="submit" disabled={typing} className="mb-1">
           Send
         </Button>
       </form>
-      <section aria-label="Attach an image" className="rounded-card bg-white p-3 text-brand-800 shadow-card" data-testid="image-section">
+      <section aria-label="Attach an image" className="rounded-card bg-white p-3 text-brand-800 shadow-card" id="image-section" data-testid="image-section">
         <h2 className="mb-2 text-lg font-bold">Show Girl AI a picture</h2>
         {signedIn ? (
           <ImageAttach question={input} onAnalysis={onAnalysis} disabled={typing} />

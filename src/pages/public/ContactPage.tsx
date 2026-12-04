@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Alert, Button, Card, FormField, controlClass } from '../../components/ui';
-import { PageBody, PageHero, StatusBadge } from '../../components/public';
+import { PageBody, PageHero } from '../../components/public';
 import { sendContact } from '../../services/supportService';
 
 /** Placeholder address; replace with the real support inbox before launch. */
@@ -16,9 +17,14 @@ type FormState =
   | { kind: 'unavailable' }
   | { kind: 'error'; text: string };
 
+const TOPIC_MESSAGES: Record<string, string> = {
+  premium: 'Please add me to the Premium waitlist.',
+  organization: 'We would like to talk about SHEGUARD for our organization.',
+};
 export default function ContactPage() {
+  const [params] = useSearchParams();
   const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState(TOPIC_MESSAGES[params.get('topic') ?? ''] ?? '');
   const [website, setWebsite] = useState('');
   const [emailError, setEmailError] = useState<string>();
   const [messageError, setMessageError] = useState<string>();
@@ -60,12 +66,9 @@ export default function ContactPage() {
         </Card>
         {state.kind === 'unavailable' ? (
           <Card as="div">
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-lg font-bold">Contact form awaiting configuration</h2>
-              <StatusBadge status="awaiting" />
-            </div>
+            <h2 className="font-display text-lg font-bold">We could not send your message</h2>
             <p className="mt-2 text-sm" data-testid="contact-unavailable">
-              The contact form is not available yet, so your message was not sent. Use the email link above.
+              The contact form is unavailable right now, so your message was not sent. Please email us using the link above.
             </p>
           </Card>
         ) : (

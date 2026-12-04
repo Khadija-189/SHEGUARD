@@ -1,11 +1,21 @@
+@import './design/fonts.css';
 @import './design/tokens.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 @layer base {
   body {
-    @apply bg-ivory-50 text-brand-900 antialiased;
+    @apply bg-ivory-50 font-sans text-brand-900 antialiased;
     overflow-x: hidden;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  html[dir='rtl'] h1,
+  html[dir='rtl'] h2 {
+    font-family: var(--font-sans);
   }
   :focus-visible {
     outline: 3px solid var(--color-gold-500);
@@ -70,3 +80,79 @@ html {
   .page-enter, .sheet-panel, .sheet-backdrop, .skeleton { animation: none; }
   button, nav a { transition: none !important; }
 }
+
+/* ---------- Premium surfaces ---------- */
+.bg-hero { background: var(--hero-gradient); }
+.bg-brand-gradient { background: linear-gradient(135deg, #7a2a44 0%, #682838 50%, #580828 100%); }
+.bg-rose-gradient { background: linear-gradient(135deg, #e0a98f 0%, #c88868 100%); }
+.glass {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+  }
+}
+.icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  border-radius: 0.875rem;
+  background: linear-gradient(145deg, #f7e6e2, #f0d3cd);
+  color: #682838;
+  box-shadow: inset 0 0 0 1px rgba(136, 72, 72, 0.12);
+}
+.card-hover { transition: transform var(--motion-base) ease-out, box-shadow var(--motion-base) ease-out; }
+.card-hover:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+@keyframes sos-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.45); }
+  100% { box-shadow: 0 0 0 28px rgba(185, 28, 28, 0); }
+}
+.sos-pulse { animation: sos-pulse 2.4s ease-out infinite; }
+@keyframes float-y {
+  50% { transform: translateY(-8px); }
+}
+.float-y { animation: float-y 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .sos-pulse, .float-y, .card-hover { animation: none; transition: none; }
+  .card-hover:hover { transform: none; }
+}
+
+/* ---------- Dark theme: remap hard-coded light utilities ---------- */
+:root[data-theme='dark'] .bg-white { background-color: var(--surface); }
+:root[data-theme='dark'] .glass { background: rgba(37, 18, 27, 0.78); }
+:root[data-theme='dark'] .icon-tile { background: linear-gradient(145deg, #4a2433, #3a1d29); color: #f1c4b4; box-shadow: inset 0 0 0 1px rgba(241, 196, 180, 0.18); }
+:root[data-theme='dark'] .text-brand-900,
+:root[data-theme='dark'] .text-brand-800 { color: var(--ink); }
+:root[data-theme='dark'] .text-brand-700,
+:root[data-theme='dark'] .text-brand-600 { color: var(--ink-soft); }
+:root[data-theme='dark'] .text-gold-600 { color: #e8b09a; }
+:root[data-theme='dark'] .border-brand-700,
+:root[data-theme='dark'] .border-brand-800 { border-color: rgba(230, 188, 198, 0.55); }
+:root[data-theme='dark'] .border-gold-500\/40 { border-color: var(--line); }
+:root[data-theme='dark'] .bg-brand-700 { background-color: #8a2f4a; }
+:root[data-theme='dark'] .hover\:bg-brand-800:hover { background-color: #9d3a58; }
+:root[data-theme='dark'] .bg-green-100 { background-color: #12301f; }
+:root[data-theme='dark'] .text-green-900 { color: #bbf7d0; }
+:root[data-theme='dark'] .bg-amber-100 { background-color: #3a2a0c; }
+:root[data-theme='dark'] .text-amber-900 { color: #fde68a; }
+:root[data-theme='dark'] .bg-red-100 { background-color: #3d1217; }
+:root[data-theme='dark'] .text-red-900,
+:root[data-theme='dark'] .text-red-800 { color: #fecaca; }
+:root[data-theme='dark'] .bg-blue-50,
+:root[data-theme='dark'] .bg-green-50,
+:root[data-theme='dark'] .bg-amber-50,
+:root[data-theme='dark'] .bg-red-50 { background-color: var(--surface-2); }
+/* Surfaces that stay light in dark mode keep dark ink (WCAG AA). */
+:root[data-theme='dark'] .bg-rose-gradient.text-brand-900 { color: #3a0712; }
+:root[data-theme='dark'] .bg-\[\#fffdfc\].text-red-800 { color: #991b1b; }
+:root[data-theme='dark'] input,
+:root[data-theme='dark'] select,
+:root[data-theme='dark'] textarea { color: var(--ink); }
+:root[data-theme='dark'] ::placeholder { color: #c9a3ad; opacity: 1; }

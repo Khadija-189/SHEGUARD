@@ -68,7 +68,7 @@ describe('JourneyPlannerPage missed check-in alerts status', () => {
   it('shows "awaiting configuration" when the scheduler or provider is missing', async () => {
     stubFetch('not_configured', undefined, { scheduler: 'configured', notification: 'not_configured', status: { lastRunAt: null, outcome: null } });
     renderPage();
-    expect(await screen.findByText('Missed check-in alerts: awaiting configuration')).toBeTruthy();
+    expect(await screen.findByText('Missed check-in alerts are not switched on for this deployment yet')).toBeTruthy();
     expect(screen.getByText('Check-in reminders only appear while this app is open.')).toBeTruthy();
   });
 

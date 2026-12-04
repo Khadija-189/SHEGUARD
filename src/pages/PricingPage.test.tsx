@@ -14,30 +14,20 @@ async function renderPricing() {
 }
 
 describe('PricingPage', () => {
-  it('shows three plans with honest disabled CTAs', async () => {
+  it('presents Free as available and Premium/Organization as coming soon with honest actions', async () => {
     await renderPricing();
-    for (const id of ['free', 'premium', 'organization']) {
-      const plan = screen.getByTestId(`plan-${id}`);
-      const btn = within(plan).getByRole('button');
-      expect(btn).toBeDisabled();
-    }
-    expect(within(screen.getByTestId('plan-free')).getByRole('button').textContent).toMatch(/free to try/i);
-    expect(within(screen.getByTestId('plan-premium')).getByRole('button').textContent).toMatch(/coming soon/i);
+    const free = screen.getByTestId('plan-free');
+    expect(within(free).getByRole('link', { name: /get started free/i })).toHaveAttribute('href', '/signup');
+    expect(within(screen.getByTestId('plan-premium')).getByRole('link', { name: /join the waitlist/i })).toHaveAttribute('href', '/contact?topic=premium');
+    expect(within(screen.getByTestId('plan-organization')).getByRole('link', { name: /contact us/i })).toHaveAttribute('href', '/contact?topic=organization');
   });
-
-  it('labels unreleased capabilities and claims no subscription or payment', async () => {
-    await renderPricing();
-    expect(within(screen.getByTestId('plan-premium')).getAllByText('Coming Soon').length).toBeGreaterThan(0);
-    expect(within(screen.getByTestId('plan-organization')).getAllByText('Coming Soon').length).toBeGreaterThan(0);
-    expect(document.querySelector('input')).toBeNull();
-    expect(screen.queryByText(/active subscription|subscribed|current plan/i)).toBeNull();
-  });
-  it('labels Premium and Organization billing as planned, with no checkout', async () => {
+  it('shows one Coming soon label per unreleased plan and claims no subscription or payment', async () => {
     await renderPricing();
     for (const id of ['premium', 'organization']) {
-      expect(screen.getByTestId(`billing-${id}`).textContent).toBe('Planned – not implemented');
+      expect(screen.getByTestId(`billing-${id}`).textContent).toBe('Coming soon');
     }
     expect(screen.queryByTestId('billing-free')).toBeNull();
-    expect(screen.queryByText(/checkout|pay now|card number/i)).toBeNull();
+    expect(document.querySelector('input')).toBeNull();
+    expect(screen.queryByText(/MVP|Planned – not implemented|active subscription|subscribed|checkout|pay now|card number/i)).toBeNull();
   });
 });

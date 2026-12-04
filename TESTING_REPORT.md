@@ -333,3 +333,13 @@ Checked on the change "Mobile: native app shell, bottom tabs, install prompt, sp
 - **Automated results:** `tsc -b`, `npm run lint` and `npm run verify:seo` pass. The full vitest run passes (566 tests before the new test file was added, then the layout folder: 9 passed). The Playwright e2e suite passes, 30/30 (responsive, a11y, offline, SOS, auth).
 - **Bundle:** The main chunk went from about 86.9 kB gzip to 90.45 kB gzip (+3.5 kB).
 - **Screenshots:** `docs/screenshots/mobile-app-*.png` are taken from production at 390x844.
+
+## Launch design
+
+Premium visual system and product copy (see `docs/DESIGN_REVIEW.md`).
+
+- `npx tsc -b`, `npm run lint`, `npm run build` and `npm run verify:seo` all exit 0.
+- Vitest (`--maxWorkers=2`): 80 files and 567 tests pass. Updated tests: Pricing (one "Coming soon" label per unreleased plan, no payment or subscription wording), Landing (no status badges, precise privacy copy), Journey (new "not switched on" wording), App and Contact.
+- Playwright `npm run test:e2e`: 30 of 30 pass, including the axe a11y, responsive 360/390px, offline and SOS Test Mode tests. The first run had 3 failures that are now fixed: public header overflow at 360/390px, and the Settings Toggle intercepting clicks.
+- Bundle: main JS chunk is 96.59 kB gzip, up from 90.45 kB at the previous commit (+6.1 kB). Self-hosted fonts are 84.6 kB woff2 (Fraunces 600/700 and Inter variable, latin subset).
+- Screenshots at 390x844 and 1440x900 of /, /pricing, /login, /dashboard, /sos and /girl-ai, in light and dark mode, were reviewed. Fixes are listed in `docs/DESIGN_REVIEW.md`.

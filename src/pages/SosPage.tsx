@@ -77,8 +77,8 @@ export default function SosPage() {
       {testMode && <TestModeBanner />}
 
       {(state === 'idle' || state === 'confirming') && (
-        <section className="flex flex-col items-center gap-3">
-          <p className="text-center">{t('sos.intro')}</p>
+        <section className="flex flex-col items-center gap-5 rounded-[2rem] bg-gradient-to-b from-[#fbeceb] to-[#f6ddd8] px-4 py-10 dark:from-[#3a1d29] dark:to-[#25121b]">
+          <p className="max-w-md text-center text-brand-800">{t('sos.intro')}</p>
           {cancelled && <Alert variant="info">{t('sos.cancelled')}</Alert>}
           <SosButton onConfirmed={start} />
         </section>

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { AlertTriangle, Bot, MapPin, Phone, Route, Users } from 'lucide-react';
 import { useLanguage } from '../i18n';
 import { EmptyState, ErrorState, LoadingState, OnlineIndicator } from '../components/common';
-import { Card as UiCard, focusRing } from '../components/ui';
+import { Card as UiCard, HeroOrbs, focusRing } from '../components/ui';
 import { MoreLinks } from '../components/layout';
 import { SmsComposerPanel } from '../components/sms';
 import { requestLocation } from '../services/locationService';
@@ -67,11 +67,15 @@ async function loadData(): Promise<DashboardData> {
   return { contacts, places, activity };
 }
 
-function Card({ title, icon, children }: { title: string; icon: ReactNode; children: ReactNode }) {
+function Card({ title, icon, children, tone }: { title: string; icon: ReactNode; children: ReactNode; tone?: 'sos' }) {
+  const sos = tone === 'sos';
   return (
-    <UiCard className="space-y-3 p-5" aria-label={title}>
-      <h2 className="flex items-center gap-2 text-lg font-semibold">
-        {icon}
+    <UiCard
+      className={`space-y-3 p-5 ${sos ? 'border-0 bg-gradient-to-br from-[#b91c1c] via-[#9f1239] to-[#580828] text-white md:col-span-2 xl:col-span-1' : 'card-hover'}`}
+      aria-label={title}
+    >
+      <h2 className="flex items-center gap-3 font-display text-lg font-semibold">
+        <span className={sos ? 'icon-tile !bg-white/20 !text-white' : 'icon-tile'}>{icon}</span>
         {title}
       </h2>
       {children}
@@ -79,6 +83,7 @@ function Card({ title, icon, children }: { title: string; icon: ReactNode; child
   );
 }
 
+const sosLinkClass = `inline-flex min-h-[48px] items-center rounded-full bg-[#fffdfc] px-6 py-2 text-base font-bold text-red-800 shadow-lift hover:brightness-95 ${focusRing}`;
 const linkClass =
   `inline-flex min-h-[44px] items-center rounded-full bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800 ${focusRing}`;
 
@@ -126,7 +131,7 @@ export default function DashboardPage() {
     setShare({ phase: 'ready', message: `My current location: ${res.lat}, ${res.lng} ${res.mapLink}` });
   }
 
-  const icon = (Icon: typeof Bot) => <Icon aria-hidden="true" className="h-5 w-5 text-brand-600" />;
+  const icon = (Icon: typeof Bot) => <Icon aria-hidden="true" className="h-5 w-5" />;
   const contacts = data?.contacts ?? [];
   const primary = contacts.find((c) => c.isPrimary);
   const dateFmt = (iso: string) => {
@@ -136,10 +141,13 @@ export default function DashboardPage() {
 
   return (
     <main className="space-y-4">
-      <header className="space-y-1">
-        <h1 className="text-2xl font-bold">{t('page.dashboard')}</h1>
-        <p className="text-lg font-semibold">{t('dashboard.welcome')}</p>
-        <p className="text-sm text-brand-700">{t('dashboard.welcomeSub')}</p>
+      <header className="bg-hero relative overflow-hidden rounded-[1.75rem] p-6 text-white shadow-lift sm:p-8">
+        <HeroOrbs className="pointer-events-none absolute -right-16 -top-20 h-72 w-72" />
+        <div className="relative space-y-1">
+          <h1 className="text-sm font-semibold uppercase tracking-wide text-[#f1c4b0] [font-family:var(--font-sans)]">{t('page.dashboard')}</h1>
+          <p className="font-display text-2xl font-bold sm:text-3xl">{t('dashboard.welcome')}</p>
+          <p className="text-sm text-brand-50">{t('dashboard.welcomeSub')}</p>
+        </div>
       </header>
 
       {failed && (
@@ -154,9 +162,9 @@ export default function DashboardPage() {
       )}
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        <Card title={t('dashboard.sosTitle')} icon={icon(AlertTriangle)}>
-          <p className="text-sm">{t('dashboard.sosText')}</p>
-          <Link to="/sos" className={linkClass}>
+        <Card title={t('dashboard.sosTitle')} icon={icon(AlertTriangle)} tone="sos">
+          <p className="text-sm text-white/90">{t('dashboard.sosText')}</p>
+          <Link to="/sos" className={`${sosLinkClass}`}>
             {t('dashboard.sosButton')}
           </Link>
         </Card>
@@ -246,10 +254,12 @@ export default function DashboardPage() {
         </Card>
 
         <Card title={t('dashboard.tipsTitle')} icon={icon(AlertTriangle)}>
-          <ul className="list-disc space-y-1 ps-5 text-sm">
-            <li>{t('dashboard.tip1')}</li>
-            <li>{t('dashboard.tip2')}</li>
-            <li>{t('dashboard.tip3')}</li>
+          <ul className="-mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-2 text-sm" tabIndex={0} aria-label={t('dashboard.tipsTitle')}>
+            {['dashboard.tip1', 'dashboard.tip2', 'dashboard.tip3'].map((k) => (
+              <li key={k} className="min-w-[80%] shrink-0 snap-start rounded-2xl bg-blush-100 p-4 text-brand-800 sm:min-w-[60%]">
+                {t(k)}
+              </li>
+            ))}
           </ul>
         </Card>
 
@@ -260,9 +270,9 @@ export default function DashboardPage() {
             <EmptyState title={t('dashboard.activityEmpty')} description={t('dashboard.activityEmptyHint')} />
           ) : (
             <>
-              <ul className="space-y-1 text-sm">
+              <ul className="space-y-3 border-s-2 border-gold-500/50 ps-4 text-sm">
                 {data!.activity.slice(0, MAX_LISTED).map((a) => (
-                  <li key={a.id}>
+                  <li key={a.id} className="relative before:absolute before:-start-[1.4rem] before:top-1.5 before:h-2.5 before:w-2.5 before:rounded-full before:bg-gold-500">
                     {t(a.labelKey)} <span className="text-brand-700">({dateFmt(a.at)})</span>
                   </li>
                 ))}

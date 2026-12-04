@@ -1,5 +1,6 @@
 import type { Config } from 'tailwindcss';
 export default {
+  darkMode: ['selector', '[data-theme="dark"]'],
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
@@ -15,8 +16,12 @@ export default {
         blush: { 100: 'var(--color-blush-100)' },
         ivory: { 50: 'var(--color-ivory-50)' },
       },
+      fontFamily: {
+        sans: ['var(--font-sans)'],
+        display: ['var(--font-display)'],
+      },
       borderRadius: { card: 'var(--radius-card)' },
-      boxShadow: { card: 'var(--shadow-card)' },
+      boxShadow: { card: 'var(--shadow-card)', lift: 'var(--shadow-lift)' },
     },
   },
   plugins: [],

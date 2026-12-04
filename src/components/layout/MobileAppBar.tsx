@@ -25,7 +25,7 @@ export default function MobileAppBar() {
   return (
     <header
       data-testid="mobile-app-bar"
-      className="sticky top-0 z-30 bg-brand-800 pt-[env(safe-area-inset-top)] text-white shadow-card"
+      className="sticky top-0 z-30 bg-brand-gradient pt-[env(safe-area-inset-top)] text-white shadow-card"
     >
       <div className="flex h-14 items-center gap-1 ps-[max(0.5rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))]">
         {isRoot ? (

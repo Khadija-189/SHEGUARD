@@ -18,7 +18,7 @@ interface Props {
 }
 
 /** Class string for native controls placed inside a FormField (brand-800 on white 14.19:1). */
-export const controlClass = `w-full rounded-lg border border-brand-700 bg-white px-3 py-2 text-brand-800 ${focusRing}`;
+export const controlClass = `w-full rounded-xl border border-brand-700/50 bg-white px-3.5 py-2.5 text-brand-800 shadow-[inset_0_1px_2px_rgba(72,8,24,0.06)] transition-shadow placeholder:text-brand-600/70 ${focusRing}`;
 
 export default function FormField({ label, hint, error, required, children }: Props) {
   const autoId = useId();
