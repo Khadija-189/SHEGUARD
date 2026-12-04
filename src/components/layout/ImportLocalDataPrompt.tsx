@@ -1,4 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import { useInRouterContext, useLocation } from 'react-router-dom';
+
+function useOnSosScreen(): boolean {
+  return useLocation().pathname.startsWith('/sos');
+}
+const useNever = () => false;
 import { Alert, Button, Modal } from '../ui';
 import { useAuth } from '../../store/AuthContext';
 import {
@@ -18,6 +24,8 @@ export default function ImportLocalDataPrompt() {
   // "Not now" hides the prompt for this page session only.
   const dismissed = useRef(new Set<string>());
   const userId = status === 'signedIn' ? user?.id : undefined;
+  // Never cover the SOS screen with a dialog: the call buttons and "I'm safe" must stay reachable.
+  const onSos = (useInRouterContext() ? useOnSosScreen : useNever)();
 
   useEffect(() => {
     setCounts(null);
@@ -33,7 +41,7 @@ export default function ImportLocalDataPrompt() {
     };
   }, [userId]);
 
-  if (!userId || !counts) return null;
+  if (!userId || !counts || onSos) return null;
 
   const notNow = () => {
     deferImport(userId);

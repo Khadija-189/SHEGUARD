@@ -83,7 +83,8 @@ async function collectUnsynced(): Promise<Unsynced> {
     getAllRecords('incidentReports'),
     getAllRecords('safePlaces'),
   ]);
-  const real = sosRecords.filter((r) => r.status !== 'test');
+  // Real alerts sent through the SOS outbox (`alert` set) reach the server on their own and are never imported.
+  const real = sosRecords.filter((r) => r.status !== 'test' && !r.alert);
   return {
     contacts: await unmapped('contact', contacts.map((c) => c.id)),
     sos: await unmapped('sos', real.map((r) => r.id)),
