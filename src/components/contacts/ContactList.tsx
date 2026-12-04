@@ -9,6 +9,8 @@ interface Props {
   onDelete: (c: TrustedContact) => void;
   onMakePrimary: (c: TrustedContact) => void;
   onToggleShare: (c: TrustedContact) => void;
+  /** Shown only when the SMS provider is configured and the user is signed in. */
+  onVerify?: (c: TrustedContact) => void;
 }
 
 export default function ContactList({ contacts, ...handlers }: Props) {

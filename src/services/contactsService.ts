@@ -38,7 +38,8 @@ export async function createContact(input: ContactInput): Promise<ContactResult>
     name: limitText(input.name.trim(), MAX_NAME_LENGTH),
     phone: normalizePhone(input.phone),
     isPrimary: false,
-    shareSelected: false,
+    // SOS alerts default ON; the user can turn it off per contact.
+    shareSelected: true,
     createdAt: now,
     updatedAt: now,
   };

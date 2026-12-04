@@ -168,5 +168,12 @@
   "install.iosStep2": "Neeche ja kar Add to Home Screen chunein.",
   "install.iosStep3": "Add dabayein. SHEGUARD app ki tarah khulega.",
   "install.iosHow": "Install karne ka tareeqa",
-  "landing.privacy1": "Aap ka safety data aap ke device par rehta hai jab tak aap account na banayen. Aap kabhi bhi sab kuch delete kar sakte hain."
+  "landing.privacy1": "Aap ka safety data aap ke device par rehta hai jab tak aap account na banayen. Aap kabhi bhi sab kuch delete kar sakte hain.",
+  "settings.sosName": "SOS paigham ke liye aap ka naam",
+  "settings.sosNameHint": "Rabta afraad paigham mein yeh naam dekhte hain. Sirf isi device par mehfooz hota hai.",
+  "sos.sendSmsNow": "Abhi SMS bhejein",
+  "sos.callPolice": "Police 15 ko call karein",
+  "sos.callRescue": "Rescue 1122 ko call karein",
+  "sos.desktopNote": "SMS bhejne ke liye SHEGUARD apne phone par kholein. Is device mein SMS app nahin hai.",
+  "sos.copyMessage": "Paigham copy karein"
 }

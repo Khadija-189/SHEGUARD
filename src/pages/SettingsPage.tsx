@@ -38,6 +38,7 @@ export default function SettingsPage() {
   const initial = getSettings();
   const [save, setSave] = useState(isSavingEnabled());
   const [testMode, setTestMode] = useState(initial.testModeEnabled);
+  const [sosName, setSosName] = useState(initial.sosName);
   const [countdown, setCountdown] = useState(String(initial.sosCountdownSeconds));
   const [interval, setIntervalText] = useState(String(initial.checkInIntervalMinutes));
   const [countdownError, setCountdownError] = useState(false);
@@ -65,6 +66,7 @@ export default function SettingsPage() {
       const s = getSettings();
       setSave(isSavingEnabled());
       setTestMode(s.testModeEnabled);
+      setSosName(s.sosName);
       setCountdown(String(s.sosCountdownSeconds));
       setIntervalText(String(s.checkInIntervalMinutes));
       setCountdownError(false);
@@ -110,6 +112,20 @@ export default function SettingsPage() {
             setTestMode(e.target.checked);
           }}
         />
+        <FormField label={t('settings.sosName')} hint={t('settings.sosNameHint')}>
+          <input
+            type="text"
+            maxLength={40}
+            autoComplete="given-name"
+            data-testid="settings-sos-name"
+            value={sosName}
+            onChange={(e) => {
+              setSosName(e.target.value);
+              saveSettings({ sosName: e.target.value.trim() });
+            }}
+            className={controlClass}
+          />
+        </FormField>
         <FormField label={t('settings.sosCountdown')}>
           <input
             type="number"

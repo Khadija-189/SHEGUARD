@@ -53,7 +53,8 @@ describe('contactsService', () => {
 
   it('toggleShare persists', async () => {
     const a = await add('A', '1234567');
+    expect((await listContacts())[0]?.shareSelected).toBe(true); // SOS alerts default ON
     await toggleShare(a.id);
-    expect((await listContacts())[0]?.shareSelected).toBe(true);
+    expect((await listContacts())[0]?.shareSelected).toBe(false);
   });
 });

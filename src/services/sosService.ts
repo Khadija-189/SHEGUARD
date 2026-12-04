@@ -1,16 +1,16 @@
 import { getRecord, putRecord } from '../store/db';
 import { trackEvent } from './analyticsService';
 import { getSettings } from '../store/localStorage';
+import { getLanguage, type Language } from './i18nService';
 import type { SosLocation, SosRecord } from '../types';
 import { enqueue, getServerId, processQueue } from './syncService';
-import { apiPost, describeApiError } from './apiClient';
+import { apiGet, apiPost, describeApiError } from './apiClient';
 import { requestLocation, type LocationResult } from './locationService';
 import { listContacts } from './contactsService';
 
 export const MIN_COUNTDOWN_SECONDS = 3;
 export const MAX_COUNTDOWN_SECONDS = 30;
 export const DEFAULT_COUNTDOWN_SECONDS = 5;
-export const LOCATION_UNAVAILABLE_TEXT = 'location unavailable';
 
 /** SOS state machine: idle → confirming → counting → locating → ready → prepared. */
 export type SosState = 'idle' | 'confirming' | 'counting' | 'locating' | 'ready' | 'prepared';
@@ -26,16 +26,49 @@ function toSosLocation(location: LocationInput): SosLocation | null {
   return location;
 }
 
-/**
- * Compose the Prepared_Message using the exact template from Req 6.8.
- * [location] is "lat, lng Map_Link" when known, otherwise "location unavailable".
- */
-export function composeSosMessage(location: LocationInput): string {
-  const loc = toSosLocation(location);
-  const where = loc ? `${loc.lat}, ${loc.lng} ${loc.mapLink}` : LOCATION_UNAVAILABLE_TEXT;
-  return `EMERGENCY ALERT: I may need assistance. My current location is: ${where}. Please contact me or seek appropriate help.`;
+export interface ComposeOptions {
+  /** Sender name for the message; only the first word is used. Defaults to Settings. */
+  name?: string;
+  /** Defaults to the app language. */
+  language?: Language;
+  /** Time shown in the message. Defaults to now. */
+  now?: Date;
 }
-
+const FALLBACK_NAME: Record<Language, string> = {
+  en: 'a SHEGUARD user',
+  ur: 'ایک شیگارڈ صارف',
+  'ur-roman': 'ek SHEGUARD user',
+};
+function firstName(raw: string | undefined): string {
+  return (raw ?? '').trim().split(/\s+/)[0]?.slice(0, 30) ?? '';
+}
+function hhmm(d: Date): string {
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+/**
+ * Compose the SOS help message in the user's language: short, urgent, only the Google Maps link the user
+ * consented to (no tracking). Without a location it says so and asks the contact to call.
+ */
+export function composeSosMessage(location: LocationInput, options: ComposeOptions = {}): string {
+  const lang: Language = options.language ?? getLanguage();
+  const name = firstName(options.name ?? getSettings().sosName) || FALLBACK_NAME[lang];
+  const loc = toSosLocation(location);
+  const time = hhmm(options.now ?? new Date());
+  const acc = loc ? Math.max(1, Math.round(loc.accuracy)) : 0;
+  if (lang === 'ur') {
+    return loc
+      ? `SOS از ${name}: مجھے مدد چاہیے۔ میری لوکیشن: ${loc.mapLink} (درستگی ±${acc}م، ${time})۔ براہ کرم مجھے کال کریں یا ہنگامی سروس سے رابطہ کریں (پولیس 15، ریسکیو 1122)۔`
+      : `SOS از ${name}: مجھے مدد چاہیے۔ لوکیشن دستیاب نہیں – براہ کرم مجھے کال کریں۔ (پولیس 15، ریسکیو 1122)`;
+  }
+  if (lang === 'ur-roman') {
+    return loc
+      ? `SOS ${name} ki taraf se: Mujhe madad chahiye. Meri location: ${loc.mapLink} (accuracy ±${acc}m, ${time}). Meherbani karke mujhe call karein ya emergency services se rabta karein (Police 15, Rescue 1122).`
+      : `SOS ${name} ki taraf se: Mujhe madad chahiye. Location dastiyab nahi – meherbani karke mujhe call karein. (Police 15, Rescue 1122)`;
+  }
+  return loc
+    ? `SOS from ${name}: I need help. My location: ${loc.mapLink} (accuracy ±${acc}m, ${time}). Please call me or contact local emergency services (Police 15, Rescue 1122).`
+    : `SOS from ${name}: I need help. Location unavailable – please call me. If you cannot reach me, contact local emergency services (Police 15, Rescue 1122).`;
+}
 /** Clamp a countdown to 3-30s; non-finite values yield the 5s default. */
 export function clampCountdownSeconds(value: unknown): number {
   if (typeof value !== 'number' || !Number.isFinite(value)) return DEFAULT_COUNTDOWN_SECONDS;
@@ -188,10 +221,40 @@ export async function updateSosRecipients(recordId: string, recipientContactIds:
   return updated;
 }
 
+/** Per-contact state shown to the user. `sent_to_provider` is NOT delivery; only `delivered` is confirmed. */
+export type ContactSendStatus =
+  | 'sent_to_provider'
+  | 'delivered'
+  | 'failed'
+  | 'skipped_unverified'
+  | 'skipped_no_consent'
+  | 'skipped_other';
+export interface ContactSendResult {
+  /** Local contact id. */
+  contactId: string;
+  status: ContactSendStatus;
+}
 /** Outcome of asking the server to hand the prepared message to the SMS provider. */
 export type ProviderSendOutcome =
-  | { ok: true; sent: number; failed: number; skipped: number }
+  | { ok: true; sent: number; failed: number; skipped: number; contacts: ContactSendResult[] }
   | { ok: false; code: string };
+function skipStatus(reason: string): ContactSendStatus {
+  if (reason === 'unverified') return 'skipped_unverified';
+  if (reason === 'no_consent') return 'skipped_no_consent';
+  return 'skipped_other';
+}
+/** Map server contact ids back to the local ids of this event's recipients. */
+async function serverToLocalContactIds(localIds: string[]): Promise<Map<string, string>> {
+  const map = new Map<string, string>();
+  for (const id of localIds) {
+    const m = await getServerId('contact', id);
+    if (m) map.set(m.serverId, id);
+  }
+  return map;
+}
+async function recipientsOf(recordId: string): Promise<string[]> {
+  return (await getRecord('sosRecords', recordId))?.recipientContactIds ?? [];
+}
 /**
  * Hand the event's message to the SHEGUARD SMS provider for its verified, consented contacts. A success
  * means the provider accepted the message, not that anyone received it (Delivery_Status stays honest).
@@ -200,18 +263,102 @@ export async function sendSosViaProvider(recordId: string): Promise<ProviderSend
   await processQueue({ force: true }).catch(() => undefined);
   const mapping = await getServerId('sos', recordId);
   if (!mapping) return { ok: false, code: 'not_synced' };
+  const localIds = await recipientsOf(recordId);
   const res = await apiPost<{
-    results?: { status: string }[];
-    skipped?: unknown[];
+    results?: { contactId: string; status: string }[];
+    skipped?: { contactId: string; reason: string }[];
   }>(`/api/sos/${encodeURIComponent(mapping.serverId)}/notify`);
   if (!res.ok) {
+    if (res.error.code === 'no_eligible_contacts') {
+      return {
+        ok: true,
+        sent: 0,
+        failed: 0,
+        skipped: localIds.length,
+        contacts: localIds.map((contactId) => ({ contactId, status: 'skipped_unverified' as const })),
+      };
+    }
     return { ok: false, code: describeApiError(res.error) };
   }
+  const toLocal = await serverToLocalContactIds(localIds);
   const results = res.data.results ?? [];
+  const skipped = res.data.skipped ?? [];
+  const contacts: ContactSendResult[] = [];
+  for (const r of results) {
+    contacts.push({ contactId: toLocal.get(r.contactId) ?? r.contactId, status: r.status === 'sent_to_provider' ? 'sent_to_provider' : 'failed' });
+  }
+  for (const k of skipped) {
+    contacts.push({ contactId: toLocal.get(k.contactId) ?? k.contactId, status: k.reason === 'already_sent' ? 'sent_to_provider' : skipStatus(k.reason) });
+  }
   return {
     ok: true,
     sent: results.filter((r) => r.status === 'sent_to_provider').length,
     failed: results.filter((r) => r.status === 'failed').length,
-    skipped: res.data.skipped?.length ?? 0,
+    skipped: skipped.length,
+    contacts,
   };
+}
+/** Fetch provider-confirmed deliveries ("delivered") for an event, keyed by local contact id. */
+export async function fetchDeliveredContacts(recordId: string): Promise<string[]> {
+  const mapping = await getServerId('sos', recordId);
+  if (!mapping) return [];
+  const res = await apiGet<{ event?: { deliveries?: { contactId: string; status: string }[] } }>(
+    `/api/sos/${encodeURIComponent(mapping.serverId)}`,
+  );
+  if (!res.ok) return [];
+  const toLocal = await serverToLocalContactIds(await recipientsOf(recordId));
+  return (res.data.event?.deliveries ?? [])
+    .filter((d) => d.status === 'delivered')
+    .map((d) => toLocal.get(d.contactId))
+    .filter((id): id is string => typeof id === 'string');
+}
+export interface CompleteSosOptions {
+  /** Server reports the SMS provider is configured (`/api/health`). */
+  providerConfigured: boolean;
+  signedIn: boolean;
+  /** Injected for tests; defaults to the real provider call. */
+  notify?: (recordId: string) => Promise<ProviderSendOutcome>;
+}
+export interface CompletedSos {
+  record: SosRecord;
+  /** null when no automatic provider send was attempted. */
+  auto: ProviderSendOutcome | null;
+}
+/** True only for a real (non-test) SOS with a configured provider and a signed-in user. */
+export function shouldAutoNotify(ready: Pick<SosReady, 'isTest'>, opts: Pick<CompleteSosOptions, 'providerConfigured' | 'signedIn'>): boolean {
+  return !ready.isTest && opts.providerConfigured && opts.signedIn;
+}
+/**
+ * Called once when the countdown has completed (never after a cancel). Records the event and, when the
+ * provider is configured and the user is signed in, calls the notify endpoint exactly once. Test Mode never sends.
+ */
+export async function completeSos(ready: SosReady, recipientContactIds: string[], opts: CompleteSosOptions): Promise<CompletedSos> {
+  const record = await finalizeSos(ready, recipientContactIds);
+  if (!shouldAutoNotify(ready, opts) || recipientContactIds.length === 0) return { record, auto: null };
+  const auto = await (opts.notify ?? sendSosViaProvider)(record.id).catch((): ProviderSendOutcome => ({ ok: false, code: 'network_error' }));
+  return { record, auto };
+}
+/** How a finished SOS reaches the contacts. */
+export type SosDeliveryPlan =
+  /** Test Mode: nothing is sent or opened. */
+  | 'test'
+  /** SHEGUARD sends through the SMS provider automatically. */
+  | 'provider'
+  /** The phone's SMS app opens with the message ready; the user taps Send. */
+  | 'phone_sms'
+  /** No SMS app on this device: tell the user to use their phone. */
+  | 'desktop'
+  /** No recipients selected. */
+  | 'none';
+export function planSosDelivery(input: {
+  isTest: boolean;
+  providerConfigured: boolean;
+  signedIn: boolean;
+  recipientCount: number;
+  smsCapable: boolean;
+}): SosDeliveryPlan {
+  if (input.isTest) return 'test';
+  if (input.recipientCount === 0) return 'none';
+  if (input.providerConfigured && input.signedIn) return 'provider';
+  return input.smsCapable ? 'phone_sms' : 'desktop';
 }

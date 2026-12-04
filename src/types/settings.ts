@@ -9,6 +9,8 @@ export interface Settings {
   checkInIntervalMinutes: number;
   /** default false */
   saveConversations: boolean;
+  /** Name used in SOS messages so contacts know who is asking. Empty = generic. */
+  sosName: string;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -17,4 +19,5 @@ export const DEFAULT_SETTINGS: Settings = {
   testModeEnabled: false,
   checkInIntervalMinutes: 15,
   saveConversations: false,
+  sosName: '',
 };

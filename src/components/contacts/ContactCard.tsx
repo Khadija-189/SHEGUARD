@@ -10,9 +10,10 @@ interface Props {
   onDelete: (c: TrustedContact) => void;
   onMakePrimary: (c: TrustedContact) => void;
   onToggleShare: (c: TrustedContact) => void;
+  onVerify?: (c: TrustedContact) => void;
 }
 
-export default function ContactCard({ contact, onEdit, onDelete, onMakePrimary, onToggleShare }: Props) {
+export default function ContactCard({ contact, onEdit, onDelete, onMakePrimary, onToggleShare, onVerify }: Props) {
   const { t } = useLanguage();
   const shareId = useId();
   return (
@@ -39,6 +40,11 @@ export default function ContactCard({ contact, onEdit, onDelete, onMakePrimary, 
         <label htmlFor={shareId} className="text-sm">{t('contacts.shareWith')}</label>
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
+        {onVerify && (
+          <Button variant="secondary" onClick={() => onVerify(contact)} aria-label={`${t('contacts.verifyButton')}: ${contact.name}`}>
+            {t('contacts.verifyButton')}
+          </Button>
+        )}
         {!contact.isPrimary && (
           <Button variant="secondary" onClick={() => onMakePrimary(contact)} aria-label={`${t('contacts.makePrimary')}: ${contact.name}`}>
             {t('contacts.makePrimary')}

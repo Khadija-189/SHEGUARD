@@ -54,3 +54,15 @@ export async function shareMessage(message: string): Promise<ShareResult> {
     return 'cancelled';
   }
 }
+/**
+ * True on phones and tablets that can open an `sms:` link. Desktop browsers (no touch, no mobile
+ * user agent) have no SMS app, so callers show a "use your phone" note instead.
+ */
+export function isSmsCapableDevice(
+  userAgent: string = typeof navigator !== 'undefined' ? navigator.userAgent : '',
+  maxTouchPoints: number = typeof navigator !== 'undefined' ? navigator.maxTouchPoints ?? 0 : 0,
+): boolean {
+  if (/Android|iPhone|iPad|iPod|Mobile/i.test(userAgent)) return true;
+  // iPadOS reports a Mac user agent but has a touch screen.
+  return /Macintosh/i.test(userAgent) && maxTouchPoints > 1;
+}
