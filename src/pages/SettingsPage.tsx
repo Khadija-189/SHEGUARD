@@ -16,6 +16,9 @@ import { useLanguage } from '../i18n';
 import { Alert, Button, Card, FormField, PageHeader, Toggle, controlClass, focusRing } from '../components/ui';
 import { getThemePreference, setThemePreference, type ThemePreference } from '../design/theme';
 import { clearAllStores } from '../store/db';
+import { useAuth } from '../store/AuthContext';
+import { COUNTDOWN_OPTIONS } from '../services/sosService';
+import { DISPLAY_NAME_MAX, getCachedProfile, saveProfile } from '../services/profileService';
 import { clearAppLocalStorage, getSettings, removeItem, saveSettings } from '../store/localStorage';
 
 const SERVICES_SEEDED_KEY = 'sheguard.servicesSeeded';
@@ -39,9 +42,12 @@ export default function SettingsPage() {
   const [save, setSave] = useState(isSavingEnabled());
   const [testMode, setTestMode] = useState(initial.testModeEnabled);
   const [sosName, setSosName] = useState(initial.sosName);
-  const [countdown, setCountdown] = useState(String(initial.sosCountdownSeconds));
+  const [countdown, setCountdown] = useState(String(initial.sosCountdown));
+  const { status: authStatus, user } = useAuth();
+  const [displayName, setDisplayName] = useState(user?.displayName ?? getCachedProfile()?.displayName ?? '');
+  const [phone, setPhone] = useState(user?.phone ?? getCachedProfile()?.phone ?? '');
+  const [profileStatus, setProfileStatus] = useState<'idle' | 'saved' | 'error'>('idle');
   const [interval, setIntervalText] = useState(String(initial.checkInIntervalMinutes));
-  const [countdownError, setCountdownError] = useState(false);
   const [intervalError, setIntervalError] = useState(false);
   const [theme, setTheme] = useState<ThemePreference>(getThemePreference());
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -49,9 +55,16 @@ export default function SettingsPage() {
 
   const onCountdown = (raw: string) => {
     setCountdown(raw);
-    const n = parseIntInRange(raw, 3, 30);
-    setCountdownError(n === null);
-    if (n !== null) saveSettings({ sosCountdownSeconds: n });
+    const n = Number(raw);
+    if ((COUNTDOWN_OPTIONS as readonly number[]).includes(n)) saveSettings({ sosCountdown: n as (typeof COUNTDOWN_OPTIONS)[number] });
+  };
+  const onSaveProfile = async () => {
+    const res = await saveProfile({ displayName: displayName.trim(), phone: phone.trim() });
+    setProfileStatus(res.ok ? 'saved' : 'error');
+    if (res.ok) {
+      setDisplayName(res.displayName);
+      setPhone(res.phone);
+    }
   };
   const onInterval = (raw: string) => {
     setIntervalText(raw);
@@ -67,9 +80,8 @@ export default function SettingsPage() {
       setSave(isSavingEnabled());
       setTestMode(s.testModeEnabled);
       setSosName(s.sosName);
-      setCountdown(String(s.sosCountdownSeconds));
+      setCountdown(String(s.sosCountdown));
       setIntervalText(String(s.checkInIntervalMinutes));
-      setCountdownError(false);
       setIntervalError(false);
       setClearStatus('done');
     } catch {
@@ -126,22 +138,58 @@ export default function SettingsPage() {
             className={controlClass}
           />
         </FormField>
-        <FormField label={t('settings.sosCountdown')}>
-          <input
-            type="number"
-            min={3}
-            max={30}
+        {authStatus === 'signedIn' ? (
+          <div className="space-y-2">
+            <FormField label={t('settings.displayName')} hint={t('settings.displayNameHint')}>
+              <input
+                type="text"
+                maxLength={DISPLAY_NAME_MAX}
+                autoComplete="name"
+                data-testid="settings-display-name"
+                value={displayName}
+                onChange={(e) => {
+                  setDisplayName(e.target.value);
+                  setProfileStatus('idle');
+                }}
+                className={controlClass}
+              />
+            </FormField>
+            <FormField label={t('settings.phone')} hint={t('settings.phoneHint')}>
+              <input
+                type="tel"
+                autoComplete="tel"
+                data-testid="settings-phone"
+                value={phone}
+                onChange={(e) => {
+                  setPhone(e.target.value);
+                  setProfileStatus('idle');
+                }}
+                className={controlClass}
+              />
+            </FormField>
+            <Button data-testid="settings-profile-save" onClick={() => void onSaveProfile()}>
+              {t('settings.profileSave')}
+            </Button>
+            {profileStatus === 'saved' && <p role="status" data-testid="settings-profile-saved">{t('settings.profileSaved')}</p>}
+            {profileStatus === 'error' && <Alert variant="error">{t('settings.profileError')}</Alert>}
+          </div>
+        ) : (
+          <p className="text-sm">{t('settings.profileSignIn')}</p>
+        )}
+        <FormField label={t('settings.sosCountdown')} hint={t('settings.sosCountdownHint')}>
+          <select
             data-testid="settings-sos-countdown"
             value={countdown}
             onChange={(e) => onCountdown(e.target.value)}
-            className={`${controlClass} max-w-[8rem]`}
-          />
+            className={`${controlClass} max-w-[10rem]`}
+          >
+            {COUNTDOWN_OPTIONS.map((n) => (
+              <option key={n} value={String(n)}>
+                {n === 0 ? t('settings.countdownOff') : `${n} s`}
+              </option>
+            ))}
+          </select>
         </FormField>
-        {countdownError && (
-          <div data-testid="settings-sos-countdown-error">
-            <Alert variant="error">{t('settings.sosCountdownError')}</Alert>
-          </div>
-        )}
         <FormField label={t('settings.checkInInterval')}>
           <input
             type="number"

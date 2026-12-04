@@ -269,7 +269,7 @@ describe('POST /api/sos/:id/notify with guardians', () => {
     expect(res.body.guardianResults).toHaveLength(2);
     const p = fake.sent[0]!.payload;
     expect(p.title).toBe('SOS from Aisha');
-    expect(p.body).toBe('I need help. Tap to see my location.');
+    expect(p.body).toBe('I need help. Tap to see my live location.');
     expect(p.data.mapUrl).toBe('https://www.google.com/maps?q=33.6,73');
     expect(p.data.eventId).toBe(id);
     const db = await getApiDb();

@@ -1,4 +1,6 @@
 import type { Request, Response } from 'express';
+import { eq } from 'drizzle-orm';
+import { users } from '../../../db/schema.js';
 import { getApiDb } from '../db.js';
 import { requireSession } from '../session.js';
 
@@ -11,5 +13,6 @@ export async function meHandler(req: Request, res: Response): Promise<void> {
     return;
   }
   const { id, email, role, emailVerifiedAt } = auth.user;
-  res.json({ user: { id, email, role, emailVerified: Boolean(emailVerifiedAt) } });
+  const [row] = await (await getApiDb()).select({ displayName: users.displayName, phone: users.phone }).from(users).where(eq(users.id, id));
+  res.json({ user: { id, email, role, emailVerified: Boolean(emailVerifiedAt), displayName: row?.displayName ?? null, phone: row?.phone ?? null } });
 }

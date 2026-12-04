@@ -216,6 +216,11 @@ async function saveMapping(
   return rec;
 }
 
+/** Remember which server record a local record became (used by the SOS outbox, which creates events itself). */
+export async function recordServerId(type: SyncEntityType, localId: string, serverId: string): Promise<void> {
+  await saveMapping(type, localId, serverId);
+}
+
 async function dropMapping(type: SyncEntityType, localId: string): Promise<void> {
   await deleteRecord('syncIdMap', mapKey(type, localId));
 }

@@ -1,5 +1,8 @@
 import { z } from 'zod';
-import { latitude, longitude, textField, uuid, TEXT_MAX } from './common.js';
+import { isoDateTime, latitude, longitude, textField, uuid, TEXT_MAX } from './common.js';
+
+const accuracyField = z.number('invalid_type').min(0, 'out_of_range').max(1_000_000, 'out_of_range');
+const batteryField = z.number('invalid_type').int('invalid_type').min(0, 'out_of_range').max(100, 'out_of_range');
 
 export const SOS_MODES = ['real', 'test'] as const;
 /** Delivery_Status values a client may report when creating an event. Provider-reported states are never accepted. */
@@ -14,6 +17,10 @@ export const sosCreateSchema = z
     message: textField(TEXT_MAX).optional(),
     contactIds: z.array(uuid, 'invalid_type').max(20, 'too_many').default([]),
     deliveryStatus: z.enum(SOS_CLIENT_DELIVERY_STATUSES, 'invalid_value').optional(),
+    /** When the user pressed SOS on the device (set when the alert was queued without a connection). */
+    occurredAt: isoDateTime.optional(),
+    accuracy: accuracyField.optional(),
+    battery: batteryField.optional(),
   })
   .strict()
   .superRefine((v, ctx) => {
@@ -39,3 +46,14 @@ export const sosUpdateSchema = z
   .strict()
   .refine((v) => Object.keys(v).length > 0, 'empty_update');
 export type SosUpdateInput = z.infer<typeof sosUpdateSchema>;
+
+/** Live location update for an active event. Coordinates are only accepted when the event was created with location consent. */
+export const sosLocationSchema = z
+  .object({
+    lat: latitude,
+    lng: longitude,
+    accuracy: accuracyField.optional(),
+    battery: batteryField.optional(),
+  })
+  .strict();
+export type SosLocationInput = z.infer<typeof sosLocationSchema>;

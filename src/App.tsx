@@ -30,6 +30,7 @@ const SafePlacesPage = lazy(() => import('./pages/SafePlacesPage'));
 const SafetyHistoryPage = lazy(() => import('./pages/SafetyHistoryPage'));
 const SupportPage = lazy(() => import('./pages/SupportPage'));
 const GuardianPage = lazy(() => import('./pages/GuardianPage'));
+const AlertPage = lazy(() => import('./pages/AlertPage'));
 const lazyAuth = {
   LoginPage: named(() => import('./pages/auth/AuthPages'), 'LoginPage'),
   SignupPage: named(() => import('./pages/auth/AuthPages'), 'SignupPage'),
@@ -89,6 +90,7 @@ export default function App({ publicPages = lazyPublic }: { publicPages?: Public
       <Route path="/verify-email" element={<VerifyEmailPage />} />
       {/* Guardian invite: public, noindex, no account needed. */}
       <Route path="/guardian/:token" element={<GuardianPage />} />
+      <Route path="/alert/:token" element={<AlertPage />} />
       <Route element={<AppShellLayout />}>
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/sos" element={<SosPage />} />

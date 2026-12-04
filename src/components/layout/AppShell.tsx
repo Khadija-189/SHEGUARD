@@ -11,6 +11,7 @@ import AccountMenu from './AccountMenu';
 import LocalOnlyLabel from './LocalOnlyLabel';
 import ImportLocalDataPrompt from './ImportLocalDataPrompt';
 import FloatingSosButton from './FloatingSosButton';
+import SosOutboxBanner from './SosOutboxBanner';
 
 const HTML_LANG = { en: 'en', ur: 'ur', 'ur-roman': 'ur-Latn' } as const;
 
@@ -38,6 +39,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         {!isDesktop && <MobileAppBar />}
         <AccountMenu />
         <LocalOnlyLabel />
+        <SosOutboxBanner />
         <ImportLocalDataPrompt />
         {!isDesktop && <InstallPrompt />}
         <div id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-4 lg:py-6 lg:pb-28">

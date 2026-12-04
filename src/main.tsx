@@ -8,6 +8,7 @@ import { initTheme } from './design/theme';
 import { AuthProvider } from './store/AuthContext';
 import SplashDismiss from './components/layout/SplashDismiss';
 import { startSyncService } from './services/syncService';
+import { startOutboxSync } from './services/sosAlertService';
 
 initTheme();
 const root = document.getElementById('root');
@@ -35,6 +36,8 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
 
 // Process the Sync_Queue on start and whenever connectivity returns (sends only when signed in and the backend database is configured).
 startSyncService();
+// Send an SOS that was saved without a connection: on start, when the connection returns and when the app is shown again.
+startOutboxSync();
 createRoot(root).render(
   <StrictMode>
     <BrowserRouter>

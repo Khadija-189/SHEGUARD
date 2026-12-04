@@ -67,7 +67,7 @@ export async function exportHandler(req: Request, res: Response): Promise<void> 
   const canDecrypt = encryptionAvailable();
 
   const [account] = await db
-    .select({ id: users.id, email: users.email, role: users.role, emailVerifiedAt: users.emailVerifiedAt, createdAt: users.createdAt })
+    .select({ id: users.id, email: users.email, displayName: users.displayName, phone: users.phone, role: users.role, emailVerifiedAt: users.emailVerifiedAt, createdAt: users.createdAt })
     .from(users)
     .where(eq(users.id, userId));
   const contacts = await db.select().from(trustedContacts).where(eq(trustedContacts.userId, userId));

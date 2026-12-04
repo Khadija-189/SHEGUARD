@@ -10,6 +10,8 @@ export interface AuthUser {
   email: string;
   role: string;
   emailVerified: boolean;
+  displayName?: string | null;
+  phone?: string | null;
 }
 
 export type ApiErrorCode =
@@ -136,8 +138,9 @@ export async function login(email: string, password: string): Promise<ApiResult<
 }
 
 /** The server answers the same way for new and existing emails, so a success only means "request accepted". */
-export async function signup(email: string, password: string): Promise<ApiResult<{ ok: true }>> {
-  return apiRequest('POST', '/api/auth/signup', { email, password });
+export async function signup(email: string, password: string, displayName?: string): Promise<ApiResult<{ ok: true }>> {
+  const name = displayName?.trim();
+  return apiRequest('POST', '/api/auth/signup', { email, password, ...(name ? { displayName: name } : {}) });
 }
 
 export async function logout(): Promise<ApiResult<{ ok: true }>> {

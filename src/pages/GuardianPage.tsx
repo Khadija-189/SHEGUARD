@@ -103,10 +103,10 @@ export default function GuardianPage() {
                 </p>
                 <ul className="space-y-2 text-sm text-brand-700">
                   <li className="flex items-start gap-2">
-                    <BellRing className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> An alert only when she presses SOS, never tracking.
+                    <BellRing className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> An alert only when she presses SOS. No tracking otherwise.
                   </li>
                   <li className="flex items-start gap-2">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> Tap the alert to open her location on a map.
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> Tap the alert to see her live location while the alert is active.
                   </li>
                   <li className="flex items-start gap-2">
                     <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> You can stop alerts here at any time.

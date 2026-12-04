@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { requireDatabase } from '../ownedRoute.js';
-import { createSosHandler, notifySosHandler, getSosHandler, listSosHandler, updateSosHandler } from './events.js';
+import { createSosHandler, notifySosHandler, getSosHandler, listSosHandler, updateSosHandler, updateSosLocationHandler } from './events.js';
 
 /** Emergency_Event routes, mounted at /api/sos. */
 export function sosRouter(): Router {
@@ -11,5 +11,6 @@ export function sosRouter(): Router {
   router.get('/:id', getSosHandler);
   router.patch('/:id', updateSosHandler);
   router.post('/:id/notify', notifySosHandler);
+  router.patch('/:id/location', updateSosLocationHandler);
   return router;
 }

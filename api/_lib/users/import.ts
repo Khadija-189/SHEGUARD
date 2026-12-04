@@ -346,6 +346,13 @@ export async function importHandler(req: Request, res: Response): Promise<void> 
       await insertChunks(plan.conversations, (c) => tx.insert(conversations).values(c));
       await insertChunks(plan.messages, (c) => tx.insert(messages).values(c));
       await insertChunks(plan.consents, (c) => tx.insert(consentRecords).values(c));
+      // Profile fields only fill blanks: an existing display name or phone is never overwritten by a file.
+      const [current] = await tx.select({ displayName: users.displayName, phone: users.phone }).from(users).where(eq(users.id, user.id));
+      const account = parsed.file.account;
+      const profile: Partial<typeof users.$inferInsert> = {};
+      if (!current?.displayName && account?.displayName) profile.displayName = account.displayName;
+      if (!current?.phone && account?.phone) profile.phone = account.phone;
+      if (Object.keys(profile).length) await tx.update(users).set(profile).where(eq(users.id, user.id));
     });
   } catch (e) {
     if (e instanceof AccountNotEmptyError) {

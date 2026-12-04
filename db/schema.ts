@@ -44,9 +44,14 @@ export const users = pgTable(
     emailVerifiedAt: tz('email_verified_at'),
     createdAt: createdAt(),
     suspendedAt: tz('suspended_at'),
+    /** Name shown to guardians and in SOS messages ("SOS from <display_name>"). */
+    displayName: text('display_name'),
+    /** Optional phone the guardian page offers as "Call her". Only set when the user saves one in Settings. */
+    phone: text('phone'),
   },
   (t) => [
     uniqueIndex('users_email_unique').on(t.email),
+    check('users_display_name_len_check', sql`${t.displayName} is null or char_length(${t.displayName}) <= 60`),
     check('users_role_check', sql`${t.role} in ('user','admin','support')`),
   ],
 );
@@ -208,9 +213,20 @@ export const emergencyEvents = pgTable(
     /** Aggregate Delivery_Status. Only 'not_attempted' or 'prepared' can come from the client; the rest from provider callbacks. */
     deliveryStatus: text('delivery_status').notNull().default('not_attempted'),
     createdAt: createdAt(),
+    /** When the user pressed SOS on the device, if different from createdAt (alert was queued offline). */
+    occurredAt: tz('occurred_at'),
+    accuracy: doublePrecision('accuracy'),
+    /** Battery percentage reported by the device, 0-100. */
+    battery: integer('battery'),
+    locationUpdatedAt: tz('location_updated_at'),
+    cancelledAt: tz('cancelled_at'),
+    /** SHA-256 of the guardian live-page token; the token itself is derived, never stored. */
+    alertTokenHash: text('alert_token_hash'),
+    alertTokenExpiresAt: tz('alert_token_expires_at'),
   },
   (t) => [
     index('emergency_events_user_created_idx').on(t.userId, t.createdAt),
+    uniqueIndex('emergency_events_alert_token_hash_unique').on(t.alertTokenHash),
     check('emergency_events_mode_check', sql`${t.mode} in ('real','test')`),
     check('emergency_events_status_check', sql`${t.status} in ('active','cancelled')`),
     check(

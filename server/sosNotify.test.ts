@@ -125,7 +125,9 @@ describe('POST /api/sos/:id/notify', () => {
     const res = await a.c.post(`/api/sos/${id}/notify`);
     expect(res.status).toBe(200);
     expect(p.sent).toHaveLength(1);
-    expect(p.sent[0]).toEqual({ to: PHONE, body: SECRET_BODY });
+    expect(p.sent[0]!.to).toBe(PHONE);
+    // The SMS carries the message plus the contact's live-location link.
+    expect(p.sent[0]!.body).toMatch(new RegExp(`^${SECRET_BODY}\\nLive: http://localhost:5173/alert/[A-Za-z0-9_-]{20,}$`));
     expect(res.body.results).toEqual([{ contactId: ok, status: 'sent_to_provider' }]);
     expect(res.body.skipped).toEqual(
       expect.arrayContaining([

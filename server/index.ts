@@ -5,6 +5,7 @@ import cors from 'cors';
 import { authRouter } from '../api/_lib/auth/index.js';
 import { usersRouter } from '../api/_lib/users/index.js';
 import { sosRouter } from '../api/_lib/sos/index.js';
+import { alertsRouter } from '../api/_lib/sos/alertPage.js';
 import { cronRouter } from '../api/_lib/cron/index.js';
 import { journeysRouter } from '../api/_lib/journeys/index.js';
 import { incidentsRouter } from '../api/_lib/incidents/index.js';
@@ -75,6 +76,7 @@ export function createApp(options: AppOptions = {}): Express {
   app.use('/api/auth', authRouter());
   app.use('/api/users', usersRouter());
   app.use('/api/sos', sosRouter());
+  app.use('/api/alerts', alertsRouter());
   app.use('/api/guardians', guardiansRouter());
   app.use('/api/push', pushRouter());
   app.use('/api/journeys', journeysRouter());

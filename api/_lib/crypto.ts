@@ -1,4 +1,4 @@
-import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto';
+import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes } from 'node:crypto';
 import { hash, verify } from '@node-rs/argon2';
 
 /** Thrown when ENCRYPTION_KEY is missing or not a 32-byte base64 value. */
@@ -72,6 +72,23 @@ export function decryptField(data: Uint8Array, aad?: string): string {
   } catch {
     throw new DecryptionError();
   }
+}
+
+/**
+ * Deterministic, unguessable token for `id` (HMAC-SHA256 keyed by ENCRYPTION_KEY, base64url). The same
+ * input always yields the same token, so retried notifications reuse the link; only its hash is stored.
+ * Without a configured key it falls back to a per-process random pepper (links then die on restart).
+ */
+let ephemeralPepper: Buffer | undefined;
+export function deriveToken(purpose: string, id: string): string {
+  let key: Buffer;
+  try {
+    key = loadKey();
+  } catch {
+    ephemeralPepper ??= Buffer.from(randomToken(32));
+    key = ephemeralPepper;
+  }
+  return createHmac('sha256', key).update(`${purpose}:v1:${id}`).digest('base64url');
 }
 
 export function sha256Hex(input: string | Uint8Array): string {

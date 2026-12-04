@@ -110,7 +110,7 @@
   "history.deleteMessage": "یہ اس آلے اور سنک قطار سے ہٹ جائے گا۔ اسے واپس نہیں لایا جا سکتا۔",
   "history.deleteAction": "ریکارڈ حذف کریں",
   "history.checkInOf": "سفر کے دوران چیک اِن",
-  "settings.sosCountdown": "ایس او ایس کاؤنٹ ڈاؤن (سیکنڈ، 3–30)",
+  "settings.sosCountdown": "ایس او ایس کاؤنٹ ڈاؤن",
   "settings.sosCountdownError": "3 سے 30 تک مکمل عدد درج کریں۔",
   "settings.testMode": "ٹیسٹ موڈ (ایس او ایس کسی سے رابطہ نہیں کرتا)",
   "settings.checkInInterval": "چیک اِن وقفہ (منٹ)",
@@ -175,5 +175,13 @@
   "sos.callPolice": "پولیس 15 کو کال کریں",
   "sos.callRescue": "ریسکیو 1122 کو کال کریں",
   "sos.desktopNote": "SMS بھیجنے کے لیے شیگارڈ اپنے فون پر کھولیں۔ اس ڈیوائس میں SMS ایپ نہیں ہے۔",
-  "sos.copyMessage": "پیغام کاپی کریں"
+  "sos.copyMessage": "پیغام کاپی کریں",
+  "sos.callNote": "ہنگامی کالز مفت ہیں اور بیلنس کے بغیر بھی ہو جاتی ہیں",
+  "sos.callHeading": "ہنگامی کالز",
+  "sos.queued": "محفوظ ہو گیا۔ انٹرنیٹ ملتے ہی خود بخود بھیج دیا جائے گا۔",
+  "sos.imSafe": "میں محفوظ ہوں – الرٹ منسوخ کریں",
+  "sos.sent": "ایس او ایس آپ کے گارڈینز کو بھیج دیا گیا۔",
+  "sos.smsHonest": "براؤزر خود SMS نہیں بھیج سکتے۔ آپ کی SMS ایپ پیغام کے ساتھ کھلے گی: بھیجیں دبائیں۔ SMS کے لیے بیلنس چاہیے۔",
+  "settings.countdownOff": "بند",
+  "settings.displayName": "ایس او ایس الرٹ کے لیے آپ کا نام"
 }

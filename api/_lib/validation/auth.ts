@@ -1,8 +1,14 @@
 import { z } from 'zod';
 import { emailField, passwordField } from './common.js';
 
+/** Optional name shown to guardians and in SOS messages. Blank means "not set". */
+export const displayNameField = z
+  .string('invalid_type')
+  .trim()
+  .max(60, 'too_long')
+  .transform((v) => (v === '' ? null : v));
 export const signupSchema = z
-  .object({ email: emailField, password: passwordField })
+  .object({ email: emailField, password: passwordField, displayName: displayNameField.optional() })
   .strict();
 export type SignupInput = z.infer<typeof signupSchema>;
 

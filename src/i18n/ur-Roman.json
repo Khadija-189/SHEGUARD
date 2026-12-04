@@ -110,7 +110,7 @@
   "history.deleteMessage": "Yeh is device aur sync queue se hat jayega. Isay wapas nahi laya ja sakta.",
   "history.deleteAction": "Record hazf karein",
   "history.checkInOf": "Safar ke dauran check-in",
-  "settings.sosCountdown": "SOS countdown (seconds, 3–30)",
+  "settings.sosCountdown": "SOS countdown",
   "settings.sosCountdownError": "3 se 30 tak poora adad likhein.",
   "settings.testMode": "Test mode (SOS kisi se rabta nahin karta)",
   "settings.checkInInterval": "Check-in waqfa (minutes)",
@@ -175,5 +175,13 @@
   "sos.callPolice": "Police 15 ko call karein",
   "sos.callRescue": "Rescue 1122 ko call karein",
   "sos.desktopNote": "SMS bhejne ke liye SHEGUARD apne phone par kholein. Is device mein SMS app nahin hai.",
-  "sos.copyMessage": "Paigham copy karein"
+  "sos.copyMessage": "Paigham copy karein",
+  "sos.callNote": "Emergency calls free hain aur balance ke baghair bhi hoti hain",
+  "sos.callHeading": "Emergency calls",
+  "sos.queued": "Save ho gaya. Internet milte hi khud ba khud bhej diya jayega.",
+  "sos.imSafe": "Main mehfooz hoon – alert cancel karein",
+  "sos.sent": "SOS aap ke guardians ko bhej diya gaya.",
+  "sos.smsHonest": "Browser khud SMS nahi bhej sakte. Aap ki SMS app message ke sath khulegi: Send dabayein. SMS ke liye balance chahiye.",
+  "settings.countdownOff": "Band",
+  "settings.displayName": "SOS alerts ke liye aap ka naam"
 }

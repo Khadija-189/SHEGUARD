@@ -225,6 +225,16 @@ export const exportFileSchema = z
     exportedAt: dateTime,
     encryptedFields: z.enum(['decrypted', 'excluded']).optional(),
     note: text(1000).optional(),
+    /** Profile fields of the exporting account; id, email and role are not imported. */
+    account: z
+      .object({
+        displayName: z.string().trim().max(60).nullish(),
+        phone: z
+          .string()
+          .regex(/^\+?\d{7,15}$/)
+          .nullish(),
+      })
+      .optional(),
     trustedContacts: rows(trustedContact),
     emergencyEvents: rows(emergencyEvent),
     journeys: rows(journey),

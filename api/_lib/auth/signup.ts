@@ -26,7 +26,7 @@ export async function signupHandler(req: Request, res: Response): Promise<void> 
     res.status(400).json({ error: 'invalid_request', fields: parsed.errors });
     return;
   }
-  const { email, password } = parsed.data;
+  const { email, password, displayName } = parsed.data;
   const db = await getApiDb();
   // Hash first in every case so existing and new emails take comparable time.
   const passwordHash = await hashPassword(password);
@@ -34,7 +34,7 @@ export async function signupHandler(req: Request, res: Response): Promise<void> 
   try {
     const rows = await db
       .insert(users)
-      .values({ email, passwordHash })
+      .values({ email, passwordHash, displayName: displayName ?? null })
       .onConflictDoNothing({ target: users.email })
       .returning({ id: users.id });
     userId = rows[0]?.id;

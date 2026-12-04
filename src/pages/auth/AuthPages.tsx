@@ -92,9 +92,10 @@ export function SignupPage() {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [displayName, setDisplayName] = useState('');
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   const [notSignedIn, setNotSignedIn] = useState(false);
-  const { busy, result, submit } = useSubmit(() => signup(email.trim(), password));
+  const { busy, result, submit } = useSubmit(() => signup(email.trim(), password, displayName.trim()));
 
   if (status === 'signedIn' && !notSignedIn) return <Navigate to="/dashboard" replace />;
 
@@ -125,6 +126,9 @@ export function SignupPage() {
         </div>
       ) : (
         <form onSubmit={onSubmit} noValidate className="space-y-4">
+          <FormField label="Your name" hint="Optional. Shown to your trusted contacts in SOS alerts, e.g. “SOS from Aisha”.">
+            <input type="text" autoComplete="name" maxLength={60} className={controlClass} value={displayName} onChange={(e) => setDisplayName(e.target.value)} />
+          </FormField>
           <FormField label="Email" required error={errors.email}>
             <input type="email" autoComplete="email" className={controlClass} value={email} onChange={(e) => setEmail(e.target.value)} />
           </FormField>

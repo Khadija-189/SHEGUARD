@@ -91,7 +91,16 @@ export interface PushTarget {
 export interface PushPayload {
   title: string;
   body: string;
-  data: { mapUrl: string | null; time: string; eventId: string };
+  data: {
+    mapUrl: string | null;
+    time: string;
+    eventId: string;
+    /** Relative path of the guardian live page (/alert/<token>). */
+    alertUrl?: string | null;
+    sender?: string;
+    delayed?: boolean;
+    kind?: 'sos' | 'safe';
+  };
 }
 /**
  * `accepted`: the push service returned 201/202 (it took the message; browsers give no read receipt).

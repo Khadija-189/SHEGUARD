@@ -11,16 +11,16 @@ const renderPage = () => render(<MemoryRouter><SettingsPage /></MemoryRouter>);
 describe('SettingsPage', () => {
   beforeEach(() => window.localStorage.clear());
 
-  it('persists valid countdown and rejects out-of-range values', () => {
+  it('SOS countdown defaults to Off and persists the 3, 5 and 10 second options', () => {
     renderPage();
-    const input = screen.getByTestId('settings-sos-countdown');
-    fireEvent.change(input, { target: { value: '12' } });
-    expect(getSettings().sosCountdownSeconds).toBe(12);
-    fireEvent.change(input, { target: { value: '31' } });
-    expect(screen.getByTestId('settings-sos-countdown-error')).toBeTruthy();
-    expect(getSettings().sosCountdownSeconds).toBe(12);
+    const select = screen.getByTestId('settings-sos-countdown') as HTMLSelectElement;
+    expect(select.value).toBe('0');
+    expect(getSettings().sosCountdown).toBe(0);
+    fireEvent.change(select, { target: { value: '10' } });
+    expect(getSettings().sosCountdown).toBe(10);
+    fireEvent.change(select, { target: { value: '0' } });
+    expect(getSettings().sosCountdown).toBe(0);
   });
-
   it('toggles test mode and shows honest storage limits', () => {
     renderPage();
     fireEvent.click(screen.getByTestId('settings-test-mode'));

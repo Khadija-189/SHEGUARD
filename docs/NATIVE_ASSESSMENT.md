@@ -37,3 +37,19 @@ SHEGUARD already uses `tel:` and `sms:` links. These open the phone's dialer or 
 3. **Android tracking.** Foreground location service for journeys, with a visible notification and in-app consent.
 4. **iOS parity.** WidgetKit widget, Shortcuts/Siri action, and a location mode only if App Review accepts the journey feature.
 5. **Optional.** Overlay button on Android with explicit consent. SMS stays user-reviewed unless Play policy allows more.
+
+## Planned: offline mesh relay for SOS (native Android, not built)
+
+Goal: an SOS pressed by a phone with no signal at all still reaches the server through other phones that have SHEGUARD installed and, at that moment, internet. The web app has no mesh feature and no mesh UI. Browsers cannot do this: they have no Bluetooth LE advertising, no Nearby Connections and no Wi-Fi Direct.
+
+Design for a future native Android app:
+
+- **Transport.** Store-and-forward over Android Nearby Connections (which uses BLE, Bluetooth and Wi-Fi Direct underneath). Phones running SHEGUARD discover each other and exchange pending alerts when they meet.
+- **Relay.** A phone that holds a relayed alert keeps it in local storage. The first phone that gets internet uploads it. Each phone also forgets it after upload or after 24 hours.
+- **De-duplication.** Every alert has a client-generated event id (a UUID). The server would accept a client-supplied event id once (today the server generates the id, and the web outbox avoids duplicates by saving it before the notify call). A second upload of the same id would be ignored, so many relays cause one alert.
+- **Payload.** The alert (name, time, last GPS position, battery, message) is end-to-end encrypted to a key the server holds for that account, so relaying phones cannot read it. Relays see only an opaque blob, its size and its id.
+- **Honest limits.** Relay needs another SHEGUARD phone within roughly 10 to 100 m, and that phone's battery and permissions decide whether it helps. Nothing is guaranteed. The app must say so, and it must keep the free emergency calls (Police 15, Rescue 1122) one tap away.
+- **Abuse.** Relayed uploads need a signed token from the sender's account and are rate limited per account, so a relay cannot be used to spam guardians.
+- **iOS.** Apple limits this to the foreground Multipeer Connectivity framework (both phones with the app open). Background relay is not possible, so iOS would join the mesh only while the app is open.
+
+Until then the web app covers the no-signal case by saving the SOS on the device with the last known GPS position and sending it automatically when internet returns (Background Sync on Chrome/Android; on iOS the app must be reopened).

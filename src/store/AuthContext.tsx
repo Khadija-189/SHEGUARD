@@ -3,6 +3,7 @@ import * as authService from '../services/authService';
 import type { ApiResult, AuthUser } from '../services/authService';
 import { processQueue } from '../services/syncService';
 import { beginAccountSession, endAccountSession } from '../services/importLocalService';
+import { cacheProfile } from '../services/profileService';
 
 export type AuthStatus = 'loading' | 'signedIn' | 'signedOut' | 'unavailable';
 
@@ -10,7 +11,7 @@ export interface AuthContextValue {
   status: AuthStatus;
   user: AuthUser | null;
   login(email: string, password: string): Promise<ApiResult<unknown>>;
-  signup(email: string, password: string): Promise<ApiResult<{ signedIn: boolean }>>;
+  signup(email: string, password: string, displayName?: string): Promise<ApiResult<{ signedIn: boolean }>>;
   logout(): Promise<void>;
   refresh(): Promise<void>;
 }
@@ -40,8 +41,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (res.ok) {
       setUser(res.data.user);
       setStatus('signedIn');
+      cacheProfile({ userId: res.data.user.id, displayName: res.data.user.displayName ?? '', phone: res.data.user.phone ?? '' });
     } else {
       setUser(null);
+      // Only a real "not signed in" answer forgets the account; being offline keeps the cached name for SOS.
+      if (res.code === 'unauthenticated' || res.code === 'unavailable') cacheProfile(null);
       // Network errors keep local-only mode usable; 503 means the backend has no database.
       setStatus(res.code === 'unavailable' ? 'unavailable' : 'signedOut');
     }
@@ -75,11 +79,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (res.ok) {
           setUser(res.data.user);
           setStatus('signedIn');
+          cacheProfile({ userId: res.data.user.id, displayName: res.data.user.displayName ?? '', phone: res.data.user.phone ?? '' });
         } else if (res.code === 'unavailable') setStatus('unavailable');
         return res;
       },
-      async signup(email, password) {
-        const res = await authService.signup(email, password);
+      async signup(email, password, displayName) {
+        const res = await authService.signup(email, password, displayName);
         if (!res.ok) {
           if (res.code === 'unavailable') setStatus('unavailable');
           return res;
@@ -89,11 +94,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (current.ok) {
           setUser(current.data.user);
           setStatus('signedIn');
+          cacheProfile({ userId: current.data.user.id, displayName: current.data.user.displayName ?? '', phone: current.data.user.phone ?? '' });
         }
         return { ok: true, data: { signedIn: current.ok } };
       },
       async logout() {
         await authService.logout();
+        cacheProfile(null);
         setUser(null);
         setStatus('signedOut');
       },

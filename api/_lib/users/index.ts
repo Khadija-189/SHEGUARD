@@ -4,6 +4,7 @@ import { getConsentsHandler, putConsentHandler } from './consents.js';
 import { deleteAccountHandler } from './delete.js';
 import { exportHandler } from './export.js';
 import { getPlanHandler } from './plan.js';
+import { getProfileHandler, updateProfileHandler } from './profile.js';
 import { IMPORT_BODY_LIMIT, importBodyErrorHandler, importHandler } from './import.js';
 
 /** Account data routes, mounted at /api/users. Answers 503 database_not_configured without DATABASE_URL. */
@@ -22,5 +23,7 @@ export function usersRouter(): Router {
   router.get('/consents', getConsentsHandler);
   router.put('/consents', putConsentHandler);
   router.get('/plan', getPlanHandler);
+  router.get('/profile', getProfileHandler);
+  router.patch('/profile', updateProfileHandler);
   return router;
 }
