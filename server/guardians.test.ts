@@ -137,6 +137,10 @@ describe('WebPushProvider', () => {
     expect((await make(err(500)).send(target, payload)).status).toBe('failed');
     expect((await make(async () => Promise.reject(new Error('net'))).send(target, payload)).status).toBe('failed');
   });
+  it('loads web-push the way the provider imports it (named export under Node ESM)', async () => {
+    const m = await import('web-push');
+    expect(typeof m.sendNotification).toBe('function');
+  });
   it('only allows known push service hosts', () => {
     expect(isAllowedPushEndpoint('https://fcm.googleapis.com/fcm/send/abc')).toBe(true);
     expect(isAllowedPushEndpoint('https://updates.push.services.mozilla.com/wpush/v2/abc')).toBe(true);

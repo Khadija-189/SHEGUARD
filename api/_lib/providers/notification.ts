@@ -149,7 +149,7 @@ export class WebPushProvider implements PushProvider {
   async send(target: PushTarget, payload: PushPayload): Promise<PushSendResult> {
     try {
       const sender: WebPushSender =
-        this.opts.sender ?? ((await import('web-push')).default.sendNotification as unknown as WebPushSender);
+        this.opts.sender ?? ((await import('web-push')).sendNotification as unknown as WebPushSender);
       const res = await sender(
         { endpoint: target.endpoint, keys: { p256dh: target.p256dh, auth: target.auth } },
         JSON.stringify(payload),
